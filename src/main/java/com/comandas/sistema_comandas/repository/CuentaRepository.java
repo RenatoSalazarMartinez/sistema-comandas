@@ -1,8 +1,10 @@
 package com.comandas.sistema_comandas.repository;
 
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
-import com.comandas.sistema_comandas.entity.Cuenta;
+import com.comandas.sistema_comandas.entity.*;
+
 
 public interface CuentaRepository extends JpaRepository<Cuenta, Long> {
-    
+    Optional<Cuenta> findByMesaAndEstado(Mesa mesa, EstadoCuenta estadoCuenta);
 }
