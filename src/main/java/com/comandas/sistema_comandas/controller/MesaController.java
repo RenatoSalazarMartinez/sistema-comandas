@@ -6,6 +6,7 @@ import com.comandas.sistema_comandas.entity.EstadoMesa;
 import com.comandas.sistema_comandas.entity.Mesa;
 import com.comandas.sistema_comandas.service.MesaService;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
@@ -23,5 +24,9 @@ public class MesaController {
     public List<Mesa> obtenerMesasPorEstado(@RequestParam(name = "estado") EstadoMesa estadoMesa) {
         return mesaService.obtenerMesasPorEstado(estadoMesa);
     }
-     
+
+    @GetMapping("/buscar")
+    public Optional<Mesa> obtenerMesaPorId(@RequestParam(name = "mesaId") Long id) {
+        return mesaService.obtenerMesaPorId(id);
+    }
 }
