@@ -1,21 +1,110 @@
 package com.comandas.sistema_comandas.service;
 
-import java.util.List;
+import java.time.OffsetDateTime;
+import java.util.*;
+
 import org.springframework.stereotype.Service;
-import com.comandas.sistema_comandas.entity.Comanda;
-import com.comandas.sistema_comandas.entity.EstadoComanda;
-import com.comandas.sistema_comandas.repository.ComandaRepository;
+
+import com.comandas.sistema_comandas.dto.DetalleComandaDTO;
+import com.comandas.sistema_comandas.dto.RegistrarComandaDTO;
+import com.comandas.sistema_comandas.entity.*;
+import com.comandas.sistema_comandas.repository.*;
+
+import jakarta.transaction.Transactional;
 
 @Service 
 public class ComandaService {
     
     private final ComandaRepository comandaRepository;
+    private final CuentaRepository cuentaRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final PlatoRepository platoRepository;
+    private final DetalleComandaRepository detalleComandaRepository;
 
-    public ComandaService(ComandaRepository comandaRepository) {
+    public ComandaService(ComandaRepository comandaRepository, CuentaRepository cuentaRepository,
+            UsuarioRepository usuarioRepository, PlatoRepository platoRepository,
+            DetalleComandaRepository detalleComandaRepository) {
         this.comandaRepository = comandaRepository;
+        this.cuentaRepository = cuentaRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.platoRepository = platoRepository;
+        this.detalleComandaRepository = detalleComandaRepository;
     }
 
     public List<Comanda> obtenerComandasPorEstado(EstadoComanda estado){
         return comandaRepository.findByEstado(estado);
+    }
+
+    @Transactional 
+    public void registrarComanda(RegistrarComandaDTO comandaDTO){
+        Long idCuenta = comandaDTO.getIdCuenta();
+        Long idMesero = comandaDTO.getIdMesero();
+        List<DetalleComandaDTO> detalles = comandaDTO.getDetalles();
+        
+        //primero buscamos la cuenta
+        Cuenta cuenta  = cuentaRepository.findById(idCuenta)
+            .orElseThrow(() -> new RuntimeException("La cuenta no existe"));
+
+        //comprobamos que la cuenta este abierta
+        if (cuenta.getEstado() != EstadoCuenta.ABIERTA) {
+            throw new RuntimeException("La cuenta no está abierta");
+        }
+
+        // Buscamos al usuario mesero
+        Usuario usuario = usuarioRepository.findById(idMesero)
+            .orElseThrow(() -> new RuntimeException("El mesero no existe"));
+        
+        // Comprobamos que el usuario tenga el rol MESERO
+        if (!"MESERO".equals(usuario.getRol().getNombre().toUpperCase())) {
+            throw new RuntimeException("El usuario no corresponde al rol MESERO");
+        }
+
+        // Comprobamos que la comanda al menos tenga un detalle
+        if (detalles == null || detalles.isEmpty()) {
+            throw new RuntimeException("La comanda debe tener al menos un detalle");
+        }
+
+        // Recorremos uno por uno todos los objetos que tenemos dentro de detalles
+        for (DetalleComandaDTO detalleComandaDTO : detalles) {
+            Long idPlato = detalleComandaDTO.getIdPlato();
+
+            // buscamos el plato
+            Plato plato = platoRepository.findById(idPlato)
+                .orElseThrow(() -> new RuntimeException("El plato no existe"));
+
+            if (!plato.getActivo() || !plato.getDisponible()) {
+                throw new RuntimeException("El plato no esta activo o no esta disponible");
+            }
+
+            Integer cantidad = detalleComandaDTO.getCantidad();
+
+            if (cantidad == null || cantidad <= 0) {
+                throw new RuntimeException("La cantidad debe ser mayor que cero");
+            }
+        }
+
+        Comanda comanda = new Comanda();
+        comanda.setCuenta(cuenta);
+        comanda.setMesero(usuario);
+        comanda.setFechaHora(OffsetDateTime.now());
+        comanda.setEstado(EstadoComanda.REGISTRADA);
+        comanda.setObservaciones(comandaDTO.getObservaciones());
+
+        comandaRepository.save(comanda);
+
+        for (DetalleComandaDTO detalleComandaDTO : detalles) {
+            Long idPlato = detalleComandaDTO.getIdPlato();
+            Plato plato = platoRepository.findById(idPlato)
+                .orElseThrow(() -> new RuntimeException("El plato no existe"));
+
+            DetalleComanda detalleComanda = new DetalleComanda();
+            detalleComanda.setComanda(comanda);
+            detalleComanda.setPlato(plato);
+            detalleComanda.setCantidad(detalleComandaDTO.getCantidad());
+            detalleComanda.setPrecioUnitario(plato.getPrecio());
+            detalleComanda.setObservacion(detalleComandaDTO.getObservacion());
+
+            detalleComandaRepository.save(detalleComanda);
+        }
     }
 }
