@@ -5,6 +5,8 @@ import java.util.*;
 
 import org.springframework.stereotype.Service;
 
+import com.comandas.sistema_comandas.dto.ComandaMapper;
+import com.comandas.sistema_comandas.dto.ComandaResponseDTO;
 import com.comandas.sistema_comandas.dto.DetalleComandaDTO;
 import com.comandas.sistema_comandas.dto.RegistrarComandaDTO;
 import com.comandas.sistema_comandas.entity.*;
@@ -20,23 +22,25 @@ public class ComandaService {
     private final UsuarioRepository usuarioRepository;
     private final PlatoRepository platoRepository;
     private final DetalleComandaRepository detalleComandaRepository;
+    private final ComandaMapper comandaMapper;
 
     public ComandaService(ComandaRepository comandaRepository, CuentaRepository cuentaRepository,
             UsuarioRepository usuarioRepository, PlatoRepository platoRepository,
-            DetalleComandaRepository detalleComandaRepository) {
+            DetalleComandaRepository detalleComandaRepository, ComandaMapper comandaMapper) {
         this.comandaRepository = comandaRepository;
         this.cuentaRepository = cuentaRepository;
         this.usuarioRepository = usuarioRepository;
         this.platoRepository = platoRepository;
         this.detalleComandaRepository = detalleComandaRepository;
+        this.comandaMapper = comandaMapper;
     }
 
     public List<Comanda> obtenerComandasPorEstado(EstadoComanda estado){
         return comandaRepository.findByEstado(estado);
     }
 
-    public Optional<Comanda> obtenerComandaPorId(Long id){
-        return comandaRepository.findById(id);
+    public Optional<ComandaResponseDTO> obtenerComandaPorId(Long id){
+        return comandaRepository.findById(id).map(comandaMapper::convertirAResponse);
     }
 
     @Transactional 

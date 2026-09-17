@@ -3,6 +3,7 @@ package com.comandas.sistema_comandas.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.comandas.sistema_comandas.dto.ComandaResponseDTO;
 import com.comandas.sistema_comandas.dto.RegistrarComandaDTO;
 import com.comandas.sistema_comandas.entity.Comanda;
 import com.comandas.sistema_comandas.entity.EstadoComanda;
@@ -33,7 +34,7 @@ public class ComandaController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Comanda> obtenerComandaPorId(@PathVariable Long id){
+    public Optional<ComandaResponseDTO> obtenerComandaPorId(@PathVariable Long id){
         return comandaService.obtenerComandaPorId(id);
     }
     
