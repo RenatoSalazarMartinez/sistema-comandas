@@ -35,6 +35,10 @@ public class ComandaService {
         return comandaRepository.findByEstado(estado);
     }
 
+    public Optional<Comanda> obtenerComandaPorId(Long id){
+        return comandaRepository.findById(id);
+    }
+
     @Transactional 
     public void registrarComanda(RegistrarComandaDTO comandaDTO){
         Long idCuenta = comandaDTO.getIdCuenta();
