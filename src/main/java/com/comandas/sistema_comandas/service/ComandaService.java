@@ -44,7 +44,8 @@ public class ComandaService {
     }
 
     @Transactional 
-    public void registrarComanda(RegistrarComandaDTO comandaDTO){
+    public ComandaResponseDTO registrarComanda(RegistrarComandaDTO comandaDTO){
+
         Long idCuenta = comandaDTO.getIdCuenta();
         Long idMesero = comandaDTO.getIdMesero();
         List<DetalleComandaDTO> detalles = comandaDTO.getDetalles();
@@ -98,7 +99,7 @@ public class ComandaService {
         comanda.setEstado(EstadoComanda.REGISTRADA);
         comanda.setObservaciones(comandaDTO.getObservaciones());
 
-        comandaRepository.save(comanda);
+        Comanda comandaGuardada = comandaRepository.save(comanda);
 
         for (DetalleComandaDTO detalleComandaDTO : detalles) {
             Long idPlato = detalleComandaDTO.getIdPlato();
@@ -106,7 +107,7 @@ public class ComandaService {
                 .orElseThrow(() -> new RuntimeException("El plato no existe"));
 
             DetalleComanda detalleComanda = new DetalleComanda();
-            detalleComanda.setComanda(comanda);
+            detalleComanda.setComanda(comandaGuardada);
             detalleComanda.setPlato(plato);
             detalleComanda.setCantidad(detalleComandaDTO.getCantidad());
             detalleComanda.setPrecioUnitario(plato.getPrecio());
@@ -114,5 +115,6 @@ public class ComandaService {
 
             detalleComandaRepository.save(detalleComanda);
         }
+        return comandaMapper.convertirAResponse(comandaGuardada);
     }
 }

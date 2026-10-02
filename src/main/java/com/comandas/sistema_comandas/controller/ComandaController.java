@@ -11,6 +11,9 @@ import com.comandas.sistema_comandas.service.ComandaService;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -34,12 +37,21 @@ public class ComandaController {
     }
 
     @GetMapping("/{id}")
-    public Optional<ComandaResponseDTO> obtenerComandaPorId(@PathVariable Long id){
-        return comandaService.obtenerComandaPorId(id);
+    public ResponseEntity<ComandaResponseDTO> obtenerComandaPorId(@PathVariable Long id){
+        Optional<ComandaResponseDTO> resultado = comandaService.obtenerComandaPorId(id);
+
+        if (resultado.isPresent()) {
+            return ResponseEntity.ok(resultado.get());
+        } else {
+            return ResponseEntity.notFound().build();
+        }
     }
     
     @PostMapping
-    public void registrarComanda(@RequestBody RegistrarComandaDTO comandaDTO) {
-        comandaService.registrarComanda(comandaDTO);
+    public ResponseEntity<ComandaResponseDTO> registrarComanda(@RequestBody RegistrarComandaDTO comandaDTO) {
+        ComandaResponseDTO respuesta = comandaService.registrarComanda(comandaDTO);
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(respuesta);   
     }
 }
