@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.comandas.sistema_comandas.dto.*;
 import com.comandas.sistema_comandas.entity.*;
+import com.comandas.sistema_comandas.errors.ReglaNegocioException;
 import com.comandas.sistema_comandas.repository.*;
 
 import jakarta.transaction.Transactional;
@@ -122,21 +123,21 @@ public class ComandaService {
             .orElseThrow(() -> new RuntimeException("La comanda no existe"));
 
         if (estadoDTO.getEstado() == null) {
-            throw new RuntimeException("El nuevo estado es obligatorio");
+            throw new ReglaNegocioException("El nuevo estado es obligatorio");
         }
 
         if (comanda.getEstado() == EstadoComanda.REGISTRADA 
             && estadoDTO.getEstado() != EstadoComanda.EN_PREPARACION) {
-            throw new RuntimeException("La comanda debe pasar primero a EN_PREPARACION");
+            throw new ReglaNegocioException("La comanda debe pasar primero a EN_PREPARACION");
         }
 
         if (comanda.getEstado() == EstadoComanda.EN_PREPARACION 
             && estadoDTO.getEstado() != EstadoComanda.LISTA_PARA_SERVIR) {
-            throw new RuntimeException("La comanda debe pasar a LISTA_PARA_SERVIR");
+            throw new ReglaNegocioException("La comanda debe pasar a LISTA_PARA_SERVIR");
         }
 
         if (comanda.getEstado() == EstadoComanda.LISTA_PARA_SERVIR) {
-            throw new RuntimeException("La comanda ya está lista para servir");
+            throw new ReglaNegocioException("La comanda ya está lista para servir");
         }
 
         comanda.setEstado(estadoDTO.getEstado());
