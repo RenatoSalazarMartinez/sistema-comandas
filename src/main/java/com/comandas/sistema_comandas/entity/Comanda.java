@@ -1,5 +1,6 @@
 package com.comandas.sistema_comandas.entity;
 import java.time.OffsetDateTime;
+import java.util.List;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -38,4 +39,7 @@ public class Comanda {
     
     @Column (name = "observaciones", length = 255)
     private String observaciones;
+
+    @OneToMany (mappedBy = "comanda")
+    private List<DetalleComanda> detalles;
 }

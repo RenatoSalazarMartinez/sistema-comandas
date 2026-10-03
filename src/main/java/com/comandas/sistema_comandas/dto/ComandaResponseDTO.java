@@ -1,6 +1,8 @@
 package com.comandas.sistema_comandas.dto;
 
 import java.time.OffsetDateTime;
+import java.util.List;
+
 import com.comandas.sistema_comandas.entity.EstadoComanda;
 import lombok.*;
 
@@ -17,4 +19,5 @@ public class ComandaResponseDTO {
     private OffsetDateTime fechaHora;
     private EstadoComanda estado;
     private String observaciones;
+    private List<DetalleComandaResponseDTO> detalles;
 }

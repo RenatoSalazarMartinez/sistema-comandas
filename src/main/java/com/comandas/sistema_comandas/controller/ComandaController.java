@@ -1,8 +1,6 @@
 package com.comandas.sistema_comandas.controller;
 
-import com.comandas.sistema_comandas.dto.ComandaResponseDTO;
-import com.comandas.sistema_comandas.dto.RegistrarComandaDTO;
-import com.comandas.sistema_comandas.entity.Comanda;
+import com.comandas.sistema_comandas.dto.*;
 import com.comandas.sistema_comandas.entity.EstadoComanda;
 import com.comandas.sistema_comandas.service.ComandaService;
 import java.util.*;
@@ -21,7 +19,7 @@ public class ComandaController {
     }
 
     @GetMapping
-    public List<Comanda> obtenerComandasPorEstado(@RequestParam (name = "estado")EstadoComanda estado) {
+    public List<ComandaResponseDTO> obtenerComandasPorEstado(@RequestParam (name = "estado")EstadoComanda estado) {
         return comandaService.obtenerComandasPorEstado(estado);
     }
 
