@@ -6,4 +6,5 @@ import com.comandas.sistema_comandas.entity.*;
 
 public interface ComandaRepository extends JpaRepository<Comanda, Long> {
     List<Comanda> findByEstado(EstadoComanda estado);
+    List<Comanda> findByCuenta(Cuenta cuenta);
 }
