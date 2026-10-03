@@ -115,4 +115,33 @@ public class ComandaService {
         }
         return comandaMapper.convertirAResponse(comandaGuardada);
     }
+
+    @Transactional 
+    public ComandaResponseDTO actualizarEstado(Long idComanda, ActualizarEstadoComandaDTO estadoDTO){
+        Comanda comanda = comandaRepository.findById(idComanda)
+            .orElseThrow(() -> new RuntimeException("La comanda no existe"));
+
+        if (estadoDTO.getEstado() == null) {
+            throw new RuntimeException("El nuevo estado es obligatorio");
+        }
+
+        if (comanda.getEstado() == EstadoComanda.REGISTRADA 
+            && estadoDTO.getEstado() != EstadoComanda.EN_PREPARACION) {
+            throw new RuntimeException("La comanda debe pasar primero a EN_PREPARACION");
+        }
+
+        if (comanda.getEstado() == EstadoComanda.EN_PREPARACION 
+            && estadoDTO.getEstado() != EstadoComanda.LISTA_PARA_SERVIR) {
+            throw new RuntimeException("La comanda debe pasar a LISTA_PARA_SERVIR");
+        }
+
+        if (comanda.getEstado() == EstadoComanda.LISTA_PARA_SERVIR) {
+            throw new RuntimeException("La comanda ya está lista para servir");
+        }
+
+        comanda.setEstado(estadoDTO.getEstado());
+
+        Comanda comandaActualizada = comandaRepository.save(comanda);
+        return comandaMapper.convertirAResponse(comandaActualizada);
+    }
 }

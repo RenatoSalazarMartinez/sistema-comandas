@@ -37,8 +37,16 @@ public class ComandaController {
     @PostMapping
     public ResponseEntity<ComandaResponseDTO> registrarComanda(@RequestBody RegistrarComandaDTO comandaDTO) {
         ComandaResponseDTO respuesta = comandaService.registrarComanda(comandaDTO);
+
         return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(respuesta);   
+    }
+
+    @PatchMapping("/{id}/estado")
+    public ResponseEntity<ComandaResponseDTO> actualizarEstadoComanda(@PathVariable Long id, 
+        @RequestBody ActualizarEstadoComandaDTO estadoDTO){
+            ComandaResponseDTO respuesta = comandaService.actualizarEstado(id, estadoDTO);
+            return ResponseEntity.ok(respuesta);
     }
 }
