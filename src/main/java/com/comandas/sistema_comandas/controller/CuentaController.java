@@ -1,15 +1,14 @@
 package com.comandas.sistema_comandas.controller;
 
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import com.comandas.sistema_comandas.entity.Cuenta;
-import com.comandas.sistema_comandas.entity.EstadoCuenta;
+
+import com.comandas.sistema_comandas.dto.AbrirCuentaDTO;
+import com.comandas.sistema_comandas.entity.*;
 import com.comandas.sistema_comandas.service.CuentaService;
-
 import java.util.Optional;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 @RestController 
@@ -25,4 +24,13 @@ public class CuentaController {
     public Optional<Cuenta> buscarCuentaporMesaYEstado(@RequestParam(name = "mesaId") Long mesaId, @RequestParam(name = "estado") EstadoCuenta estadoCuenta) {
         return cuentaService.buscarCuentaPorMesaYEstado(mesaId, estadoCuenta);
     }
+
+    @PostMapping
+    public ResponseEntity<Cuenta> abrirCuenta(@RequestBody AbrirCuentaDTO abrirCuentaDTO){
+        Cuenta cuenta = cuentaService.abrirCuenta(abrirCuentaDTO.getIdMesa());
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(cuenta);
+    }
+    
 }

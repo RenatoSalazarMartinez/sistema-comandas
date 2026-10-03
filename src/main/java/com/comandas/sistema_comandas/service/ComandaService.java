@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.comandas.sistema_comandas.dto.*;
 import com.comandas.sistema_comandas.entity.*;
+import com.comandas.sistema_comandas.errors.RecursoNoEncontradoException;
 import com.comandas.sistema_comandas.errors.ReglaNegocioException;
 import com.comandas.sistema_comandas.repository.*;
 
@@ -51,25 +52,25 @@ public class ComandaService {
         
         //primero buscamos la cuenta
         Cuenta cuenta  = cuentaRepository.findById(idCuenta)
-            .orElseThrow(() -> new RuntimeException("La cuenta no existe"));
+            .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta no existe"));
 
         //comprobamos que la cuenta este abierta
         if (cuenta.getEstado() != EstadoCuenta.ABIERTA) {
-            throw new RuntimeException("La cuenta no está abierta");
+            throw new ReglaNegocioException("La cuenta no está abierta");
         }
 
         // Buscamos al usuario mesero
         Usuario usuario = usuarioRepository.findById(idMesero)
-            .orElseThrow(() -> new RuntimeException("El mesero no existe"));
+            .orElseThrow(() -> new RecursoNoEncontradoException("El mesero no existe"));
         
         // Comprobamos que el usuario tenga el rol MESERO
         if (!"MESERO".equals(usuario.getRol().getNombre().toUpperCase())) {
-            throw new RuntimeException("El usuario no corresponde al rol MESERO");
+            throw new ReglaNegocioException("El usuario no corresponde al rol MESERO");
         }
 
         // Comprobamos que la comanda al menos tenga un detalle
         if (detalles == null || detalles.isEmpty()) {
-            throw new RuntimeException("La comanda debe tener al menos un detalle");
+            throw new ReglaNegocioException("La comanda debe tener al menos un detalle");
         }
 
         // Recorremos uno por uno todos los objetos que tenemos dentro de detalles
@@ -78,16 +79,16 @@ public class ComandaService {
 
             // buscamos el plato
             Plato plato = platoRepository.findById(idPlato)
-                .orElseThrow(() -> new RuntimeException("El plato no existe"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
 
             if (!plato.getActivo() || !plato.getDisponible()) {
-                throw new RuntimeException("El plato no esta activo o no esta disponible");
+                throw new ReglaNegocioException("El plato no esta activo o no esta disponible");
             }
 
             Integer cantidad = detalleComandaDTO.getCantidad();
 
             if (cantidad == null || cantidad <= 0) {
-                throw new RuntimeException("La cantidad debe ser mayor que cero");
+                throw new ReglaNegocioException("La cantidad debe ser mayor que cero");
             }
         }
 
@@ -103,7 +104,7 @@ public class ComandaService {
         for (DetalleComandaDTO detalleComandaDTO : detalles) {
             Long idPlato = detalleComandaDTO.getIdPlato();
             Plato plato = platoRepository.findById(idPlato)
-                .orElseThrow(() -> new RuntimeException("El plato no existe"));
+                .orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
 
             DetalleComanda detalleComanda = new DetalleComanda();
             detalleComanda.setComanda(comandaGuardada);
@@ -120,7 +121,7 @@ public class ComandaService {
     @Transactional 
     public ComandaResponseDTO actualizarEstado(Long idComanda, ActualizarEstadoComandaDTO estadoDTO){
         Comanda comanda = comandaRepository.findById(idComanda)
-            .orElseThrow(() -> new RuntimeException("La comanda no existe"));
+            .orElseThrow(() -> new RecursoNoEncontradoException("La comanda no existe"));
 
         if (estadoDTO.getEstado() == null) {
             throw new ReglaNegocioException("El nuevo estado es obligatorio");

@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
-import com.comandas.sistema_comandas.entity.EstadoMesa;
-import com.comandas.sistema_comandas.entity.Mesa;
+import com.comandas.sistema_comandas.entity.*;
+import com.comandas.sistema_comandas.errors.*;
 import com.comandas.sistema_comandas.repository.MesaRepository;
 
 @Service 
@@ -23,5 +23,34 @@ public class MesaService {
 
     public Optional<Mesa> obtenerMesaPorId(Long id){
         return mesaRepository.findById(id);
+    }
+
+    public Mesa cambiarEstadoMesa(Long idMesa, EstadoMesa nuevoEstado){
+
+        Mesa mesa = mesaRepository.findById(idMesa)
+            .orElseThrow(() -> new RecursoNoEncontradoException("La mesa no existe"));
+
+        if (nuevoEstado == null) {
+            throw new ReglaNegocioException("El nuevo estado de la mesa es obligatorio");
+        }
+
+        if (mesa.getEstado() == EstadoMesa.LIBRE && nuevoEstado != EstadoMesa.OCUPADA) {
+            throw new ReglaNegocioException("La mesa LIBRE solo puede pasar a OCUPADA");
+        }
+
+        if (mesa.getEstado() == EstadoMesa.OCUPADA && nuevoEstado != EstadoMesa.ESPERANDO_COMIDA) {
+            throw new ReglaNegocioException("La mesa OCUPADA solo puede pasar a ESPERANDO_COMIDA");
+        }
+
+        if (mesa.getEstado() == EstadoMesa.ESPERANDO_COMIDA && nuevoEstado != EstadoMesa.SERVIDA) {
+            throw new ReglaNegocioException("La mesa ESPERANDO_COMIDA solo puede pasar a SERVIDA");
+        }
+
+        if (mesa.getEstado() == EstadoMesa.SERVIDA && nuevoEstado != EstadoMesa.LIBRE) {
+            throw new ReglaNegocioException( "La mesa SERVIDA solo puede pasar a LIBRE");
+        }
+
+        mesa.setEstado(nuevoEstado);
+        return mesaRepository.save(mesa);
     }
 }
