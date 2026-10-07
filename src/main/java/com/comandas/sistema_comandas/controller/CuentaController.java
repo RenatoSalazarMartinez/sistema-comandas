@@ -39,6 +39,10 @@ public class CuentaController {
         return cuentaService.calcularTotalCuenta(idCuenta);
     }
     
+    @GetMapping("/{idCuenta}/total-pagar")
+    public BigDecimal calcularTotalPagar(@PathVariable Long idCuenta) {
+        return cuentaService.calcularTotalPagar(idCuenta);
+    }
 
 
     @PostMapping

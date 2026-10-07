@@ -85,4 +85,15 @@ public class CuentaService {
         }
         return total;
     }
+
+    public BigDecimal calcularTotalPagar(Long idCuenta) {
+
+        Cuenta cuenta = cuentaRepository.findById(idCuenta)
+            .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta no existe"));
+
+        BigDecimal totalConsumos = calcularTotalCuenta(idCuenta);
+        BigDecimal descuento = cuenta.getDescuento();
+
+        return totalConsumos.subtract(descuento);
+    }
 }
