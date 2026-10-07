@@ -4,13 +4,20 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.comandas.sistema_comandas.entity.*;
+import com.comandas.sistema_comandas.entity.Comanda;
+import com.comandas.sistema_comandas.entity.Cuenta;
+import com.comandas.sistema_comandas.entity.DetalleComanda;
+import com.comandas.sistema_comandas.entity.EstadoCuenta;
+import com.comandas.sistema_comandas.entity.EstadoMesa;
+import com.comandas.sistema_comandas.entity.Mesa;
 import com.comandas.sistema_comandas.errors.RecursoNoEncontradoException;
 import com.comandas.sistema_comandas.errors.ReglaNegocioException;
-import com.comandas.sistema_comandas.repository.*;
+import com.comandas.sistema_comandas.repository.ComandaRepository;
+import com.comandas.sistema_comandas.repository.CuentaRepository;
 
 @Service 
 public class CuentaService {
@@ -62,5 +69,20 @@ public class CuentaService {
             .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta no existe"));
 
         return comandaRepository.findByCuenta(cuenta);
+    }
+
+    public BigDecimal calcularTotalCuenta(Long idCuenta) {
+
+        Cuenta cuenta = cuentaRepository.findById(idCuenta)
+            .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta no existe"));
+        List<Comanda> comandas = comandaRepository.findByCuenta(cuenta);
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (Comanda comanda : comandas) {
+            for (DetalleComanda detalle : comanda.getDetalles()) {
+                total = total.add(detalle.getPrecioUnitario().multiply(BigDecimal.valueOf(detalle.getCantidad())));
+            }
+        }
+        return total;
     }
 }

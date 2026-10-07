@@ -4,10 +4,13 @@ package com.comandas.sistema_comandas.controller;
 import com.comandas.sistema_comandas.dto.AbrirCuentaDTO;
 import com.comandas.sistema_comandas.entity.*;
 import com.comandas.sistema_comandas.service.*;
+
+import java.math.BigDecimal;
 import java.util.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 
 
 
@@ -29,6 +32,11 @@ public class CuentaController {
     @GetMapping("/{idCuenta}/comandas")
     public List<Comanda> obtenerComandasDeCuenta(@PathVariable Long idCuenta) {
         return cuentaService.obtenerComandasDeCuenta(idCuenta);
+    }
+    
+    @GetMapping("/{idCuenta}/total")
+    public BigDecimal calcularTotalCuenta(@PathVariable Long idCuenta){
+        return cuentaService.calcularTotalCuenta(idCuenta);
     }
     
 
