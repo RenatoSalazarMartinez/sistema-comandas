@@ -25,7 +25,7 @@ public class CuentaService {
     }
 
     public Optional<Cuenta> buscarCuentaPorMesaYEstado(Long mesaId, EstadoCuenta estado ){
-        return cuentaRepository.findByMesa_IdMesa(mesaId, estado);
+        return cuentaRepository.findByMesa_IdMesaAndEstado(mesaId, estado);
     }
 
     @Transactional 
@@ -37,7 +37,7 @@ public class CuentaService {
             throw new ReglaNegocioException("La mesa se encuentra ocupada");
         }
 
-        Optional<Cuenta> cuentaAbierta = cuentaRepository.findByMesa_IdMesa(idMesa, EstadoCuenta.ABIERTA);
+        Optional<Cuenta> cuentaAbierta = cuentaRepository.findByMesa_IdMesaAndEstado(idMesa, EstadoCuenta.ABIERTA);
         
         if (cuentaAbierta.isPresent()) {
             throw new ReglaNegocioException("La mesa ya tiene una cuenta abierta");

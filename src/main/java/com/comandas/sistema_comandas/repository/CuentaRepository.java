@@ -6,5 +6,5 @@ import com.comandas.sistema_comandas.entity.*;
 
 
 public interface CuentaRepository extends JpaRepository<Cuenta, Long> {
-    Optional<Cuenta> findByMesa_IdMesa(Long mesaId, EstadoCuenta estadoCuenta);
+    Optional<Cuenta> findByMesa_IdMesaAndEstado(Long mesaId, EstadoCuenta estadoCuenta);
 }

@@ -16,7 +16,7 @@ import com.comandas.sistema_comandas.repository.*;
 public class PagoService {
     private final PagoRepository pagoRepository;
     private final CuentaRepository cuentaRepository;
-    private MetodoPagoRepository metodoPagoRepository;
+    private final MetodoPagoRepository metodoPagoRepository;
     private final CuentaService cuentaService;
 
     public PagoService(PagoRepository pagoRepository, CuentaRepository cuentaRepository, MetodoPagoRepository metodoPagoRepository, CuentaService cuentaService) {

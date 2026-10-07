@@ -53,4 +53,18 @@ public class MesaService {
         mesa.setEstado(nuevoEstado);
         return mesaRepository.save(mesa);
     }
+
+
+    public Mesa liberarMesa(Long idMesa) {
+    
+        Mesa mesa = mesaRepository.findById(idMesa)
+            .orElseThrow(() -> new RecursoNoEncontradoException("La mesa no existe"));
+
+        if (mesa.getEstado() != EstadoMesa.OCUPADA && mesa.getEstado() != EstadoMesa.SERVIDA) {
+            throw new ReglaNegocioException("La mesa solo puede liberarse si está OCUPADA o SERVIDA");
+        }
+
+        mesa.setEstado(EstadoMesa.LIBRE);
+        return mesaRepository.save(mesa);
+    }
 }

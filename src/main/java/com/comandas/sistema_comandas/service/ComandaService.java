@@ -22,16 +22,18 @@ public class ComandaService {
     private final PlatoRepository platoRepository;
     private final DetalleComandaRepository detalleComandaRepository;
     private final ComandaMapper comandaMapper;
+    private final MesaService mesaService;
 
     public ComandaService(ComandaRepository comandaRepository, CuentaRepository cuentaRepository,
             UsuarioRepository usuarioRepository, PlatoRepository platoRepository,
-            DetalleComandaRepository detalleComandaRepository, ComandaMapper comandaMapper) {
+            DetalleComandaRepository detalleComandaRepository, ComandaMapper comandaMapper, MesaService mesaService) {
         this.comandaRepository = comandaRepository;
         this.cuentaRepository = cuentaRepository;
         this.usuarioRepository = usuarioRepository;
         this.platoRepository = platoRepository;
         this.detalleComandaRepository = detalleComandaRepository;
         this.comandaMapper = comandaMapper;
+        this.mesaService = mesaService;
     }
 
     public List<ComandaResponseDTO> obtenerComandasPorEstado(EstadoComanda estado){
@@ -100,6 +102,11 @@ public class ComandaService {
         comanda.setObservaciones(comandaDTO.getObservaciones());
 
         Comanda comandaGuardada = comandaRepository.save(comanda);
+        Mesa mesa = cuenta.getMesa();
+
+        if (mesa.getEstado() == EstadoMesa.OCUPADA) {
+            mesaService.cambiarEstadoMesa(mesa.getIdMesa(),EstadoMesa.ESPERANDO_COMIDA);
+        }
 
         for (DetalleComandaDTO detalleComandaDTO : detalles) {
             Long idPlato = detalleComandaDTO.getIdPlato();
@@ -114,6 +121,7 @@ public class ComandaService {
             detalleComanda.setObservacion(detalleComandaDTO.getObservacion());
 
             detalleComandaRepository.save(detalleComanda);
+            comandaGuardada.getDetalles().add(detalleComanda);
         }
         return comandaMapper.convertirAResponse(comandaGuardada);
     }
@@ -144,6 +152,30 @@ public class ComandaService {
         comanda.setEstado(estadoDTO.getEstado());
 
         Comanda comandaActualizada = comandaRepository.save(comanda);
+        List<Comanda> comandasDeCuenta = comandaRepository.findByCuenta(comanda.getCuenta());
+
+        // Comprobamos si todas las comandas están listas para servir
+        boolean todasListas = true;
+
+        for (Comanda comandaCuenta : comandasDeCuenta) {
+            if (comandaCuenta.getEstado() != EstadoComanda.LISTA_PARA_SERVIR) {
+                todasListas = false;
+                break;
+            }
+        }
+
+        // Si todas las comandas están listas, la mesa pasa a SERVIDA
+        if (todasListas) {
+            Mesa mesa = comanda.getCuenta().getMesa();
+
+            if (mesa.getEstado() == EstadoMesa.ESPERANDO_COMIDA) {
+                mesaService.cambiarEstadoMesa(
+                    mesa.getIdMesa(),
+                    EstadoMesa.SERVIDA
+                );
+            }
+        }
+
         return comandaMapper.convertirAResponse(comandaActualizada);
     }
 }

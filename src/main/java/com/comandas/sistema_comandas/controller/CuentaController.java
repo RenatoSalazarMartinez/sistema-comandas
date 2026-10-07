@@ -22,7 +22,7 @@ public class CuentaController {
     private final PagoService pagoService;
     private final CuentaService cuentaService;
 
-    public CuentaController(CuentaService cuentaService, ComandaService comandaService, PagoService pagoService) {
+    public CuentaController(CuentaService cuentaService, PagoService pagoService) {
         this.cuentaService = cuentaService;
         this.pagoService = pagoService;
     }
