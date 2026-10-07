@@ -15,13 +15,16 @@ import org.springframework.web.bind.annotation.*;
 
 
 
+
 @RestController 
 @RequestMapping("/api/cuentas")
 public class CuentaController {
+    private final PagoService pagoService;
     private final CuentaService cuentaService;
 
-    public CuentaController(CuentaService cuentaService, ComandaService comandaService) {
+    public CuentaController(CuentaService cuentaService, ComandaService comandaService, PagoService pagoService) {
         this.cuentaService = cuentaService;
+        this.pagoService = pagoService;
     }
 
     @GetMapping
@@ -44,6 +47,15 @@ public class CuentaController {
         return cuentaService.calcularTotalPagar(idCuenta);
     }
 
+    @GetMapping("/{idCuenta}/total-pagado")
+    public BigDecimal calcularTotalPagado(@PathVariable Long idCuenta) {
+        return pagoService.calcularTotalPagado(idCuenta);
+    }
+    
+    @GetMapping("/{idCuenta}/saldo-pendiente")
+    public BigDecimal calcularSaldoPendiente(@PathVariable Long idCuenta) {
+        return pagoService.calcularSaldoPendiente(idCuenta);
+    }
 
     @PostMapping
     public ResponseEntity<Cuenta> abrirCuenta(@RequestBody AbrirCuentaDTO abrirCuentaDTO){
@@ -53,4 +65,8 @@ public class CuentaController {
             .body(cuenta);
     }
     
+    @PatchMapping("/{idCuenta}/cerrar") 
+    public Cuenta cerrarCuenta(@PathVariable  Long idCuenta){
+        return cuentaService.cerrarCuenta(idCuenta);
+    }
 }

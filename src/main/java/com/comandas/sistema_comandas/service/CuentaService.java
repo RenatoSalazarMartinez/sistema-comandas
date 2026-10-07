@@ -2,22 +2,12 @@ package com.comandas.sistema_comandas.service;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.List;
-import java.util.Optional;
-
+import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import com.comandas.sistema_comandas.entity.Comanda;
-import com.comandas.sistema_comandas.entity.Cuenta;
-import com.comandas.sistema_comandas.entity.DetalleComanda;
-import com.comandas.sistema_comandas.entity.EstadoCuenta;
-import com.comandas.sistema_comandas.entity.EstadoMesa;
-import com.comandas.sistema_comandas.entity.Mesa;
-import com.comandas.sistema_comandas.errors.RecursoNoEncontradoException;
-import com.comandas.sistema_comandas.errors.ReglaNegocioException;
-import com.comandas.sistema_comandas.repository.ComandaRepository;
-import com.comandas.sistema_comandas.repository.CuentaRepository;
+import com.comandas.sistema_comandas.entity.*;
+import com.comandas.sistema_comandas.errors.*;
+import com.comandas.sistema_comandas.repository.*;
 
 @Service 
 public class CuentaService {
@@ -25,11 +15,13 @@ public class CuentaService {
     private final CuentaRepository cuentaRepository;
     private final MesaService mesaService;
     private final ComandaRepository comandaRepository;
+    private final PagoRepository pagoRepository;
 
-    public CuentaService(CuentaRepository cuentaRepository, MesaService mesaService, ComandaRepository comandaRepository) {
+    public CuentaService(CuentaRepository cuentaRepository, MesaService mesaService, ComandaRepository comandaRepository, PagoRepository pagoRepository) {
         this.cuentaRepository = cuentaRepository;
         this.mesaService = mesaService;
         this.comandaRepository = comandaRepository;
+        this.pagoRepository = pagoRepository;
     }
 
     public Optional<Cuenta> buscarCuentaPorMesaYEstado(Long mesaId, EstadoCuenta estado ){
@@ -95,5 +87,38 @@ public class CuentaService {
         BigDecimal descuento = cuenta.getDescuento();
 
         return totalConsumos.subtract(descuento);
+    }
+
+    public Cuenta cerrarCuenta(Long idCuenta) {
+        Cuenta cuenta = cuentaRepository.findById(idCuenta)
+            .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta no existe"));
+
+        if (cuenta.getEstado() != EstadoCuenta.ABIERTA) {
+            throw new ReglaNegocioException("La cuenta no se encuentra abierta"); 
+        }
+
+        BigDecimal totalPagar = calcularTotalPagar(idCuenta);
+        BigDecimal totalPagado = calcularTotalPagado(cuenta);
+        BigDecimal saldoPendiente = totalPagar.subtract(totalPagado);
+
+        if (saldoPendiente.compareTo(BigDecimal.ZERO) >0) {
+            throw new ReglaNegocioException("La cuenta aún tiene saldo pendiente");
+        }
+        
+        cuenta.setFechaCierre(OffsetDateTime.now());
+        cuenta.setEstado(EstadoCuenta.CERRADA);
+        return cuentaRepository.save(cuenta);
+    }
+
+    private BigDecimal calcularTotalPagado(Cuenta cuenta) {
+        List<Pago> pagos = pagoRepository.findByCuenta(cuenta);
+
+        BigDecimal totalPagado = BigDecimal.ZERO;
+
+        for (Pago pago : pagos) {
+            totalPagado = totalPagado.add(pago.getMonto());
+        }
+
+        return totalPagado;
     }
 }
