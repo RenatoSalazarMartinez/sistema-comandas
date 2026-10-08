@@ -261,3 +261,35 @@ body {
 .toast-mesas .toast-body {
     color: #d4d4d8;
 }
+
+
+
+/* =========================================
+   ESTILOS DE LAS TARJETAS EN GESTIONAR-MESAS.HTML
+   ========================================= */
+.gestion-card {
+    background-color: #202023;
+    border: 1px solid #2f2f33;
+    color: var(--text);
+    border-radius: 12px;
+}
+
+.gestion-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+
+.mesa-icon {
+    background-color: rgba(13, 110, 253, 0.15);
+    color: #6ea8fe;
+}
+
+.cuenta-icon {
+    background-color: rgba(25, 135, 84, 0.15);
+    color: #75b798;
+}

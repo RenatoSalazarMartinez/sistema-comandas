@@ -5,8 +5,19 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
+import com.comandas.sistema_comandas.entity.Mesa;
+import com.comandas.sistema_comandas.errors.RecursoNoEncontradoException;
+import com.comandas.sistema_comandas.service.MesaService;
+
 @Controller 
 public class VistaController {
+
+    private final MesaService mesaService;
+
+    public VistaController(MesaService mesaService) {
+        this.mesaService = mesaService;
+    }
+
     @GetMapping("/mesas")
     public String mostrarMesas() {
         return "mesas";
@@ -14,7 +25,11 @@ public class VistaController {
 
     @GetMapping("/mesas/{idMesa}")
     public String gestionarMesa(@PathVariable Long idMesa, Model model) {
-        model.addAttribute("idMesa", idMesa);
+
+        Mesa mesa = mesaService.obtenerMesaPorId(idMesa)
+            .orElseThrow(() -> new RecursoNoEncontradoException("La mesa no existe"));
+            
+        model.addAttribute("mesa", mesa);
         return "gestionar-mesa";
     }
 }
