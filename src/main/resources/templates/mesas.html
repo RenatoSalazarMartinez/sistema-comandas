@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://thymeleaf.org">
+
 <head th:replace="~{fragments/head :: head}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mesas - Sistema de comandas</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
+
 <body>
     <div class="d-flex">
         <!-- Sidebar -->
@@ -13,9 +15,68 @@
 
         <!-- Contenido -->
         <main class="main-content">
-            <h1>Mesas</h1>
-            <p>Gestión de mesas del restaurante.</p>
+            <!-- Encabezado -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h1 class="mb-1">Mesas</h1>
+                    <p class="text-secondary mb-0">Gestiona las mesas y la apertura de cuentas.</p>
+                </div>
+
+                <button class="btn btn-outline-light">
+                    <i class="bi bi-arrow-clockwise me-2"></i>
+                    Actualizar
+                </button>
+            </div>
+
+
+            <!-- Filtros -->
+            <div class="mb-4">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-primary">Todas</button>
+                    <button type="button" class="btn btn-outline-light">Libres</button>
+                    <button type="button" class="btn btn-outline-light">Ocupadas</button>
+                    <button type="button" class="btn btn-outline-light">Esperando comida</button>
+                    <button type="button" class="btn btn-outline-light">Servidas</button>
+                </div>
+            </div>
+
+            <!-- Contenedor de mesas -->
+            <div id="contenedorMesas" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+
+                <!-- Aquí JavaScript generará las mesas -->
+                <div class="col">
+                    <div class="card mesa-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title mb-1">
+                                        Mesa 1
+                                    </h5>
+
+                                    <small class="text-secondary">
+                                        Capacidad: 4 personas
+                                    </small>
+                                </div>
+                                <i class="bi bi-grid-3x3-gap-fill fs-4"></i>
+                            </div>
+
+                            <div class="mt-4">
+                                <span class="badge bg-success">
+                                    LIBRE
+                                </span>
+                            </div>
+
+                            <button class="btn btn-primary w-100 mt-4">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Abrir cuenta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 </body>
+
 </html>

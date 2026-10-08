@@ -198,3 +198,46 @@ body {
 .user-menu:hover {
     color: var(--text);
 }
+
+
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+   ========================================= */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+
+    min-height: 100vh;
+
+    padding: 2rem;
+}
+
+
+/* =========================================
+   TARJETA DE MESA
+   ========================================= */
+
+.mesa-card {
+    background-color: #202023;
+    border: 1px solid #2f2f33;
+
+    color: var(--text);
+
+    border-radius: 12px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.mesa-card:hover {
+    transform: translateY(-2px);
+    border-color: #52525b;
+}
+
+.mesa-card .card-title {
+    color: var(--text);
+}
+
