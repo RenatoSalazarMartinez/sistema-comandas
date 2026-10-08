@@ -241,3 +241,23 @@ body {
     color: var(--text);
 }
 
+/* =========================================
+   TOAST DE MESAS.HTML
+   ========================================= */
+.toast-mesas {
+    background-color: #202023;
+    color: var(--text);
+    border: 1px solid #2f2f33;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.toast-mesas .toast-header {
+    background-color: #202023;
+    color: var(--text);
+    border-bottom: 1px solid #2f2f33;
+}
+
+.toast-mesas .toast-body {
+    color: #d4d4d8;
+}

@@ -55,7 +55,7 @@ async function cargarMesas(estado) {
                             </span>
                         </div>
 
-                        <button class="btn btn-primary w-100 mt-4">
+                        <button class="btn btn-primary w-100 mt-4" data-mesa-id="${mesa.idMesa}">
                             <i class="bi bi-plus-circle me-2"></i>
                             Abrir cuenta
                         </button>
@@ -110,5 +110,63 @@ function activarFiltro(boton) {
     boton.classList.remove("btn-outline-light");
     boton.classList.add("btn-primary");
 }
+
 cargarMesas();
 activarFiltro(btnTodas);
+
+function mostrarToast(mensaje, tipo) {
+
+    const toast = document.getElementById("toastMesas");
+    const titulo = document.getElementById("toastTitulo");
+    const mensajeToast = document.getElementById("toastMensaje");
+    const icono = document.getElementById("toastIcono");
+
+    mensajeToast.textContent = mensaje;
+
+    if (tipo === "success") {
+        titulo.textContent = "Éxito";
+        icono.className = "bi bi-check-circle-fill me-2 text-success";
+    }
+
+    if (tipo === "danger") {
+        titulo.textContent = "Error";
+        icono.className = "bi bi-exclamation-circle-fill me-2 text-danger";
+    }
+
+    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toast);
+
+    toastBootstrap.show();
+}
+
+
+const contenedorMesas = document.getElementById("contenedorMesas");
+
+contenedorMesas.addEventListener("click", async (evento) => {
+
+    const boton = evento.target.closest("button[data-mesa-id]");
+
+    if (!boton) {
+        return;
+    }
+
+    const idMesa = boton.dataset.mesaId;
+
+    console.log("ID de la mesa:", idMesa);
+
+    const respuesta = await fetch("/api/cuentas", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            idMesa: Number(idMesa)
+        })
+    });
+    if (respuesta.ok) {
+        mostrarToast("Cuenta abierta correctamente", "success");
+        cargarMesas();
+    } else {
+        const error = await respuesta.json();
+        mostrarToast(error.message, "danger");
+    }
+});
