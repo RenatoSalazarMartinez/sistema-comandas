@@ -7,6 +7,9 @@ console.log("ID de la mesa:", idMesa);
 
 let cuentaActual = null;
 let comandasActuales = [];
+let platosDisponibles = [];
+let platoSeleccionado = null;
+let detallesNuevaComanda = [];
 
 function renderizarComandas(comandas) {
     console.log("Renderizando comandas:", comandas);
@@ -188,7 +191,7 @@ function renderizarComandas(comandas) {
 
                     ${observacionesHTML}
                     ${accionHTML}
-                    
+
                     <div class="d-flex justify-content-between align-items-center mt-4">
 
                         <span class="text-secondary">
@@ -258,4 +261,157 @@ async function cargarCuenta() {
     renderizarComandas(comandasActuales);
 }
 
+
+async function cargarPlatosDisponibles() {
+
+    const respuesta =
+        await fetch("/api/platos/disponibles");
+
+    platosDisponibles = await respuesta.json();
+
+    console.log("Platos disponibles:", platosDisponibles);
+}
+
+const buscarPlato = document.getElementById("buscarPlato");
+const resultadosPlatos = document.getElementById("resultadosPlatos");
+const btnAgregarDetalle = document.getElementById("btnAgregarDetalle");
+const cantidadPlato = document.getElementById("cantidadPlato");
+const observacionPlato = document.getElementById("observacionPlato");
+const listaDetallesComanda =  document.getElementById("listaDetallesComanda");
+
+
+btnAgregarDetalle.addEventListener("click", () => {
+
+    if (!platoSeleccionado) {
+        alert("Debe seleccionar un plato");
+        return;
+    }
+
+    const cantidad = Number(cantidadPlato.value);
+
+    if (cantidad <= 0) {
+        alert("La cantidad debe ser mayor que cero");
+        return;
+    }
+
+    const observacion = observacionPlato.value.trim();
+
+    const detalle = {
+        idPlato: platoSeleccionado.idPlato,
+        nombrePlato: platoSeleccionado.nombre,
+        precio: platoSeleccionado.precio,
+        cantidad: cantidad,
+        observacion: observacion
+    };
+
+    detallesNuevaComanda.push(detalle);
+
+    console.log(
+        "Detalles de la nueva comanda:",
+        detallesNuevaComanda
+    );
+});
+
+
+buscarPlato.addEventListener("input", () => {
+
+    const texto = buscarPlato.value.trim().toLowerCase();
+    resultadosPlatos.innerHTML = "";
+
+    if (texto === "") {
+        return;
+    }
+
+    const coincidencias = platosDisponibles.filter(plato =>
+        plato.nombre.toLowerCase().includes(texto)
+    );
+
+        if (coincidencias.length === 0) {
+
+        resultadosPlatos.innerHTML = `
+            <div class="text-secondary small p-2">
+                No se encontraron platos.
+            </div>
+        `;
+
+        return;
+    }
+
+    coincidencias.forEach(plato => {
+
+        const resultado = document.createElement("button");
+
+        resultado.type = "button";
+        resultado.className =
+            "btn btn-dark w-100 text-start border-secondary mb-1";
+
+        resultado.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+
+                <span>
+                    ${plato.nombre}
+                </span>
+
+                <span class="text-secondary">
+                    S/ ${plato.precio.toFixed(2)}
+                </span>
+
+            </div>
+        `;
+
+
+        resultado.addEventListener("click", () => {
+
+            platoSeleccionado = plato;
+
+            console.log("Plato seleccionado:", platoSeleccionado);
+
+            buscarPlato.value = plato.nombre;
+
+            resultadosPlatos.innerHTML = "";
+
+            const contenedorSeleccionado =
+                document.getElementById("platoSeleccionado");
+
+            contenedorSeleccionado.innerHTML = `
+                <div class="border border-secondary rounded p-3">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <div class="fw-semibold">
+                                ${plato.nombre}
+                            </div>
+
+                            <small class="text-secondary">
+                                S/ ${plato.precio.toFixed(2)}
+                            </small>
+
+                        </div>
+
+                        <i class="bi bi-check-circle-fill text-success"></i>
+
+                    </div>
+
+                </div>
+            `;
+        });
+
+
+        resultadosPlatos.appendChild(resultado);
+    });
+});
+
 cargarCuenta();
+
+const btnNuevaComanda = document.getElementById("btnNuevaComanda");
+const modalNuevaComandaElement = document.getElementById("modalNuevaComanda");
+const modalNuevaComanda = new bootstrap.Modal(modalNuevaComandaElement);
+
+btnNuevaComanda.addEventListener("click", async() => {
+
+    await cargarPlatosDisponibles();
+    modalNuevaComanda.show();
+
+});
