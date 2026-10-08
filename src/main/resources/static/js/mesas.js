@@ -31,6 +31,30 @@ async function cargarMesas(estado) {
             claseEstado = "bg-info text-dark";
             break;
     }
+    let botonAccion = "";
+    if (mesa.estado === "LIBRE") {
+        botonAccion = `
+            <button
+                class="btn btn-primary w-100 mt-4"
+                data-mesa-id="${mesa.idMesa}"
+                data-accion="abrir-cuenta">
+                <i class="bi bi-plus-circle me-2"></i>
+                Abrir cuenta
+            </button>
+        `;
+    } else if (mesa.estado === "OCUPADA") {
+
+        botonAccion = `
+            <button
+                class="btn btn-primary w-100 mt-4"
+                data-mesa-id="${mesa.idMesa}"
+                data-accion="gestionar-mesa">
+                <i class="bi bi-arrow-right-circle me-2"></i>
+                Gestionar mesa
+            </button>
+        `;
+    }
+
         const tarjeta = `
             <div class="col">
                 <div class="card mesa-card h-100">
@@ -54,11 +78,7 @@ async function cargarMesas(estado) {
                                 ${mesa.estado}
                             </span>
                         </div>
-
-                        <button class="btn btn-primary w-100 mt-4" data-mesa-id="${mesa.idMesa}">
-                            <i class="bi bi-plus-circle me-2"></i>
-                            Abrir cuenta
-                        </button>
+                        ${botonAccion}
                     </div>
                 </div>
             </div>
@@ -150,8 +170,15 @@ contenedorMesas.addEventListener("click", async (evento) => {
     }
 
     const idMesa = boton.dataset.mesaId;
+    const accion = boton.dataset.accion;
 
     console.log("ID de la mesa:", idMesa);
+    console.log("Acción:", accion);
+
+    if (accion === "gestionar-mesa") {
+        window.location.href = `/mesas/${idMesa}`;
+        return;
+    }
 
     const respuesta = await fetch("/api/cuentas", {
         method: "POST",
