@@ -1,4 +1,6 @@
-async function cargarMesas(estado) {
+let estadoFiltroActual = null;
+
+async function cargarMesas(estado = estadoFiltroActual) {
     let url = "/api/mesas";
     if (estado) {
         url += `?estado=${estado}`;
@@ -89,31 +91,36 @@ async function cargarMesas(estado) {
 
 const btnTodas = document.getElementById("btnTodas");
 btnTodas.addEventListener("click", () => {
+    estadoFiltroActual = null;
     cargarMesas();
     activarFiltro(btnTodas);
 });
 
 const btnLibres = document.getElementById("btnLibres");
 btnLibres.addEventListener("click", () => {
-    cargarMesas("LIBRE");
+    estadoFiltroActual = "LIBRE";
+    cargarMesas();
     activarFiltro(btnLibres);
 });
 
 const btnOcupadas = document.getElementById("btnOcupadas");
 btnOcupadas.addEventListener("click", () => {
-    cargarMesas("OCUPADA");
+    estadoFiltroActual = "OCUPADA";
+    cargarMesas();
     activarFiltro(btnOcupadas);
 });
 
 const btnEsperando = document.getElementById("btnEsperando");
 btnEsperando.addEventListener("click", () => {
-    cargarMesas("ESPERANDO_COMIDA");
+    estadoFiltroActual = "ESPERANDO_COMIDA";
+    cargarMesas();
     activarFiltro(btnEsperando);
 });
 
 const btnServidas = document.getElementById("btnServidas");
 btnServidas.addEventListener("click", () => {
-    cargarMesas("SERVIDA");
+    estadoFiltroActual = "SERVIDA";
+    cargarMesas();
     activarFiltro(btnServidas);
 });
 

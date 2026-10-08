@@ -254,6 +254,7 @@ body {
     border: 1px solid #2f2f33;
     border-radius: 10px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    width: min(380px, calc(100vw - 2rem));
 }
 
 .toast-mesas .toast-header {
@@ -715,4 +716,354 @@ body {
 
 .comanda-detalle-card .btn-outline-danger {
     border-radius: 7px;
+}
+
+/* =========================================================
+   COMANDAS REGISTRADAS
+   ========================================================= */
+
+/* Tarjeta principal */
+.comanda-card {
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comanda-card:hover {
+    border-color: #52525b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+
+/* Encabezado */
+.comanda-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.comanda-etiqueta {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #a1a1aa;
+}
+
+.comanda-numero {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #f4f4f5;
+}
+
+.comanda-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: #a1a1aa;
+}
+
+.comanda-meta span {
+    display: inline-flex;
+    align-items: center;
+}
+
+.comanda-meta i {
+    margin-right: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.comanda-meta-separador {
+    color: #52525b;
+}
+
+
+/* Estados */
+.comanda-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.comanda-estado i {
+    font-size: 0.42rem;
+}
+
+.comanda-estado-registrada {
+    background-color: rgba(13, 110, 253, 0.14);
+    color: #7db2ff;
+    border: 1px solid rgba(13, 110, 253, 0.25);
+}
+
+.comanda-estado-preparacion {
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.comanda-estado-lista {
+    background-color: rgba(25, 135, 84, 0.14);
+    color: #6ee7a1;
+    border: 1px solid rgba(25, 135, 84, 0.25);
+}
+
+
+/* Contenido de platos */
+.comanda-contenido {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #3f3f46;
+}
+
+.comanda-seccion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.comanda-seccion-header small {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #a1a1aa;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.comanda-seccion-header h6 {
+    color: #f4f4f5;
+}
+
+.comanda-seccion-header > i {
+    color: #f59e0b;
+    font-size: 1.2rem;
+}
+
+
+/* Lista de platos */
+.comanda-lista-platos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.comanda-detalle-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+}
+
+.comanda-detalle-principal {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.comanda-detalle-cantidad {
+    flex-shrink: 0;
+    min-width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.24);
+
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.comanda-detalle-info {
+    min-width: 0;
+}
+
+.comanda-detalle-nombre {
+    color: #f4f4f5;
+    font-weight: 600;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.comanda-detalle-precio {
+    display: block;
+    margin-top: 0.2rem;
+    color: #a1a1aa;
+}
+
+.comanda-detalle-observacion {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+
+    color: #fbbf24;
+    font-size: 0.82rem;
+}
+
+.comanda-detalle-observacion i {
+    margin-top: 0.1rem;
+}
+
+.comanda-detalle-subtotal {
+    flex-shrink: 0;
+    color: #f4f4f5;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* Observaciones generales */
+.comanda-observaciones-registradas {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+
+    background-color: rgba(245, 158, 11, 0.05);
+    border: 1px solid rgba(245, 158, 11, 0.18);
+    border-radius: 12px;
+}
+
+.comanda-observaciones-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    margin-bottom: 0.45rem;
+
+    color: #fbbf24;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.comanda-observaciones-registradas p {
+    color: #a1a1aa;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+
+/* Pie de la comanda */
+.comanda-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+
+    border-top: 1px solid #3f3f46;
+}
+
+.comanda-total-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.comanda-total-card small {
+    color: #a1a1aa;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.comanda-total-card span {
+    margin-top: 0.15rem;
+    color: #f4f4f5;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+
+/* Acciones */
+.comanda-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.comanda-btn-accion {
+    border-radius: 10px;
+    padding: 0.55rem 1rem;
+    font-weight: 600;
+}
+
+.comanda-btn-cocina {
+    color: #fff;
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.comanda-btn-cocina:hover,
+.comanda-btn-cocina:focus {
+    color: #fff;
+    background-color: #d97706;
+    border-color: #d97706;
+}
+
+.comanda-btn-lista {
+    color: #fff;
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.comanda-btn-lista:hover,
+.comanda-btn-lista:focus {
+    color: #fff;
+    background-color: #157347;
+    border-color: #157347;
+}
+
+
+/* Responsive */
+@media (max-width: 767.98px) {
+
+    .comanda-card-header {
+        flex-direction: column;
+    }
+
+    .comanda-estado {
+        align-self: flex-start;
+    }
+
+    .comanda-detalle-item {
+        flex-direction: column;
+    }
+
+    .comanda-detalle-subtotal {
+        align-self: flex-end;
+    }
+
+    .comanda-card-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .comanda-acciones {
+        justify-content: stretch;
+    }
+
+    .comanda-btn-accion {
+        width: 100%;
+    }
 }

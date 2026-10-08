@@ -42,17 +42,17 @@ function renderizarComandas(comandas) {
 
             case "REGISTRADA":
                 textoEstado = "Registrada";
-                claseEstado = "bg-primary";
+                claseEstado = "comanda-estado comanda-estado-registrada";
                 break;
 
             case "EN_PREPARACION":
                 textoEstado = "En preparación";
-                claseEstado = "bg-warning text-dark";
+                claseEstado = "comanda-estado comanda-estado-preparacion";
                 break;
 
             case "LISTA_PARA_SERVIR":
                 textoEstado = "Lista para servir";
-                claseEstado = "bg-success";
+                claseEstado = "comanda-estado comanda-estado-lista";
                 break;
         }
 
@@ -64,7 +64,7 @@ function renderizarComandas(comandas) {
             accionHTML = `
                 <button
                     type="button"
-                    class="btn btn-primary btn-sm"
+                    class="btn btn-sm comanda-btn-accion comanda-btn-cocina"
                     data-comanda-id="${comanda.idComanda}"
                     data-accion="enviar-cocina">
 
@@ -79,7 +79,7 @@ function renderizarComandas(comandas) {
             accionHTML = `
                 <button
                     type="button"
-                    class="btn btn-success btn-sm"
+                    class="btn btn-sm comanda-btn-accion comanda-btn-lista"
                     data-comanda-id="${comanda.idComanda}"
                     data-accion="marcar-lista">
 
@@ -93,32 +93,40 @@ function renderizarComandas(comandas) {
 
         const detallesHTML = comanda.detalles.map(detalle => {
             return `
-                <div class="d-flex justify-content-between align-items-start py-3 border-bottom border-secondary">
+                <div class="comanda-detalle-item">
 
-                    <div>
-                        <div class="fw-semibold">
-                            ${detalle.cantidad} × ${detalle.nombrePlato}
+                    <div class="comanda-detalle-principal">
+
+                        <div class="comanda-detalle-cantidad">
+                            ${detalle.cantidad}
                         </div>
 
-                        <small class="text-secondary">
-                            S/ ${detalle.precioUnitario.toFixed(2)} c/u
-                        </small>
+                        <div class="comanda-detalle-info">
 
-                        ${
-                            detalle.observacion
-                                ? `
-                                    <div class="mt-1">
-                                        <small class="text-warning">
-                                            <i class="bi bi-chat-left-text me-1"></i>
-                                            ${detalle.observacion}
-                                        </small>
-                                    </div>
-                                `
-                                : ""
-                        }
+                            <div class="comanda-detalle-nombre">
+                                ${detalle.nombrePlato}
+                            </div>
+
+                            <small class="comanda-detalle-precio">
+                                S/ ${detalle.precioUnitario.toFixed(2)} c/u
+                            </small>
+
+                            ${
+                                detalle.observacion
+                                    ? `
+                                        <div class="comanda-detalle-observacion">
+                                            <i class="bi bi-chat-left-text"></i>
+                                            <span>${detalle.observacion}</span>
+                                        </div>
+                                    `
+                                    : ""
+                            }
+
+                        </div>
+
                     </div>
 
-                    <div class="fw-semibold text-light">
+                    <div class="comanda-detalle-subtotal">
                         S/ ${detalle.subtotal.toFixed(2)}
                     </div>
 
@@ -127,82 +135,119 @@ function renderizarComandas(comandas) {
         }).join("");
 
 
-        const observacionesHTML = `
-            <div class="mt-4 pt-3">
+        const observacionesHTML =
+            comanda.observaciones && comanda.observaciones.trim() !== ""
+                ? `
+                    <div class="comanda-observaciones-registradas">
 
-                <small class="text-secondary text-uppercase fw-semibold">
-                    Observaciones
-                </small>
+                        <div class="comanda-observaciones-titulo">
+                            <i class="bi bi-chat-left-text"></i>
+                            Observaciones
+                        </div>
 
-                <p class="text-secondary mb-0 mt-2">
-                    <i class="bi bi-chat-left-text me-1"></i>
-                    ${comanda.observaciones}
-                </p>
+                        <p class="mb-0">
+                            ${comanda.observaciones}
+                        </p>
 
-            </div>
-        `;
+                    </div>
+                `
+                : "";
 
 
         const tarjeta = document.createElement("div");
         tarjeta.className = "col-12";
 
         tarjeta.innerHTML = `
-            <div class="card gestion-card">
+            <div class="card gestion-card comanda-card">
                 <div class="card-body p-4">
 
-                    <div class="d-flex justify-content-between align-items-start">
+                    <!-- Encabezado -->
+                    <div class="comanda-card-header">
 
                         <div>
-                            <small class="text-secondary text-uppercase fw-semibold">
-                                Comanda
-                            </small>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="comanda-etiqueta">
+                                    COMANDA
+                                </span>
 
-                            <h4 class="mt-2 mb-1">
-                                #${comanda.idComanda}
-                            </h4>
+                                <span class="comanda-numero">
+                                    #${comanda.idComanda}
+                                </span>
+                            </div>
 
-                            <p class="text-secondary mb-0">
-                                <i class="bi bi-person me-1"></i>
-                                ${comanda.nombreMesero}
+                            <div class="comanda-meta">
 
-                                <span class="mx-2">-</span>
+                                <span>
+                                    <i class="bi bi-person"></i>
+                                    ${comanda.nombreMesero}
+                                </span>
 
-                                <i class="bi bi-clock me-1"></i>
-                                ${fechaFormateada}
-                            </p>
+                                <span class="comanda-meta-separador">•</span>
+
+                                <span>
+                                    <i class="bi bi-clock"></i>
+                                    ${fechaFormateada}
+                                </span>
+
+                            </div>
                         </div>
 
-                        <span class="badge ${claseEstado}">
+                        <span class="${claseEstado}">
+                            <i class="bi bi-circle-fill"></i>
                             ${textoEstado}
                         </span>
+
                     </div>
 
-                    <div class="mt-4 pt-4 border-top border-secondary">
 
-                        <small class="text-secondary text-uppercase fw-semibold">
-                            Detalle del pedido
-                        </small>
+                    <!-- Detalle -->
+                    <div class="comanda-contenido">
 
-                        <div class="mt-3">
+                        <div class="comanda-seccion-header">
+                            <div>
+                                <small>DETALLE DEL PEDIDO</small>
+
+                                <h6 class="mb-0">
+                                    ${comanda.detalles.length}
+                                    ${comanda.detalles.length === 1 ? "plato" : "platos"}
+                                </h6>
+                            </div>
+
+                            <i class="bi bi-basket3"></i>
+                        </div>
+
+                        <div class="comanda-lista-platos">
                             ${detallesHTML}
                         </div>
 
                     </div>
 
+
+                    <!-- Observaciones -->
                     ${observacionesHTML}
-                    ${accionHTML}
 
-                    <div class="d-flex justify-content-between align-items-center mt-4">
 
-                        <span class="text-secondary">
-                            Total de la comanda
-                        </span>
+                    <!-- Pie -->
+                    <div class="comanda-card-footer">
 
-                        <span class="fs-5 fw-bold text-light">
-                            S/ ${totalComanda.toFixed(2)}
-                        </span>
+                        <div class="comanda-total-card">
+
+                            <small>
+                                TOTAL DE LA COMANDA
+                            </small>
+
+                            <span>
+                                S/ ${totalComanda.toFixed(2)}
+                            </span>
+
+                        </div>
+
+                        <div class="comanda-acciones">
+                            ${accionHTML}
+                        </div>
 
                     </div>
+
                 </div>
             </div>
         `;
