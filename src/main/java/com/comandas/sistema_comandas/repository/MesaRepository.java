@@ -6,5 +6,6 @@ import com.comandas.sistema_comandas.entity.EstadoMesa;
 import com.comandas.sistema_comandas.entity.Mesa;
 
 public interface MesaRepository extends JpaRepository<Mesa, Long>{
-    List<Mesa> findByEstado(EstadoMesa estado);
+    List<Mesa> findByEstadoOrderByNumeroAsc(EstadoMesa estado);
+    List<Mesa> findAllByOrderByNumeroAsc();
 }

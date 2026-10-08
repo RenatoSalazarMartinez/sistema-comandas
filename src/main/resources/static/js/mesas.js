@@ -1,11 +1,17 @@
-async function cargarMesas() {
-    const respuesta = await fetch("/api/mesas");
+async function cargarMesas(estado) {
+    let url = "/api/mesas";
+    if (estado) {
+        url += `?estado=${estado}`;
+    }
 
+    const respuesta = await fetch(url);
     const mesas = await respuesta.json();
-
     const contenedor = document.getElementById("contenedorMesas");
+    contenedor.innerHTML = "";
 
     mesas.forEach(mesa => {
+
+        let claseEstado;
 
         switch (mesa.estado) {
 
@@ -61,4 +67,48 @@ async function cargarMesas() {
     });
 }
 
+const btnTodas = document.getElementById("btnTodas");
+btnTodas.addEventListener("click", () => {
+    cargarMesas();
+    activarFiltro(btnTodas);
+});
+
+const btnLibres = document.getElementById("btnLibres");
+btnLibres.addEventListener("click", () => {
+    cargarMesas("LIBRE");
+    activarFiltro(btnLibres);
+});
+
+const btnOcupadas = document.getElementById("btnOcupadas");
+btnOcupadas.addEventListener("click", () => {
+    cargarMesas("OCUPADA");
+    activarFiltro(btnOcupadas);
+});
+
+const btnEsperando = document.getElementById("btnEsperando");
+btnEsperando.addEventListener("click", () => {
+    cargarMesas("ESPERANDO_COMIDA");
+    activarFiltro(btnEsperando);
+});
+
+const btnServidas = document.getElementById("btnServidas");
+btnServidas.addEventListener("click", () => {
+    cargarMesas("SERVIDA");
+    activarFiltro(btnServidas);
+});
+
+const filtrosMesas = document.getElementById("filtrosMesas");
+function limpiarFiltros() {
+    filtrosMesas.querySelectorAll("button").forEach(boton => {
+        boton.classList.remove("btn-primary");
+        boton.classList.add("btn-outline-light");
+    });
+}
+
+function activarFiltro(boton) {
+    limpiarFiltros();
+    boton.classList.remove("btn-outline-light");
+    boton.classList.add("btn-primary");
+}
 cargarMesas();
+activarFiltro(btnTodas);

@@ -18,11 +18,11 @@ public class MesaService {
     }
 
     public List<Mesa> obtenerTodasLasMesas() {
-        return mesaRepository.findAll();
+        return mesaRepository.findAllByOrderByNumeroAsc();
     }
 
     public List<Mesa> obtenerMesasPorEstado(EstadoMesa estadoMesa){
-        return mesaRepository.findByEstado(estadoMesa);
+        return mesaRepository.findByEstadoOrderByNumeroAsc(estadoMesa);
     }
 
     public Optional<Mesa> obtenerMesaPorId(Long id){
