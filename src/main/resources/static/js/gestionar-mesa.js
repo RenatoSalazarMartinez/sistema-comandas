@@ -279,6 +279,9 @@ const cantidadPlato = document.getElementById("cantidadPlato");
 const observacionPlato = document.getElementById("observacionPlato");
 const listaDetallesComanda =  document.getElementById("listaDetallesComanda");
 const totalNuevaComanda = document.getElementById("totalNuevaComanda");
+const btnCancelarComanda = document.getElementById("btnCancelarComanda");
+const btnRegistrarComanda =document.getElementById("btnRegistrarComanda");
+const platoSeleccionadoContenedor = document.getElementById("platoSeleccionado");
 
 
 btnAgregarDetalle.addEventListener("click", () => {
@@ -318,6 +321,65 @@ btnAgregarDetalle.addEventListener("click", () => {
     observacionPlato.value = "";
 });
 
+btnCancelarComanda.addEventListener("click", () => {
+    limpiarNuevaComanda();
+});
+
+btnRegistrarComanda.addEventListener("click", async () => {
+
+    if (detallesNuevaComanda.length === 0) {
+        alert("Debe agregar al menos un plato a la comanda");
+        return;
+    }
+
+    const detalles = detallesNuevaComanda.map(detalle => {
+
+        return {
+            idPlato: detalle.idPlato,
+            cantidad: detalle.cantidad,
+            observacion: detalle.observacion
+        };
+
+    });
+
+    const comanda = {
+
+        idCuenta: cuentaActual.idCuenta,
+
+        idMesero: 1,
+
+        observaciones: document.getElementById("observacionesComanda").value.trim(),
+
+        detalles: detalles
+
+    };
+    console.log("Comanda a registrar:", comanda);
+
+    try {
+        const respuesta = await fetch("/api/comandas", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(comanda)
+        });
+
+        if (!respuesta.ok) {
+            const error = await respuesta.json();
+            alert(error.message || "No se pudo registrar la comanda");
+            return;
+        }
+
+        alert("Comanda registrada correctamente");
+        modalNuevaComanda.hide();
+        limpiarNuevaComanda();
+        await cargarCuenta();
+
+    } catch (error) {
+        console.error("Error al registrar la comanda:", error);
+        alert("No se pudo conectar con el servidor");
+    }
+});
 
 function renderizarDetallesComanda() {
 
@@ -418,6 +480,21 @@ function actualizarTotalNuevaComanda() {
     totalNuevaComanda.textContent = `S/ ${total.toFixed(2)}`;
 }
 
+
+function limpiarNuevaComanda() {
+    detallesNuevaComanda = [];
+    platoSeleccionado = null;
+    buscarPlato.value = "";
+    cantidadPlato.value = 1;
+    observacionPlato.value = "";
+    observacionesComanda.value = "";
+
+    resultadosPlatos.innerHTML = "";
+    platoSeleccionadoContenedor.innerHTML = "";
+
+    renderizarDetallesComanda();
+    actualizarTotalNuevaComanda();
+}
 
 buscarPlato.addEventListener("input", () => {
 
