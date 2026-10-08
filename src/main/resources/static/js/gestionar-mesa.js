@@ -525,20 +525,24 @@ buscarPlato.addEventListener("input", () => {
         const resultado = document.createElement("button");
 
         resultado.type = "button";
-        resultado.className =
-            "btn btn-dark w-100 text-start border-secondary mb-1";
+        resultado.className = "comanda-resultado-plato";
 
         resultado.innerHTML = `
-            <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="comanda-plato-icono">
+                        <i class="bi bi-egg-fried"></i>
+                    </div>
 
-                <span>
-                    ${plato.nombre}
-                </span>
+                    <span class="fw-semibold">${plato.nombre}</span>
+                </div>
 
-                <span class="text-secondary">
-                    S/ ${plato.precio.toFixed(2)}
-                </span>
-
+                <div class="d-flex align-items-center gap-2">
+                    <span class="precio-plato">
+                        S/ ${plato.precio.toFixed(2)}
+                    </span>
+                    <i class="bi bi-plus-circle text-warning"></i>
+                </div>
             </div>
         `;
 
@@ -557,26 +561,17 @@ buscarPlato.addEventListener("input", () => {
                 document.getElementById("platoSeleccionado");
 
             contenedorSeleccionado.innerHTML = `
-                <div class="border border-secondary rounded p-3">
-
-                    <div class="d-flex justify-content-between align-items-center">
-
+                <div class="comanda-plato-seleccionado">
+                    <div class="d-flex justify-content-between align-items-center gap-2">
                         <div>
-
-                            <div class="fw-semibold">
-                                ${plato.nombre}
+                            <div class="nombre-plato">${plato.nombre}</div>
+                            <div class="precio-plato mt-1">
+                                S/ ${plato.precio.toFixed(2)} por unidad
                             </div>
-
-                            <small class="text-secondary">
-                                S/ ${plato.precio.toFixed(2)}
-                            </small>
-
                         </div>
 
-                        <i class="bi bi-check-circle-fill text-success"></i>
-
+                        <i class="bi bi-check-circle-fill icono-confirmacion"></i>
                     </div>
-
                 </div>
             `;
         });

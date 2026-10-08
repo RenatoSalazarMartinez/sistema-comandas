@@ -297,3 +297,422 @@ body {
     background-color: rgba(25, 135, 84, 0.15);
     color: #75b798;
 }
+
+
+
+/* ========================================
+   MODAL NUEVA COMANDA
+   ======================================== */
+
+.modal-comanda {
+    background: #202023;
+    color: #f4f4f5;
+    border: 1px solid #3f3f46;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.modal-comanda-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid #3f3f46;
+    background: #222225;
+}
+
+.modal-comanda-header .modal-title {
+    color: #f4f4f5;
+}
+
+.modal-comanda-subtitulo {
+    color: #a1a1aa;
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.modal-comanda-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.14);
+    color: #f59e0b;
+    font-size: 1.45rem;
+}
+
+.modal-comanda-mesa {
+    padding: 8px 12px;
+    border: 1px solid #52525b;
+    border-radius: 8px;
+    background: #18181b;
+    color: #fbbf24;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+}
+
+.modal-comanda-body {
+    padding: 26px;
+}
+
+.comanda-seccion,
+.comanda-resumen {
+    height: 100%;
+    padding: 22px;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    background: #27272a;
+}
+
+.comanda-titulo-seccion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.comanda-numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.13);
+    color: #f59e0b;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.comanda-titulo-seccion h6 {
+    color: #f4f4f5;
+    font-size: 0.98rem;
+}
+
+.comanda-titulo-seccion small {
+    color: #a1a1aa;
+    font-size: 0.78rem;
+}
+
+.modal-comanda .form-label {
+    color: #e4e4e7;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.comanda-buscador {
+    position: relative;
+}
+
+.comanda-buscador > i {
+    position: absolute;
+    z-index: 2;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a1a1aa;
+    pointer-events: none;
+}
+
+.modal-comanda .comanda-input,
+.modal-comanda .comanda-buscador .form-control {
+    background: #18181b;
+    color: #f4f4f5;
+    border: 1px solid #52525b;
+    border-radius: 9px;
+    padding: 11px 13px;
+    font-size: 0.88rem;
+}
+
+.modal-comanda .comanda-buscador .form-control {
+    padding-left: 40px;
+}
+
+.modal-comanda .comanda-input::placeholder,
+.modal-comanda .comanda-buscador .form-control::placeholder {
+    color: #71717a;
+}
+
+.modal-comanda .comanda-input:focus,
+.modal-comanda .comanda-buscador .form-control:focus {
+    background: #18181b;
+    color: #f4f4f5;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+}
+
+.modal-comanda textarea {
+    resize: vertical;
+}
+
+.comanda-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.comanda-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    padding: 22px 12px;
+    border: 1px dashed #52525b;
+    border-radius: 10px;
+    text-align: center;
+    color: #a1a1aa;
+}
+
+.comanda-vacio > i {
+    margin-bottom: 12px;
+    color: #f59e0b;
+    font-size: 1.8rem;
+}
+
+.comanda-vacio p {
+    color: #e4e4e7;
+    font-weight: 600;
+}
+
+.comanda-vacio small {
+    font-size: 0.78rem;
+}
+
+.comanda-lista-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.comanda-lista-detalles:empty {
+    display: block;
+}
+
+.comanda-observaciones {
+    padding-top: 18px;
+    border-top: 1px solid #3f3f46;
+}
+
+.comanda-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.07);
+}
+
+.comanda-total small {
+    color: #f4f4f5;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.comanda-total p {
+    margin-top: 5px;
+    color: #a1a1aa;
+    font-size: 0.76rem;
+}
+
+.comanda-total > span {
+    color: #fbbf24;
+    font-size: 1.45rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.comanda-btn-agregar {
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.modal-comanda-footer {
+    padding: 18px 26px;
+    border-top: 1px solid #3f3f46;
+    background: #222225;
+}
+
+.comanda-footer-ayuda {
+    color: #a1a1aa;
+    font-size: 0.78rem;
+}
+
+.comanda-btn-registrar {
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 991.98px) {
+    .modal-comanda-body {
+        padding: 16px;
+    }
+
+    .comanda-seccion,
+    .comanda-resumen {
+        padding: 18px;
+    }
+
+    .comanda-lista-detalles {
+        max-height: 250px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .modal-comanda-header,
+    .modal-comanda-footer {
+        padding: 16px;
+    }
+
+    .modal-comanda-subtitulo {
+        max-width: 220px;
+        line-height: 1.4;
+    }
+
+    .modal-comanda-mesa {
+        display: none;
+    }
+
+    .comanda-footer-ayuda {
+        flex-basis: 100%;
+        margin-bottom: 4px;
+    }
+
+    .modal-comanda-footer > button {
+        flex: 1;
+    }
+
+    .comanda-total > span {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* Resultados dinámicos del buscador */
+
+.comanda-resultado-plato {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+    background: #18181b;
+    color: #f4f4f5;
+    text-align: left;
+    transition: border-color 0.18s ease,
+                background-color 0.18s ease;
+}
+
+.comanda-resultado-plato:hover,
+.comanda-resultado-plato:focus-visible {
+    border-color: #f59e0b;
+    background: #303034;
+    color: #f4f4f5;
+    outline: none;
+}
+
+.comanda-resultado-plato .precio-plato {
+    color: #fbbf24;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.comanda-plato-seleccionado {
+    padding: 14px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.07);
+}
+
+.comanda-plato-seleccionado .nombre-plato {
+    color: #f4f4f5;
+    font-weight: 700;
+}
+
+.comanda-plato-seleccionado .precio-plato {
+    color: #a1a1aa;
+    font-size: 0.82rem;
+}
+
+.comanda-plato-seleccionado .icono-confirmacion {
+    color: #4ade80;
+    font-size: 1.2rem;
+}
+
+
+.comanda-plato-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #27272a;
+    color: #f59e0b;
+}
+
+
+/* Tarjetas del resumen de la comanda */
+
+.comanda-detalle-card {
+    padding: 14px;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    background: #202023;
+    transition: border-color 0.18s ease;
+}
+
+.comanda-detalle-card:hover {
+    border-color: #52525b;
+}
+
+.comanda-detalle-nombre {
+    color: #f4f4f5;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.comanda-cantidad {
+    color: #fbbf24;
+    font-weight: 800;
+}
+
+.comanda-precio-unitario {
+    display: inline-block;
+    margin-top: 5px;
+    color: #a1a1aa;
+    font-size: 0.77rem;
+}
+
+.comanda-detalle-observacion {
+    margin-top: 10px;
+    color: #fbbf24;
+    font-size: 0.76rem;
+    overflow-wrap: anywhere;
+}
+
+.comanda-detalle-subtotal {
+    color: #f4f4f5;
+    font-size: 0.9rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.comanda-detalle-card .btn-outline-danger {
+    border-radius: 7px;
+}

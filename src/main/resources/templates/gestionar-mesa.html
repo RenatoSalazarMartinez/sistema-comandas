@@ -126,155 +126,158 @@
     </div>
 
 
-    <div class="modal fade" id="modalNuevaComanda" tabindex="-1" aria-hidden="true">
 
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content gestion-card">
-                <div class="modal-header">
+    <div class="modal fade" id="modalNuevaComanda" tabindex="-1" aria-labelledby="tituloModalComanda"
+        aria-hidden="true">
 
-                    <h5 class="modal-title">
-                        <i class="bi bi-receipt me-2"></i>
-                        Nueva comanda
-                    </h5>
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content gestion-card modal-comanda">
 
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
-                    </button>
-                </div>
-
-                <div class="modal-body">
-                    <div id="contenedorDetallesComanda">
-
-                        <!-- Buscar plato -->
-                        <div class="mb-4">
-
-                            <label for="buscarPlato" class="form-label fw-semibold">
-                                Plato
-                            </label>
-
-                            <input type="text" id="buscarPlato" class="form-control" placeholder="Buscar plato..."
-                                autocomplete="off">
-
-                            <!-- Resultados de búsqueda -->
-                            <div id="resultadosPlatos" class="mt-2">
-                            </div>
-                            <div id="platoSeleccionado" class="mt-3">
-                            </div>
-
-                            <div class="mt-4">
-
-                                <label for="cantidadPlato" class="form-label fw-semibold">
-                                    Cantidad
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="cantidadPlato"
-                                    class="form-control"
-                                    min="1"
-                                    value="1">
-
-                            </div>
-
-                            <div class="mt-3">
-
-                                <label for="observacionPlato" class="form-label fw-semibold">
-                                    Observación del plato
-                                </label>
-
-                                <textarea
-                                    id="observacionPlato"
-                                    class="form-control"
-                                    rows="2"
-                                    placeholder="Ejemplo: Sin cebolla"></textarea>
-
-                            </div>
-
-                            <div class="mt-3 text-end">
-
-                                <button
-                                    id="btnAgregarDetalle"
-                                    type="button"
-                                    class="btn btn-primary">
-
-                                    <i class="bi bi-plus-lg me-2"></i>
-                                    Agregar plato
-
-                                </button>
-
-                                <div class="mt-4 pt-4 border-top border-secondary">
-
-                                    <div class="mb-3">
-
-                                        <small class="text-secondary text-uppercase fw-semibold">
-                                            Platos de la comanda
-                                        </small>
-
-                                    </div>
-
-                                    <div id="listaDetallesComanda">
-                                        <div class="text-secondary text-center py-3">
-                                            No hay platos agregados.
-                                        </div>
-                                    </div>
-
-
-                                    <div class="mt-4 pt-4 border-top border-secondary">
-
-                                        <div class="mb-2">
-
-                                            <label for="observacionesComanda"
-                                                class="form-label fw-semibold">
-                                                Observaciones de la comanda
-                                            </label>
-
-                                        </div>
-
-                                        <textarea
-                                            id="observacionesComanda"
-                                            class="form-control"
-                                            rows="3"
-                                            placeholder="Ejemplo: Entregar todos los platos juntos"></textarea>
-
-                                    </div>
-
-
-                                    <div class="mt-4 pt-4 border-top border-secondary">
-                                        <div class="d-flex justify-content-between align-items-center">
-
-                                            <span class="text-secondary">
-                                                Total de la comanda
-                                            </span>
-
-                                            <span id="totalNuevaComanda"
-                                                class="fs-5 fw-bold text-light">
-                                                S/ 0.00
-                                            </span>
-
-                                        </div>
-                                    </div>
-
-
-                                </div>
-                            </div>
+                <!-- Encabezado -->
+                <div class="modal-header modal-comanda-header">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="modal-comanda-icono">
+                            <i class="bi bi-receipt-cutoff"></i>
                         </div>
 
+                        <div>
+                            <h5 class="modal-title fw-bold" id="tituloModalComanda">
+                                Nueva comanda
+                            </h5>
+                            <p class="modal-comanda-subtitulo mb-0">
+                                Registra los platos y personaliza el pedido
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 ms-auto">
+                        <span class="modal-comanda-mesa" th:text="|MESA ${mesa.numero}|">
+                            MESA
+                        </span>
+
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Cerrar">
+                        </button>
                     </div>
                 </div>
 
-                <div class="modal-footer">
-                    <button
-                        type="button"
-                        id="btnCancelarComanda"
-                        class="btn btn-outline-light"
-                        data-bs-dismiss="modal">
+                <!-- Contenido -->
+                <div class="modal-body modal-comanda-body">
+                    <div id="contenedorDetallesComanda" class="row g-4">
+
+                        <!-- Columna izquierda: selección de platos -->
+                        <div class="col-lg-7">
+                            <section class="comanda-seccion">
+
+                                <div class="comanda-titulo-seccion">
+                                    <span class="comanda-numero">01</span>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Seleccionar platos</h6>
+                                        <small>Busca y configura los productos</small>
+                                    </div>
+                                </div>
+
+                                <label for="buscarPlato" class="form-label">
+                                    Buscar plato
+                                </label>
+
+                                <div class="comanda-buscador">
+                                    <i class="bi bi-search"></i>
+                                    <input type="text" id="buscarPlato" class="form-control"
+                                        placeholder="Buscar por nombre..." autocomplete="off">
+                                </div>
+
+                                <div id="resultadosPlatos" class="comanda-resultados mt-2">
+                                </div>
+
+                                <div id="platoSeleccionado" class="mt-3">
+                                </div>
+
+                                <div class="row g-3 mt-2">
+                                    <div class="col-md-4">
+                                        <label for="cantidadPlato" class="form-label">
+                                            Cantidad
+                                        </label>
+
+                                        <input type="number" id="cantidadPlato" class="form-control comanda-input"
+                                            min="1" step="1" value="1">
+                                    </div>
+
+                                    <div class="col-md-8">
+                                        <label for="observacionPlato" class="form-label">
+                                            Observación del plato
+                                        </label>
+
+                                        <textarea id="observacionPlato" class="form-control comanda-input" rows="2"
+                                            placeholder="Ej. Sin cebolla"></textarea>
+                                    </div>
+                                </div>
+
+                                <button id="btnAgregarDetalle" type="button"
+                                    class="btn btn-primary w-100 mt-3 comanda-btn-agregar">
+                                    <i class="bi bi-plus-lg me-2"></i>
+                                    Agregar plato
+                                </button>
+
+                            </section>
+                        </div>
+
+                        <!-- Columna derecha: resumen del pedido -->
+                        <div class="col-lg-5">
+                            <section class="comanda-resumen">
+
+                                <div class="comanda-titulo-seccion">
+                                    <span class="comanda-numero">02</span>
+                                    <div>
+                                        <h6 class="mb-1 fw-bold">Resumen del pedido</h6>
+                                        <small>Revisa los platos agregados</small>
+                                    </div>
+                                </div>
+
+                                <div id="listaDetallesComanda" class="comanda-lista-detalles">
+                                    <div class="comanda-vacio">
+                                        <i class="bi bi-basket"></i>
+                                        <p class="mb-1">Tu pedido está vacío</p>
+                                        <small>Busca un plato para comenzar.</small>
+                                    </div>
+                                </div>
+
+                                <div class="comanda-observaciones mt-3">
+                                    <label for="observacionesComanda" class="form-label">
+                                        <i class="bi bi-chat-left-text me-2"></i>
+                                        Observaciones del pedido
+                                    </label>
+
+                                    <textarea id="observacionesComanda" class="form-control comanda-input" rows="3"
+                                        placeholder="Indicaciones generales para cocina..."></textarea>
+                                </div>
+
+                                <div class="comanda-total mt-4">
+                                    <div>
+                                        <small>Total estimado</small>
+                                        <p class="mb-0">Importe del pedido</p>
+                                    </div>
+
+                                    <span id="totalNuevaComanda">S/ 0.00</span>
+                                </div>
+
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pie de acciones -->
+                <div class="modal-footer modal-comanda-footer">
+                    <div class="comanda-footer-ayuda me-auto">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Revisa el pedido antes de registrarlo
+                    </div>
+
+                    <button type="button" id="btnCancelarComanda" class="btn btn-outline-light" data-bs-dismiss="modal">
                         Cancelar
                     </button>
 
-                    <button
-                        type="button"
-                        id="btnRegistrarComanda"
-                        class="btn btn-primary">
-
+                    <button type="button" id="btnRegistrarComanda" class="btn btn-primary comanda-btn-registrar">
                         <i class="bi bi-check-lg me-2"></i>
                         Registrar comanda
                     </button>
