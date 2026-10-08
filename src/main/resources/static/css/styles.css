@@ -33,6 +33,10 @@ body {
     overflow-y: auto;
 }
 
+/* Ocultar visualmente la barra de scroll del sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 0;
+}
 
 /* =========================================
    MARCA DEL SISTEMA
