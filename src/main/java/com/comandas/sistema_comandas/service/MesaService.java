@@ -17,6 +17,10 @@ public class MesaService {
         this.mesaRepository = mesaRepository;
     }
 
+    public List<Mesa> obtenerTodasLasMesas() {
+        return mesaRepository.findAll();
+    }
+
     public List<Mesa> obtenerMesasPorEstado(EstadoMesa estadoMesa){
         return mesaRepository.findByEstado(estadoMesa);
     }

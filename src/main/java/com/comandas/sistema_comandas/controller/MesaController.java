@@ -23,7 +23,11 @@ public class MesaController {
     }
 
     @GetMapping
-    public List<Mesa> obtenerMesasPorEstado(@RequestParam(name = "estado") EstadoMesa estadoMesa) {
+    public List<Mesa> obtenerMesasPorEstado(@RequestParam(name = "estado", required = false) EstadoMesa estadoMesa) {
+        if (estadoMesa == null) {
+            return mesaService.obtenerTodasLasMesas();
+        }
+
         return mesaService.obtenerMesasPorEstado(estadoMesa);
     }
 
