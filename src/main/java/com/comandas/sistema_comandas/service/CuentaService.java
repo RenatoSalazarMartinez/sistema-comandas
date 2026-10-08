@@ -5,6 +5,9 @@ import java.time.OffsetDateTime;
 import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.comandas.sistema_comandas.dto.ComandaMapper;
+import com.comandas.sistema_comandas.dto.ComandaResponseDTO;
 import com.comandas.sistema_comandas.entity.*;
 import com.comandas.sistema_comandas.errors.*;
 import com.comandas.sistema_comandas.repository.*;
@@ -16,12 +19,14 @@ public class CuentaService {
     private final MesaService mesaService;
     private final ComandaRepository comandaRepository;
     private final PagoRepository pagoRepository;
+    private final ComandaMapper comandaMapper;
 
-    public CuentaService(CuentaRepository cuentaRepository, MesaService mesaService, ComandaRepository comandaRepository, PagoRepository pagoRepository) {
+    public CuentaService(CuentaRepository cuentaRepository, MesaService mesaService, ComandaRepository comandaRepository, PagoRepository pagoRepository, ComandaMapper comandaMapper) {
         this.cuentaRepository = cuentaRepository;
         this.mesaService = mesaService;
         this.comandaRepository = comandaRepository;
         this.pagoRepository = pagoRepository;
+        this.comandaMapper = comandaMapper;
     }
 
     public Optional<Cuenta> buscarCuentaPorMesaYEstado(Long mesaId, EstadoCuenta estado ){
@@ -55,12 +60,14 @@ public class CuentaService {
         return cuentaGuardada;
     }
 
-    public List<Comanda> obtenerComandasDeCuenta(Long idCuenta) {
+    public List<ComandaResponseDTO> obtenerComandasDeCuenta(Long idCuenta) {
 
         Cuenta cuenta = cuentaRepository.findById(idCuenta)
             .orElseThrow(() -> new RecursoNoEncontradoException("La cuenta no existe"));
 
-        return comandaRepository.findByCuenta(cuenta);
+        List<Comanda> comandas = comandaRepository.findByCuenta(cuenta);
+
+        return comandas.stream().map(comandaMapper::convertirAResponse).toList();
     }
 
     public BigDecimal calcularTotalCuenta(Long idCuenta) {

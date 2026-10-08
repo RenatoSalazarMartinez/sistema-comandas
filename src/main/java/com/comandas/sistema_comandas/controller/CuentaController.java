@@ -2,6 +2,7 @@ package com.comandas.sistema_comandas.controller;
 
 
 import com.comandas.sistema_comandas.dto.AbrirCuentaDTO;
+import com.comandas.sistema_comandas.dto.ComandaResponseDTO;
 import com.comandas.sistema_comandas.entity.*;
 import com.comandas.sistema_comandas.service.*;
 
@@ -33,7 +34,7 @@ public class CuentaController {
     }
 
     @GetMapping("/{idCuenta}/comandas")
-    public List<Comanda> obtenerComandasDeCuenta(@PathVariable Long idCuenta) {
+    public List<ComandaResponseDTO> obtenerComandasDeCuenta(@PathVariable Long idCuenta) {
         return cuentaService.obtenerComandasDeCuenta(idCuenta);
     }
     
