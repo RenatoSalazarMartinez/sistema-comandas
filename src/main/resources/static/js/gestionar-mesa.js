@@ -306,11 +306,100 @@ btnAgregarDetalle.addEventListener("click", () => {
 
     detallesNuevaComanda.push(detalle);
 
-    console.log(
-        "Detalles de la nueva comanda:",
-        detallesNuevaComanda
-    );
+    console.log("Detalles de la nueva comanda:",detallesNuevaComanda);
+    renderizarDetallesComanda();
+
+    platoSeleccionado = null;
+    buscarPlato.value = "";
+    resultadosPlatos.innerHTML = "";
+    cantidadPlato.value = 1;
+    observacionPlato.value = "";
 });
+
+
+function renderizarDetallesComanda() {
+
+    listaDetallesComanda.innerHTML = "";
+
+    if (detallesNuevaComanda.length === 0) {
+
+        listaDetallesComanda.innerHTML = `
+            <div class="text-secondary text-center py-3">
+                No hay platos agregados.
+            </div>
+        `;
+
+        return;
+    }
+
+    detallesNuevaComanda.forEach((detalle, indice) => {
+
+        const subtotal = detalle.precio * detalle.cantidad;
+        const elemento = document.createElement("div");
+
+        elemento.className = "border border-secondary rounded p-3 mb-2";
+
+        elemento.innerHTML = `
+            <div class="d-flex justify-content-between align-items-start">
+
+                <div>
+
+                    <div class="fw-semibold">
+                        ${detalle.cantidad} × ${detalle.nombrePlato}
+                    </div>
+
+                    <small class="text-secondary">
+                        S/ ${detalle.precio.toFixed(2)} c/u
+                    </small>
+
+                    ${
+                        detalle.observacion
+                            ? `
+                                <div class="mt-1">
+                                    <small class="text-warning">
+                                        <i class="bi bi-chat-left-text me-1"></i>
+                                        ${detalle.observacion}
+                                    </small>
+                                </div>
+                            `
+                            : ""
+                    }
+
+                </div>
+
+                
+                <div class="text-end">
+                    <div class="fw-semibold">
+                        S/ ${subtotal.toFixed(2)}
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-outline-danger mt-2"
+                        data-indice="${indice}">
+
+                        <i class="bi bi-trash me-1"></i>
+                        Eliminar
+
+                    </button>
+                </div>
+            </div>
+        `;
+
+        listaDetallesComanda.appendChild(elemento);
+
+        const btnEliminar = elemento.querySelector("button[data-indice]");
+
+        btnEliminar.addEventListener("click", () => {
+
+            const indice = Number(btnEliminar.dataset.indice);
+            detallesNuevaComanda.splice(indice, 1);
+            console.log("Detalles después de eliminar:",detallesNuevaComanda);
+            renderizarDetallesComanda();
+        });
+    
+    });
+}
 
 
 buscarPlato.addEventListener("input", () => {
