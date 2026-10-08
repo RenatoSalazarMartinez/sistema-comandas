@@ -278,6 +278,7 @@ const btnAgregarDetalle = document.getElementById("btnAgregarDetalle");
 const cantidadPlato = document.getElementById("cantidadPlato");
 const observacionPlato = document.getElementById("observacionPlato");
 const listaDetallesComanda =  document.getElementById("listaDetallesComanda");
+const totalNuevaComanda = document.getElementById("totalNuevaComanda");
 
 
 btnAgregarDetalle.addEventListener("click", () => {
@@ -308,6 +309,7 @@ btnAgregarDetalle.addEventListener("click", () => {
 
     console.log("Detalles de la nueva comanda:",detallesNuevaComanda);
     renderizarDetallesComanda();
+    actualizarTotalNuevaComanda();
 
     platoSeleccionado = null;
     buscarPlato.value = "";
@@ -396,9 +398,24 @@ function renderizarDetallesComanda() {
             detallesNuevaComanda.splice(indice, 1);
             console.log("Detalles después de eliminar:",detallesNuevaComanda);
             renderizarDetallesComanda();
+            actualizarTotalNuevaComanda();
         });
     
     });
+}
+
+
+function actualizarTotalNuevaComanda() {
+
+    let total = 0;
+
+    detallesNuevaComanda.forEach(detalle => {
+
+        const subtotal =  detalle.precio * detalle.cantidad;
+        total += subtotal;
+    });
+
+    totalNuevaComanda.textContent = `S/ ${total.toFixed(2)}`;
 }
 
 
