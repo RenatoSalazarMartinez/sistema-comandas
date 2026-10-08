@@ -16,3 +16,185 @@ body {
     color: var(--text);
     font-family: Arial, sans-serif;
 }
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    height: 100vh;
+    background-color: var(--sidebar);
+    color: var(--text);
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+
+/* =========================================
+   MARCA DEL SISTEMA
+   ========================================= */
+
+.sidebar-brand {
+    border-bottom: 1px solid #27272a;
+}
+
+.sidebar-brand-link {
+    color: var(--text);
+}
+
+.sidebar-brand-link:hover {
+    color: var(--text);
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    color: #18181b;
+    border-radius: 10px;
+    font-size: 1.25rem;
+}
+
+.brand-title {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.brand-subtitle {
+    color: #71717a;
+    font-size: 0.7rem;
+}
+
+
+/* =========================================
+   SECCIONES
+   ========================================= */
+
+.sidebar-section {
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-section-title {
+    color: #71717a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+
+/* =========================================
+   ENLACES
+   ========================================= */
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.7rem 0.75rem;
+    margin-bottom: 0.2rem;
+    border-radius: 8px;
+    color: #a1a1aa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.sidebar-link i {
+    width: 20px;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    background-color: #27272a;
+    color: var(--text);
+}
+
+.sidebar-link.active {
+    background-color: var(--primary);
+    color: #18181b;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   FOOTER SIDEBAR
+   ========================================= */
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.sidebar-divider {
+    border-color: #27272a;
+    opacity: 1;
+}
+
+
+/* =========================================
+   USUARIO
+   ========================================= */
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem;
+    border-radius: 10px;
+    background-color: #1f1f22;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(--primary);
+    color: #18181b;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.user-info {
+    min-width: 0;
+    flex-grow: 1;
+}
+
+.user-name {
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.user-role {
+    color: #71717a;
+
+    font-size: 0.7rem;
+}
+
+.user-menu {
+    color: #71717a;
+    padding: 0.25rem;
+}
+
+.user-menu:hover {
+    color: var(--text);
+}

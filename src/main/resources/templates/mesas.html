@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://thymeleaf.org">
-<head>
+<head th:replace="~{fragments/head :: head}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mesas - Sistema de comandas</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
-    <h1>Mesas del restaurante</h1>
-    <p>La vista funciona correctamente.</p>
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <!-- Contenido -->
+        <main class="main-content">
+            <h1>Mesas</h1>
+            <p>Gestión de mesas del restaurante.</p>
+        </main>
+    </div>
 </body>
 </html>

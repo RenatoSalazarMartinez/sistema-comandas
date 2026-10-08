@@ -1,0 +1,127 @@
+<aside th:fragment="sidebar" class="sidebar d-flex flex-column">
+
+    <!-- Marca del sistema -->
+<div class="sidebar-brand px-3 py-4">
+
+    <a href="#" class="sidebar-brand-link d-flex align-items-center text-decoration-none">
+
+        <div class="brand-icon me-3">
+            <i class="bi bi-egg-fried"></i>
+        </div>
+
+        <div>
+            <div class="brand-title">COMANDAS</div>
+            <small class="brand-subtitle">Sistema de gestión</small>
+        </div>
+    </a>
+</div>
+
+
+    <!-- Navegación -->
+    <nav class="sidebar-nav flex-grow-1 px-3 pt-4">
+
+        <!-- SISTEMA -->
+        <div class="sidebar-section">
+
+            <div class="sidebar-section-title">SISTEMA</div>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/mesas" class="sidebar-link active">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                <span>Mesas</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-receipt"></i>
+                <span>Comandas</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-fire"></i>
+                <span>Cocina</span>
+            </a>
+
+        </div>
+
+
+        <!-- OPERACIONES -->
+        <div class="sidebar-section">
+
+            <div class="sidebar-section-title">
+                Operaciones
+            </div>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-wallet2"></i>
+                <span>Cuentas</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-credit-card"></i>
+                <span>Pagos</span>
+            </a>
+
+        </div>
+
+
+        <!-- ADMINISTRACIÓN -->
+        <div class="sidebar-section">
+
+            <div class="sidebar-section-title">
+                Administración
+            </div>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-egg-fried"></i>
+                <span>Platos</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-tags-fill"></i>
+                <span>Categorías</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-layout-three-columns"></i>
+                <span>Gestión de mesas</span>
+            </a>
+
+            <a href="#" class="sidebar-link">
+                <i class="bi bi-people-fill"></i>
+                <span>Usuarios</span>
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Parte inferior -->
+    <div class="sidebar-footer px-3 pb-3">
+
+        <a href="#" class="sidebar-link">
+            <i class="bi bi-gear-fill"></i>
+            <span>Configuración</span>
+        </a>
+
+        <hr class="sidebar-divider">
+
+        <div class="user-card">
+
+            <div class="user-avatar">JP</div>
+
+            <div class="user-info">
+                <div class="user-name">Juan Pérez</div>
+                <small class="user-role">Mesero</small>
+            </div>
+
+            <button type="button" class="btn btn-link user-menu" title="Opciones de usuario">
+                <i class="bi bi-three-dots-vertical"></i>
+            </button>
+        </div>
+    </div>
+</aside>
