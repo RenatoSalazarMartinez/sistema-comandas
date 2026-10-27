@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <!-- Contenido principal -->
+        <main id="paginaCocina" class="main-content" th:attr="data-url-comandas=@{/api/comandas}"
+            data-intervalo-refresco="30000">
+
+            <!-- =========================================
+                 ENCABEZADO
+                 ========================================= -->
+            <header class="page-header d-flex flex-column flex-sm-row
+                           justify-content-between align-items-sm-center
+                           gap-3 mb-4">
+
+                <div>
+                    <span class="page-eyebrow">Panel operativo</span>
+
+                    <h1 class="page-title mb-1">Cocina</h1>
+
+                    <p class="text-secondary mb-0">
+                        Gestiona los pedidos pendientes y prepara las comandas.
+                    </p>
+                </div>
+
+                <button id="btnActualizarCocina" type="button" class="btn btn-outline-light flex-shrink-0">
+
+                    <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+                    Actualizar pedidos
+
+                </button>
+
+            </header>
+
+
+            <!-- =========================================
+                 ESTADO DE ACTUALIZACIÓN
+                 ========================================= -->
+            <div class="cocina-toolbar d-flex flex-column flex-sm-row
+                        justify-content-between align-items-sm-center
+                        gap-2 mb-4">
+
+                <div class="cocina-actualizacion">
+
+                    <span id="puntoEstadoCocina" class="cocina-punto" aria-hidden="true">
+                    </span>
+
+                    <span id="textoUltimaActualizacion">
+                        Actualizando pedidos...
+                    </span>
+
+                </div>
+
+                <div class="form-check form-switch cocina-auto mb-0">
+
+                    <input id="autoActualizarCocina" class="form-check-input" type="checkbox" role="switch" checked>
+
+                    <label class="form-check-label" for="autoActualizarCocina">
+                        Actualización automática
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 MENSAJES GENERALES
+                 ========================================= -->
+            <div id="mensajeCocina" class="alert alert-danger alert-dismissible
+                        fade show d-none" role="alert" aria-live="polite">
+
+                <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+
+                <span id="textoMensajeCocina">
+                    No se pudieron cargar los pedidos.
+                </span>
+
+                <button type="button"
+                        id="btnCerrarMensajeCocina"
+                        class="btn-close btn-close-white"
+                        aria-label="Cerrar mensaje">
+                </button>
+
+            </div>
+
+
+            <!-- =========================================
+                 TABLERO DE COMANDAS
+                 ========================================= -->
+            <div class="row g-4">
+
+                <!-- =====================================
+                     PENDIENTES DE PREPARACIÓN
+                     ===================================== -->
+                <section class="col-12 col-xl-6" aria-labelledby="tituloComandasRegistradas">
+
+                    <div class="card gestion-card cocina-panel
+                                h-100 overflow-hidden">
+
+                        <div class="card-body p-0 d-flex flex-column">
+
+                            <!-- Encabezado de la columna -->
+                            <header class="cocina-panel-header d-flex
+                                           justify-content-between
+                                           align-items-center gap-3
+                                           p-4 border-bottom border-secondary">
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="gestion-icon gestion-icon-pendientes" aria-hidden="true">
+
+                                        <i class="bi bi-receipt"></i>
+
+                                    </div>
+
+                                    <div class="cocina-panel-texto">
+
+                                        <h2 id="tituloComandasRegistradas" class="h5 mb-1">
+                                            Pendientes
+                                        </h2>
+
+                                        <p class="text-secondary small mb-0">
+                                            Pedidos por comenzar. Más antiguos primero.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <span id="cantidadRegistradas" class="contador-cocina contador-pendientes"
+                                    aria-live="polite" aria-label="0 pedidos pendientes">
+
+                                    0
+
+                                </span>
+
+                            </header>
+
+                            <!-- Contenido de la columna -->
+                            <div class="cocina-panel-body flex-grow-1 p-3 p-md-4">
+
+                                <!-- Cargando -->
+                                <div id="cargandoRegistradas" class="cocina-estado text-center" role="status">
+
+                                    <div class="spinner-border spinner-border-sm" aria-hidden="true">
+                                    </div>
+
+                                    <p class="mt-2 mb-0">
+                                        Cargando pedidos...
+                                    </p>
+
+                                </div>
+
+                                <!-- Lista dinámica -->
+                                <div id="listaComandasRegistradas" class="cocina-lista d-none" data-estado="REGISTRADA"
+                                    role="list" aria-busy="true">
+                                </div>
+
+                                <!-- Estado vacío -->
+                                <div id="vacioRegistradas" class="cocina-estado cocina-vacio
+                                            d-none text-center">
+
+                                    <div class="cocina-vacio-icono" aria-hidden="true">
+
+                                        <i class="bi bi-check2-circle"></i>
+
+                                    </div>
+
+                                    <h3 class="h6 mt-3 mb-1">
+                                        No hay pedidos pendientes
+                                    </h3>
+
+                                    <p class="text-secondary small mb-0">
+                                        Los nuevos pedidos aparecerán aquí automáticamente.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =====================================
+                     EN PREPARACIÓN
+                     ===================================== -->
+                <section class="col-12 col-xl-6" aria-labelledby="tituloComandasPreparacion">
+
+                    <div class="card gestion-card cocina-panel
+                                h-100 overflow-hidden">
+
+                        <div class="card-body p-0 d-flex flex-column">
+
+                            <!-- Encabezado de la columna -->
+                            <header class="cocina-panel-header d-flex
+                                           justify-content-between
+                                           align-items-center gap-3
+                                           p-4 border-bottom border-secondary">
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="gestion-icon gestion-icon-preparacion" aria-hidden="true">
+
+                                        <i class="bi bi-fire"></i>
+
+                                    </div>
+
+                                    <div class="cocina-panel-texto">
+
+                                        <h2 id="tituloComandasPreparacion" class="h5 mb-1">
+                                            En preparación
+                                        </h2>
+
+                                        <p class="text-secondary small mb-0">
+                                            Pedidos que se están elaborando. Más antiguos primero.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <span id="cantidadEnPreparacion" class="contador-cocina contador-preparacion"
+                                    aria-live="polite" aria-label="0 pedidos en preparación">
+
+                                    0
+
+                                </span>
+
+                            </header>
+
+                            <!-- Contenido de la columna -->
+                            <div class="cocina-panel-body flex-grow-1 p-3 p-md-4">
+
+                                <!-- Cargando -->
+                                <div id="cargandoEnPreparacion" class="cocina-estado text-center" role="status">
+
+                                    <div class="spinner-border spinner-border-sm" aria-hidden="true">
+                                    </div>
+
+                                    <p class="mt-2 mb-0">
+                                        Cargando pedidos...
+                                    </p>
+
+                                </div>
+
+                                <!-- Lista dinámica -->
+                                <div id="listaComandasPreparacion" class="cocina-lista d-none"
+                                    data-estado="EN_PREPARACION" role="list" aria-busy="true">
+                                </div>
+
+                                <!-- Estado vacío -->
+                                <div id="vacioEnPreparacion" class="cocina-estado cocina-vacio
+                                            d-none text-center">
+
+                                    <div class="cocina-vacio-icono" aria-hidden="true">
+
+                                        <i class="bi bi-check2-all"></i>
+
+                                    </div>
+
+                                    <h3 class="h6 mt-3 mb-1">
+                                        No hay pedidos en preparación
+                                    </h3>
+
+                                    <p class="text-secondary small mb-0">
+                                        Cuando comience la preparación de un pedido, aparecerá aquí.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript del panel de cocina -->
+    <script th:src="@{/js/cocina.js}" defer></script>
+
+</body>
+
+</html>

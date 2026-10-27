@@ -42,4 +42,12 @@ public class VistaController {
         return "gestionar-mesa";
     }
 
+    
+    @GetMapping("/cocina")
+    public String mostrarCocina(Model model) {
+        model.addAttribute("paginaActiva", "cocina");
+        return "cocina";
+    }
+
+
 }

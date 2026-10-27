@@ -45,10 +45,15 @@
                 <span>Comandas</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            
+            <a th:href="@{/cocina}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'cocina'} ? ' active' : ''">
+
                 <i class="bi bi-fire"></i>
                 <span>Cocina</span>
             </a>
+
 
         </div>
 

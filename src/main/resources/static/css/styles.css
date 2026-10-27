@@ -1796,3 +1796,658 @@ body {
         padding: 0.75rem;
     }
 }
+
+
+/* =========================================================
+   PÁGINA DE COCINA
+   ========================================================= */
+
+/* Contraste de textos secundarios */
+#paginaCocina .text-secondary {
+    color: #a1a1aa !important;
+}
+
+/* Bordes suaves dentro del panel */
+#paginaCocina .border-secondary {
+    border-color: #2f2f33 !important;
+}
+
+
+/* =========================================================
+   BOTÓN DE ACTUALIZACIÓN
+   ========================================================= */
+
+#btnActualizarCocina {
+    padding: 0.55rem 0.95rem;
+
+    border-color: #3f3f46;
+    border-radius: 9px;
+
+    color: #d4d4d8;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#btnActualizarCocina:hover {
+    background-color: #27272a;
+    border-color: #52525b;
+    color: #ffffff;
+}
+
+#btnActualizarCocina:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+#btnActualizarCocina:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#btnActualizarCocina:disabled .bi-arrow-clockwise {
+    display: inline-block;
+    animation: cocina-girar 0.85s linear infinite;
+}
+
+@keyframes cocina-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   BARRA DE ESTADO
+   ========================================================= */
+
+.cocina-toolbar {
+    padding: 0.75rem 1rem;
+
+    background-color: #1e1e21;
+    border: 1px solid #2f2f33;
+    border-radius: 10px;
+}
+
+.cocina-actualizacion {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+
+    min-width: 0;
+
+    color: #a1a1aa;
+    font-size: 0.8rem;
+}
+
+#textoUltimaActualizacion {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.cocina-punto {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+
+    background-color: #71717a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(113, 113, 122, 0.12);
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cocina-punto-disponible {
+    background-color: #4ade80;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.12);
+}
+
+.cocina-punto-actualizando {
+    background-color: #fbbf24;
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.14);
+
+    animation: cocina-pulso 1.1s ease-in-out infinite;
+}
+
+.cocina-punto-error {
+    background-color: #f87171;
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
+}
+
+@keyframes cocina-pulso {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+
+/* =========================================================
+   ACTUALIZACIÓN AUTOMÁTICA
+   ========================================================= */
+
+.cocina-auto .form-check-input {
+    background-color: #18181b;
+    border-color: #52525b;
+    cursor: pointer;
+}
+
+.cocina-auto .form-check-input:not(:checked) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%23a1a1aa'/%3E%3C/svg%3E");
+}
+
+.cocina-auto .form-check-input:checked {
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%2318181b'/%3E%3C/svg%3E");
+}
+
+.cocina-auto .form-check-input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+}
+
+.cocina-auto .form-check-label {
+    color: #a1a1aa;
+    font-size: 0.8rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+
+/* =========================================================
+   MENSAJE DE ERROR
+   ========================================================= */
+
+#mensajeCocina {
+    background-color: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    border-radius: 10px;
+
+    color: #fca5a5;
+}
+
+
+/* =========================================================
+   PANELES DE COMANDAS
+   ========================================================= */
+
+.cocina-panel {
+    border-radius: 12px;
+}
+
+.cocina-panel-header {
+    flex-wrap: wrap;
+
+    background-color: #202023;
+}
+
+.cocina-panel-header .gestion-icon {
+    flex-shrink: 0;
+}
+
+.cocina-panel-texto {
+    min-width: 0;
+}
+
+.cocina-panel-texto h2 {
+    color: #f4f4f5;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.cocina-panel-texto p {
+    color: #8f8f99 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.45;
+}
+
+.gestion-icon-pendientes {
+    background-color: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+}
+
+.gestion-icon-preparacion {
+    background-color: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+}
+
+.contador-cocina {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 32px;
+    flex-shrink: 0;
+
+    margin-left: auto;
+    padding: 0 0.7rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.contador-pendientes {
+    background-color: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+}
+
+.contador-preparacion {
+    background-color: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #fbbf24;
+}
+
+.cocina-panel-body {
+    background-color: #1b1b1e;
+}
+
+
+/* =========================================================
+   ESTADOS DE CARGA Y VACÍO
+   ========================================================= */
+
+.cocina-estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 220px;
+
+    color: #a1a1aa;
+}
+
+.cocina-estado .spinner-border {
+    --bs-spinner-width: 1.25rem;
+    --bs-spinner-height: 1.25rem;
+    --bs-spinner-border-width: 0.15em;
+
+    color: #f59e0b;
+}
+
+.cocina-vacio-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    background-color: rgba(34, 197, 94, 0.08);
+    border: 1px dashed rgba(34, 197, 94, 0.26);
+    border-radius: 16px;
+
+    color: #86efac;
+    font-size: 1.75rem;
+}
+
+.cocina-vacio h3 {
+    color: #f4f4f5;
+    font-weight: 600;
+}
+
+.cocina-vacio p {
+    max-width: 340px;
+    margin-right: auto;
+    margin-left: auto;
+
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   LISTA DE COMANDAS
+   ========================================================= */
+
+.cocina-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cocina-lista .cocina-comanda-card {
+    margin-bottom: 0 !important;
+}
+
+
+/* =========================================================
+   TARJETA DE COMANDA
+   ========================================================= */
+
+#paginaCocina .cocina-comanda-card.border-secondary {
+    background-color: #26262a;
+    border-color: #3a3a40 !important;
+    border-radius: 12px !important;
+
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaCocina .cocina-comanda-card.border-secondary:hover {
+    border-color: #52525b !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* Encabezado */
+#paginaCocina .cocina-comanda-card > div:first-child > .flex-grow-1 {
+    min-width: 0;
+}
+
+#paginaCocina .cocina-comanda-card > div:first-child > .flex-grow-1 > small {
+    display: inline-block;
+
+    color: #fbbf24 !important;
+    font-size: 0.63rem;
+    letter-spacing: 0.1em;
+}
+
+#paginaCocina .cocina-comanda-card h3 {
+    color: #f4f4f5;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+#paginaCocina .cocina-comanda-card .d-flex.flex-wrap.small {
+    color: #8f8f99 !important;
+    font-size: 0.75rem !important;
+}
+
+#paginaCocina .cocina-comanda-card .d-flex.flex-wrap.small i {
+    color: #71717a;
+    font-size: 0.8rem;
+}
+
+/* Badge de estado */
+#paginaCocina .cocina-comanda-card > div:first-child > .badge {
+    flex-shrink: 0;
+
+    padding: 0.35rem 0.6rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+#paginaCocina .cocina-comanda-card > div:first-child > .badge.bg-primary {
+    background-color: rgba(59, 130, 246, 0.14) !important;
+    border-color: rgba(59, 130, 246, 0.26);
+    color: #93c5fd !important;
+}
+
+/* =========================================================
+   PLATOS DE LA COMANDA
+   ========================================================= */
+
+#paginaCocina .cocina-comanda-card h4 {
+    color: #8f8f99;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+#paginaCocina .cocina-lista-platos {
+    display: flex;
+    flex-direction: column;
+}
+
+#paginaCocina .cocina-plato {
+    border-color: #333338 !important;
+}
+
+#paginaCocina .cocina-lista-platos .cocina-plato:last-child {
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+}
+
+#paginaCocina .cocina-plato > .flex-grow-1 {
+    min-width: 0;
+}
+
+/* Cantidad del plato */
+#paginaCocina .cocina-plato .badge {
+    min-width: 38px;
+    flex-shrink: 0;
+
+    padding: 0.35rem 0.45rem;
+
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    border: 1px solid rgba(245, 158, 11, 0.22);
+    border-radius: 8px;
+
+    color: #fbbf24 !important;
+    font-size: 0.8rem !important;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+#paginaCocina .cocina-plato .fw-semibold {
+    color: #f4f4f5;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#paginaCocina .cocina-plato-observacion {
+    color: #fbbf24 !important;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+#paginaCocina .cocina-plato-observacion i {
+    color: #f59e0b;
+}
+
+
+/* =========================================================
+   OBSERVACIONES GENERALES
+   ========================================================= */
+
+#paginaCocina .cocina-observaciones {
+    background-color: rgba(245, 158, 11, 0.06);
+    border-color: rgba(245, 158, 11, 0.2) !important;
+    border-radius: 10px !important;
+}
+
+#paginaCocina .cocina-observaciones > .fw-semibold {
+    color: #fbbf24;
+}
+
+#paginaCocina .cocina-observaciones p {
+    color: #e4e4e7 !important;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   PIE Y ACCIONES DE LA COMANDDA
+   ========================================================= */
+
+#paginaCocina .cocina-comanda-card > div:last-child {
+    margin-top: 1rem !important;
+    padding-top: 0.9rem;
+
+    border-top: 1px solid #333338;
+}
+
+#paginaCocina .cocina-btn-accion {
+    padding: 0.5rem 0.9rem;
+
+    border-radius: 9px;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+#paginaCocina .cocina-btn-accion.btn-warning {
+    background-color: #f59e0b !important;
+    border-color: #f59e0b !important;
+    color: #18181b !important;
+}
+
+#paginaCocina .cocina-btn-accion.btn-warning:hover,
+#paginaCocina .cocina-btn-accion.btn-warning:focus {
+    background-color: #d97706 !important;
+    border-color: #d97706 !important;
+    color: #18181b !important;
+}
+
+#paginaCocina .cocina-btn-accion.btn-success {
+    background-color: rgba(34, 197, 94, 0.14) !important;
+    border-color: rgba(34, 197, 94, 0.34) !important;
+    color: #86efac !important;
+}
+
+#paginaCocina .cocina-btn-accion.btn-success:hover,
+#paginaCocina .cocina-btn-accion.btn-success:focus {
+    background-color: rgba(34, 197, 94, 0.22) !important;
+    border-color: rgba(34, 197, 94, 0.48) !important;
+    color: #bbf7d0 !important;
+}
+
+#paginaCocina .cocina-btn-accion:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+#paginaCocina .cocina-btn-accion:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   TABLERO EN ESCRITORIO
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+    /* Las columnas mantienen una altura fija y hacen scroll interno */
+    .cocina-panel-body {
+        height: calc(100vh - 345px);
+        min-height: 340px;
+
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+    }
+
+    .cocina-panel-body::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .cocina-panel-body::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    .cocina-panel-body::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+    }
+
+    .cocina-panel-body::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 575.98px) {
+
+    .cocina-toolbar {
+        padding: 0.85rem;
+    }
+
+    .cocina-actualizacion {
+        font-size: 0.74rem;
+    }
+
+    .cocina-auto .form-check-label {
+        font-size: 0.74rem;
+    }
+
+    .cocina-panel-header {
+        padding: 1rem !important;
+    }
+
+    .cocina-panel-header .gestion-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .cocina-panel-texto h2 {
+        font-size: 1rem;
+    }
+
+    .cocina-panel-texto p {
+        font-size: 0.7rem !important;
+    }
+
+    .contador-cocina {
+        min-width: 34px;
+        height: 30px;
+        padding: 0 0.55rem;
+    }
+
+    .cocina-panel-body {
+        padding: 1rem !important;
+    }
+
+    #paginaCocina .cocina-comanda-card {
+        padding: 0.85rem !important;
+    }
+
+    #paginaCocina .cocina-comanda-card h3 {
+        font-size: 1.1rem;
+    }
+
+    #paginaCocina .cocina-btn-accion {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cocina-punto-actualizando,
+    #btnActualizarCocina:disabled .bi-arrow-clockwise {
+        animation: none;
+    }
+}
