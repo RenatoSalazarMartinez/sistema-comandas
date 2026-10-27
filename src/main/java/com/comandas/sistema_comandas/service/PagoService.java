@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.comandas.sistema_comandas.dto.PagoResponseDTO;
 import com.comandas.sistema_comandas.dto.RegistrarPagoDTO;
 import com.comandas.sistema_comandas.entity.*;
 import com.comandas.sistema_comandas.errors.RecursoNoEncontradoException;
@@ -29,6 +30,23 @@ public class PagoService {
     public List<Pago> obtenerPagosPorCuenta(Cuenta cuenta){
         return pagoRepository.findByCuenta(cuenta);
     }
+
+    
+    public List<PagoResponseDTO> obtenerTodosLosPagos() {
+
+        return pagoRepository.findAllByOrderByFechaHoraDesc()
+            .stream()
+            .map(pago -> new PagoResponseDTO(
+                pago.getIdPago(),
+                pago.getCuenta().getIdCuenta(),
+                pago.getCuenta().getEstado().name(),
+                pago.getMetodoPago().getNombre(),
+                pago.getMonto(),
+                pago.getFechaHora()
+            ))
+            .toList();
+    }
+
 
     public Pago registrarPago(RegistrarPagoDTO pagoDTO) {
         Cuenta cuenta = cuentaRepository.findById(pagoDTO.getIdCuenta())
@@ -82,4 +100,5 @@ public class PagoService {
         return totalPagar.subtract(totalPagado);
     }
 
+    
 }

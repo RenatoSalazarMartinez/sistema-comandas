@@ -1,9 +1,13 @@
 package com.comandas.sistema_comandas.controller;
 
 
+import com.comandas.sistema_comandas.dto.PagoResponseDTO;
 import com.comandas.sistema_comandas.dto.RegistrarPagoDTO;
 import com.comandas.sistema_comandas.entity.Pago;
 import com.comandas.sistema_comandas.service.PagoService;
+
+import java.util.List;
+
 import org.springframework.web.bind.annotation.*;
 
 
@@ -14,6 +18,11 @@ public class PagoController {
 
     public PagoController(PagoService pagoService) {
         this.pagoService = pagoService;
+    }
+
+    @GetMapping
+    public List<PagoResponseDTO> obtenerTodosLosPagos() {
+        return pagoService.obtenerTodosLosPagos();
     }
 
     @PostMapping

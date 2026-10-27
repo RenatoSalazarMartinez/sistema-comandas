@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <!-- Contenido principal -->
+        <main id="paginaPagos" class="main-content" th:attr="data-url-pagos=@{/api/pagos}">
+
+            <!-- =========================================
+                 ENCABEZADO
+                 ========================================= -->
+            <header class="page-header d-flex flex-column flex-sm-row
+                           justify-content-between align-items-sm-center
+                           gap-3 mb-4">
+
+                <div>
+                    <span class="page-eyebrow">Operaciones</span>
+
+                    <h1 class="page-title mb-1">Historial de pagos</h1>
+
+                    <p class="text-secondary mb-0">
+                        Consulta, filtra y revisa los pagos registrados en el restaurante.
+                    </p>
+                </div>
+
+                <button id="btnActualizarPagos" type="button" class="btn btn-outline-light flex-shrink-0">
+
+                    <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+                    Actualizar
+
+                </button>
+            </header>
+
+            <!-- =========================================
+                 INDICADORES DEL DÍA
+                 ========================================= -->
+            <section class="row g-3 mb-4" aria-label="Resumen de pagos">
+
+                <!-- Recaudado hoy -->
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <article class="card kpi-card h-100">
+
+                        <div class="card-body d-flex align-items-center gap-3">
+
+                            <div class="kpi-icon kpi-icon-recaudado" aria-hidden="true">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+
+                            <div class="kpi-texto">
+
+                                <p class="kpi-label mb-1">Recaudado hoy</p>
+
+                                <p id="kpiRecaudadoHoy" class="kpi-value mb-1">
+                                    S/ 0.00
+                                </p>
+
+                                <p class="kpi-hint mb-0">
+                                    Suma de los pagos del día
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- Pagos hoy -->
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <article class="card kpi-card h-100">
+
+                        <div class="card-body d-flex align-items-center gap-3">
+
+                            <div class="kpi-icon kpi-icon-pagos" aria-hidden="true">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+
+                            <div class="kpi-texto">
+
+                                <p class="kpi-label mb-1">Pagos hoy</p>
+
+                                <p id="kpiPagosHoy" class="kpi-value mb-1">
+                                    0
+                                </p>
+
+                                <p class="kpi-hint mb-0">
+                                    Registrados durante el día
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- Ticket promedio -->
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <article class="card kpi-card h-100">
+
+                        <div class="card-body d-flex align-items-center gap-3">
+
+                            <div class="kpi-icon kpi-icon-promedio" aria-hidden="true">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+
+                            <div class="kpi-texto">
+
+                                <p class="kpi-label mb-1">Ticket promedio</p>
+
+                                <p id="kpiTicketPromedio" class="kpi-value mb-1">
+                                    S/ 0.00
+                                </p>
+
+                                <p class="kpi-hint mb-0">
+                                    Promedio por pago de hoy
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- Método más usado -->
+                <div class="col-12 col-sm-6 col-xl-3">
+
+                    <article class="card kpi-card h-100">
+
+                        <div class="card-body d-flex align-items-center gap-3">
+
+                            <div class="kpi-icon kpi-icon-metodo" aria-hidden="true">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+
+                            <div class="kpi-texto">
+
+                                <p class="kpi-label mb-1">Método más usado</p>
+
+                                <p id="kpiMetodoPrincipal" class="kpi-value text-truncate mb-1"
+                                    title="Sin pagos registrados">
+
+                                    —
+
+                                </p>
+
+                                <p class="kpi-hint mb-0">
+                                    Según los pagos de hoy
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =========================================
+                 HISTORIAL DE PAGOS
+                 ========================================= -->
+            <section class="card gestion-card overflow-hidden" aria-labelledby="tituloPagos">
+
+                <div class="card-body p-0">
+
+                    <!-- Cabecera de la tarjeta -->
+                    <div class="d-flex flex-column flex-sm-row
+                                justify-content-between align-items-sm-center
+                                gap-3 p-4 border-bottom border-secondary">
+
+                        <div>
+
+                            <h2 id="tituloPagos" class="h5 mb-1">
+                                Pagos registrados
+                            </h2>
+
+                            <p class="text-secondary mb-0 small">
+                                Historial ordenado del más reciente al más antiguo.
+                            </p>
+
+                        </div>
+
+                        <span id="cantidadPagos" class="badge rounded-pill bg-secondary" aria-live="polite">
+
+                            0 pagos
+
+                        </span>
+
+                    </div>
+
+                    <!-- Mensaje de error -->
+                    <div id="mensajePagos" class="alert alert-danger alert-dismissible fade show d-none m-3"
+                        role="alert">
+
+                        <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+
+                        <span id="textoMensajePagos">
+                            No se pudo cargar el historial de pagos.
+                        </span>
+
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"
+                            aria-label="Cerrar mensaje">
+                        </button>
+
+                    </div>
+
+                    <!-- Barra de filtros -->
+                    <div class="pagos-toolbar d-flex flex-column flex-lg-row
+                                justify-content-between align-items-lg-center
+                                gap-3 p-4 border-bottom border-secondary">
+
+                        <div class="pagos-buscador">
+
+                            <i class="bi bi-search" aria-hidden="true"></i>
+
+                            <input id="busquedaPagos" type="search" class="form-control"
+                                placeholder="Buscar por N.º de pago o cuenta..." aria-label="Buscar pagos"
+                                autocomplete="off">
+
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+
+                            <!-- Rango de fechas -->
+                            <div id="filtrosRango" class="btn-group filtros-rango" role="group"
+                                aria-label="Filtrar por rango de fechas">
+
+                                <button type="button" class="btn btn-sm filtro-rango" data-rango="hoy"
+                                    aria-pressed="false">
+
+                                    Hoy
+
+                                </button>
+
+                                <button type="button" class="btn btn-sm filtro-rango" data-rango="semana"
+                                    aria-pressed="false">
+
+                                    7 días
+
+                                </button>
+
+                                <button type="button" class="btn btn-sm filtro-rango" data-rango="mes"
+                                    aria-pressed="false">
+
+                                    Este mes
+
+                                </button>
+
+                                <button type="button" class="btn btn-sm filtro-rango active" data-rango="todos"
+                                    aria-pressed="true">
+
+                                    Todos
+
+                                </button>
+
+                            </div>
+
+                            <!-- Método de pago -->
+                            <select id="filtroMetodo" class="form-select filtro-metodo"
+                                aria-label="Filtrar por método de pago">
+
+                                <option value="">Todos los métodos</option>
+
+                            </select>
+
+                            <!-- Limpiar filtros -->
+                            <button id="btnLimpiarFiltros" type="button" class="btn btn-sm btn-outline-light d-none">
+
+                                <i class="bi bi-x-lg me-1" aria-hidden="true"></i>
+                                Limpiar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Estado de carga -->
+                    <div id="cargandoPagos" class="pagos-estado text-center py-5" role="status" aria-live="polite">
+
+                        <div class="spinner-border spinner-border-sm" aria-hidden="true">
+                        </div>
+
+                        <p class="text-secondary mt-3 mb-0">
+                            Cargando historial de pagos...
+                        </p>
+
+                    </div>
+
+                    <!-- Tabla adaptable -->
+                    <div id="contenedorTablaPagos" class="table-responsive d-none">
+
+                        <table class="table tabla-pagos align-middle mb-0">
+
+                            <caption class="visually-hidden">
+                                Historial de pagos registrados, ordenado del más reciente al más antiguo.
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col" class="ps-4">
+                                        N.º de pago
+                                    </th>
+
+                                    <th scope="col">
+                                        Fecha y hora
+                                    </th>
+
+                                    <th scope="col">
+                                        Cuenta
+                                    </th>
+
+                                    <th scope="col">
+                                        Estado
+                                    </th>
+
+                                    <th scope="col">
+                                        Método
+                                    </th>
+
+                                    <th scope="col" class="text-end pe-4">
+                                        Monto
+                                    </th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaPagos"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- Resumen de resultados -->
+                    <div id="resumenPagos" class="pagos-resumen d-none">
+
+                        <span id="textoResumenPagos" class="text-secondary">
+                            Mostrando 0 pagos
+                        </span>
+
+                        <span class="pagos-resumen-total">
+                            Total
+                            <strong id="totalPagos">S/ 0.00</strong>
+                        </span>
+
+                    </div>
+
+                    <!-- Estado vacío / sin resultados -->
+                    <div id="pagosVacios" class="pagos-estado d-none text-center py-5 px-3">
+
+                        <div class="pagos-estado-icono" aria-hidden="true">
+                            <i id="iconoPagosVacios" class="bi bi-receipt"></i>
+                        </div>
+
+                        <h3 id="tituloPagosVacios" class="h5 mt-3 mb-2">
+                            No hay pagos registrados
+                        </h3>
+
+                        <p id="textoPagosVacios" class="text-secondary mb-0">
+                            Cuando se registre un pago, aparecerá en este historial.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript del historial -->
+    <script th:src="@{/js/pagos.js}" defer></script>
+
+</body>
+
+</html>

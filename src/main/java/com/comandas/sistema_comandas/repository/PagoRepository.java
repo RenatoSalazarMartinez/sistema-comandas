@@ -9,4 +9,6 @@ import com.comandas.sistema_comandas.entity.Cuenta;
 
 public interface PagoRepository extends JpaRepository<Pago, Long> {
     List<Pago> findByCuenta(Cuenta cuenta);
+
+    List<Pago> findAllByOrderByFechaHoraDesc();
 }

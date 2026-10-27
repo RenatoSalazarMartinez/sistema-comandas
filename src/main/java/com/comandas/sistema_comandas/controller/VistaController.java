@@ -9,7 +9,7 @@ import com.comandas.sistema_comandas.entity.Mesa;
 import com.comandas.sistema_comandas.errors.RecursoNoEncontradoException;
 import com.comandas.sistema_comandas.service.MesaService;
 
-@Controller 
+@Controller
 public class VistaController {
 
     private final MesaService mesaService;
@@ -19,17 +19,27 @@ public class VistaController {
     }
 
     @GetMapping("/mesas")
-    public String mostrarMesas() {
+    public String mostrarMesas(Model model) {
+        model.addAttribute("paginaActiva", "mesas");
         return "mesas";
+    }
+
+    @GetMapping("/pagos")
+    public String mostrarPagos(Model model) {
+        model.addAttribute("paginaActiva", "pagos");
+        return "pagos";
     }
 
     @GetMapping("/mesas/{idMesa}")
     public String gestionarMesa(@PathVariable Long idMesa, Model model) {
 
         Mesa mesa = mesaService.obtenerMesaPorId(idMesa)
-            .orElseThrow(() -> new RecursoNoEncontradoException("La mesa no existe"));
-            
+                .orElseThrow(() -> new RecursoNoEncontradoException("La mesa no existe"));
+
         model.addAttribute("mesa", mesa);
+        model.addAttribute("paginaActiva", "mesas");
+
         return "gestionar-mesa";
     }
+
 }

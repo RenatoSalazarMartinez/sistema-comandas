@@ -1067,3 +1067,732 @@ body {
         width: 100%;
     }
 }
+
+
+
+
+/* =========================================================
+   PÁGINA DE PAGOS
+   ========================================================= */
+
+/* Mejora el contraste de los textos secundarios */
+.main-content .text-secondary {
+    color: #a1a1aa !important;
+}
+
+/* Bordes suaves dentro de la página de pagos */
+#paginaPagos .border-secondary {
+    border-color: #2f2f33 !important;
+}
+
+
+/* =========================================================
+   ENCABEZADO DE LA PÁGINA
+   ========================================================= */
+
+.page-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    color: #f59e0b;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-title {
+    color: #f4f4f5;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+#btnActualizarPagos {
+    padding: 0.55rem 0.95rem;
+    border-color: #3f3f46;
+    border-radius: 9px;
+    color: #d4d4d8;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#btnActualizarPagos:hover {
+    background-color: #27272a;
+    border-color: #52525b;
+    color: #ffffff;
+}
+
+#btnActualizarPagos.cargando {
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+#btnActualizarPagos.cargando .bi-arrow-clockwise {
+    display: inline-block;
+    animation: pagos-girar 0.8s linear infinite;
+}
+
+@keyframes pagos-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   TARJETAS KPI
+   ========================================================= */
+
+.kpi-card {
+    background-color: #202023;
+    border: 1px solid #2f2f33;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+    border-color: #52525b;
+}
+
+.kpi-card .card-body {
+    padding: 1.1rem 1.25rem;
+}
+
+.kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-size: 1.2rem;
+}
+
+.kpi-icon-recaudado {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+}
+
+.kpi-icon-pagos {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.22);
+    color: #93c5fd;
+}
+
+.kpi-icon-promedio {
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+}
+
+.kpi-icon-metodo {
+    background-color: rgba(168, 85, 247, 0.12);
+    border-color: rgba(168, 85, 247, 0.22);
+    color: #d8b4fe;
+}
+
+.kpi-texto {
+    min-width: 0;
+}
+
+.kpi-label {
+    color: #a1a1aa;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.kpi-value {
+    color: #f4f4f5;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+#kpiRecaudadoHoy {
+    color: #fbbf24;
+}
+
+#kpiMetodoPrincipal {
+    max-width: 100%;
+    font-size: 1.05rem;
+}
+
+.kpi-hint {
+    color: #8f8f99;
+    font-size: 0.72rem;
+}
+
+
+/* =========================================================
+   CABECERA DE LA TARJETA
+   ========================================================= */
+
+#cantidadPagos {
+    padding: 0.45rem 0.8rem;
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: #fbbf24 !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#mensajePagos {
+    background-color: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.28);
+    border-radius: 10px;
+    color: #fca5a5;
+}
+
+
+/* =========================================================
+   BARRA DE FILTROS
+   ========================================================= */
+
+.pagos-toolbar {
+    background-color: #1e1e21;
+}
+
+.pagos-buscador {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.pagos-buscador > i {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 14px;
+
+    transform: translateY(-50%);
+
+    color: #71717a;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.pagos-buscador .form-control {
+    padding: 0.6rem 0.85rem 0.6rem 2.5rem;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+
+    color: #f4f4f5;
+    font-size: 0.85rem;
+}
+
+.pagos-buscador .form-control::placeholder {
+    color: #71717a;
+}
+
+.pagos-buscador .form-control:focus {
+    background-color: #18181b;
+    border-color: #f59e0b;
+    color: #f4f4f5;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+}
+
+/* Botones de rango de fecha */
+.filtros-rango {
+    display: inline-flex;
+    flex-wrap: wrap;
+
+    overflow: hidden;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+}
+
+.filtro-rango {
+    margin-left: 0 !important;
+    padding: 0.5rem 0.8rem;
+
+    background-color: transparent;
+    border: 0;
+    border-right: 1px solid #3f3f46;
+    border-radius: 0 !important;
+
+    color: #a1a1aa;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.filtro-rango:last-child {
+    border-right: 0;
+}
+
+.filtro-rango:hover {
+    background-color: #27272a;
+    color: #f4f4f5;
+}
+
+.filtro-rango.active {
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+}
+
+.filtro-rango:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: -2px;
+}
+
+/* Selector de método de pago */
+.filtro-metodo {
+    width: auto;
+    min-width: 180px;
+    padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+
+    background-color: #18181b;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23a1a1aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 14px 10px;
+
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+
+    color: #f4f4f5;
+    font-size: 0.8rem;
+}
+
+.filtro-metodo:focus {
+    background-color: #18181b;
+    border-color: #f59e0b;
+    color: #f4f4f5;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+}
+
+.filtro-metodo option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+#btnLimpiarFiltros {
+    padding: 0.5rem 0.75rem;
+
+    border-color: #3f3f46;
+    border-radius: 9px;
+
+    color: #a1a1aa;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+#btnLimpiarFiltros:hover {
+    background-color: #27272a;
+    border-color: #52525b;
+    color: #f4f4f5;
+}
+
+
+/* =========================================================
+   ESTADOS: CARGA, VACÍO Y ERROR
+   ========================================================= */
+
+.pagos-estado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 200px;
+
+    color: #a1a1aa;
+}
+
+.pagos-estado .spinner-border {
+    --bs-spinner-width: 1.25rem;
+    --bs-spinner-height: 1.25rem;
+    --bs-spinner-border-width: 0.15em;
+
+    color: #f59e0b;
+}
+
+.pagos-estado-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px dashed rgba(245, 158, 11, 0.28);
+    border-radius: 16px;
+
+    color: #f59e0b;
+    font-size: 1.75rem;
+}
+
+
+/* =========================================================
+   TABLA DE PAGOS
+   ========================================================= */
+
+.tabla-pagos {
+    --bs-table-bg: transparent;
+    --bs-table-color: #f4f4f5;
+    --bs-table-border-color: #2f2f33;
+    --bs-table-hover-bg: transparent;
+    --bs-table-hover-color: #f4f4f5;
+
+    width: 100%;
+    margin: 0;
+
+    font-size: 0.875rem;
+}
+
+.tabla-pagos thead th {
+    padding: 0.9rem 1rem;
+
+    background-color: #1c1c1f;
+    border-bottom: 1px solid #3f3f46;
+
+    color: #8f8f99;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla-pagos tbody td {
+    padding: 0.9rem 1rem;
+
+    border-bottom: 1px solid #2b2b2f;
+    color: #d4d4d8;
+}
+
+.tabla-pagos tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.tabla-pagos tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+.tabla-pagos tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Scroll horizontal discreto en tablet/escritorio */
+#contenedorTablaPagos::-webkit-scrollbar {
+    height: 8px;
+}
+
+#contenedorTablaPagos::-webkit-scrollbar-track {
+    background-color: #18181b;
+}
+
+#contenedorTablaPagos::-webkit-scrollbar-thumb {
+    background-color: #3f3f46;
+    border-radius: 999px;
+}
+
+#contenedorTablaPagos::-webkit-scrollbar-thumb:hover {
+    background-color: #52525b;
+}
+
+@media (min-width: 992px) {
+    .tabla-pagos {
+        min-width: 700px;
+    }
+}
+
+/* Contenido de las celdas */
+.pago-id {
+    color: #f4f4f5;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.pago-fecha {
+    display: block;
+    color: #e4e4e7;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.pago-hora {
+    display: block;
+    margin-top: 0.1rem;
+
+    color: #a1a1aa;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pago-cuenta-principal {
+    display: block;
+    color: #f4f4f5;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.pago-cuenta-secundaria {
+    display: block;
+    margin-top: 0.1rem;
+
+    color: #a1a1aa;
+    font-size: 0.73rem;
+}
+
+.pago-monto {
+    color: #fbbf24;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Badges de método de pago */
+.badge-metodo,
+.badge-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+
+    padding: 0.32rem 0.6rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.badge-metodo i {
+    font-size: 0.82rem;
+}
+
+.metodo-efectivo {
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+.metodo-tarjeta {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+}
+
+.metodo-yape {
+    background-color: rgba(168, 85, 247, 0.12);
+    border-color: rgba(168, 85, 247, 0.25);
+    color: #d8b4fe;
+}
+
+.metodo-plin {
+    background-color: rgba(6, 182, 212, 0.12);
+    border-color: rgba(6, 182, 212, 0.25);
+    color: #67e8f9;
+}
+
+.metodo-otro {
+    background-color: #27272a;
+    border-color: #3f3f46;
+    color: #d4d4d8;
+}
+
+/* Badges de estado de cuenta */
+.estado-abierta {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #fbbf24;
+}
+
+.estado-cerrada,
+.estado-pagada {
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+.estado-anulada {
+    background-color: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+}
+
+.estado-otro {
+    background-color: #27272a;
+    border-color: #3f3f46;
+    color: #d4d4d8;
+}
+
+
+/* =========================================================
+   RESUMEN INFERIOR
+   ========================================================= */
+
+.pagos-resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1rem 1.5rem;
+
+    background-color: #1c1c1f;
+    border-top: 1px solid #2f2f33;
+
+    font-size: 0.8rem;
+}
+
+.pagos-resumen-total {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+
+    color: #a1a1aa;
+    font-size: 0.8rem;
+}
+
+.pagos-resumen-total strong {
+    color: #fbbf24;
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .pagos-buscador {
+        flex-basis: 100%;
+        width: 100%;
+        max-width: none;
+    }
+
+    /* La tabla pasa a tarjetas verticales */
+    #contenedorTablaPagos {
+        overflow: visible;
+    }
+
+    .tabla-pagos {
+        display: block;
+        min-width: 0;
+    }
+
+    .tabla-pagos thead {
+        display: none;
+    }
+
+    .tabla-pagos tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        padding: 1rem;
+    }
+
+    .tabla-pagos tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.75rem 1rem;
+
+        padding: 1rem;
+
+        background-color: #1c1c1f;
+        border: 1px solid #2f2f33;
+        border-radius: 12px;
+    }
+
+    .tabla-pagos tbody tr:hover {
+        background-color: #1c1c1f;
+    }
+
+    .tabla-pagos tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+
+        min-width: 0;
+        padding: 0 !important;
+
+        border: 0;
+    }
+
+    .tabla-pagos tbody td::before {
+        content: attr(data-label);
+
+        color: #8f8f99;
+        font-size: 0.63rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .tabla-pagos tbody td:nth-child(even) {
+        align-items: flex-end;
+        justify-self: end;
+        text-align: right;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .page-header > .btn {
+        width: 100%;
+    }
+
+    .pagos-toolbar {
+        padding: 1rem !important;
+    }
+
+    .filtros-rango {
+        width: 100%;
+    }
+
+    .filtro-rango {
+        flex: 1 1 0;
+        padding: 0.5rem 0.3rem;
+        font-size: 0.74rem;
+    }
+
+    .filtro-metodo {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    #btnLimpiarFiltros {
+        width: 100%;
+    }
+
+    .pagos-resumen {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 1rem;
+    }
+
+    .tabla-pagos tbody {
+        padding: 0.75rem;
+    }
+}

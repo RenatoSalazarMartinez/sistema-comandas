@@ -30,10 +30,15 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="/mesas" class="sidebar-link active">
+            
+            <a th:href="@{/mesas}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'mesas'} ? ' active' : ''">
+
                 <i class="bi bi-grid-3x3-gap-fill"></i>
                 <span>Mesas</span>
             </a>
+
 
             <a href="#" class="sidebar-link">
                 <i class="bi bi-receipt"></i>
@@ -60,10 +65,15 @@
                 <span>Cuentas</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            
+            <a th:href="@{/pagos}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'pagos'} ? ' active' : ''">
+
                 <i class="bi bi-credit-card"></i>
                 <span>Pagos</span>
             </a>
+
 
         </div>
 
