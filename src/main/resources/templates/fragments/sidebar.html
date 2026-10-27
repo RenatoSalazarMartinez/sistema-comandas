@@ -95,7 +95,10 @@
                 <span>Platos</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a th:href="@{/categorias}"
+                class="sidebar-link"
+                th:classappend="${paginaActiva == 'categorias'} ? ' active' : ''">
+
                 <i class="bi bi-tags-fill"></i>
                 <span>Categorías</span>
             </a>

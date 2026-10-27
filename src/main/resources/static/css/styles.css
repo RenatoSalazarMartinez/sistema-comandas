@@ -2451,3 +2451,657 @@ body {
         animation: none;
     }
 }
+
+
+/* =========================================================
+   MÓDULO DE CATEGORÍAS
+   ========================================================= */
+
+#paginaCategorias {
+    --categoria-fondo: #18181b;
+    --categoria-panel: #202023;
+    --categoria-panel-hover: #27272a;
+    --categoria-borde: #3f3f46;
+    --categoria-texto: #f4f4f5;
+    --categoria-secundario: #a1a1aa;
+    --categoria-ambar: #f59e0b;
+    --categoria-ambar-hover: #d97706;
+
+    color: var(--categoria-texto);
+}
+
+#paginaCategorias .text-secondary {
+    color: var(--categoria-secundario) !important;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+#paginaCategorias > header {
+    margin-bottom: 2rem !important;
+}
+
+#paginaCategorias > header > div > span {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+
+    color: #fbbf24;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+#paginaCategorias > header h1 {
+    color: var(--categoria-texto);
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+#paginaCategorias > header p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#btnActualizarCategorias {
+    padding: 0.65rem 1rem;
+
+    background-color: transparent;
+    border: 1px solid var(--categoria-borde);
+    border-radius: 10px;
+
+    color: #d4d4d8;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#btnActualizarCategorias:hover {
+    background-color: var(--categoria-panel-hover);
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+#btnActualizarCategorias:focus-visible {
+    outline: 2px solid var(--categoria-ambar);
+    outline-offset: 3px;
+}
+
+#btnActualizarCategorias:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   TARJETAS PRINCIPALES
+   ========================================================= */
+
+#paginaCategorias .gestion-card {
+    background-color: var(--categoria-fondo);
+    border: 1px solid #303036;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+#paginaCategorias .row.g-4 > section > .gestion-card {
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaCategorias .row.g-4 > section > .gestion-card:hover {
+    border-color: #45454d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+
+/* =========================================================
+   ICONO Y ENCABEZADO DEL FORMULARIO
+   ========================================================= */
+
+#paginaCategorias .gestion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.24);
+    border-radius: 13px;
+
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+#tituloFormularioCategoria,
+#tituloListadoCategorias {
+    color: var(--categoria-texto);
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+#textoFormularioCategoria {
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   FORMULARIO
+   ========================================================= */
+
+#paginaCategorias .form-label {
+    margin-bottom: 0.55rem;
+
+    color: #e4e4e7;
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+#paginaCategorias .form-label .text-secondary {
+    font-weight: 400;
+}
+
+#paginaCategorias .form-control,
+#paginaCategorias .form-select {
+    min-height: 44px;
+    padding: 0.7rem 0.85rem;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+
+    color: #f4f4f5;
+    font-size: 0.88rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+#paginaCategorias textarea.form-control {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+#paginaCategorias .form-control::placeholder {
+    color: #71717a;
+    opacity: 1;
+}
+
+#paginaCategorias .form-control:hover,
+#paginaCategorias .form-select:hover {
+    border-color: #52525b;
+}
+
+#paginaCategorias .form-control:focus,
+#paginaCategorias .form-select:focus {
+    background-color: #1c1c20;
+    border-color: var(--categoria-ambar);
+    color: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+    outline: none;
+}
+
+#paginaCategorias .form-select {
+    color-scheme: dark;
+}
+
+#paginaCategorias .form-select option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+#paginaCategorias .form-text {
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+#paginaCategorias .form-control:disabled,
+#paginaCategorias .form-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   BOTONES DEL FORMULARIO
+   ========================================================= */
+
+#paginaCategorias #btnGuardarCategoria {
+    min-height: 45px;
+    padding: 0.7rem 1rem;
+
+    background-color: var(--categoria-ambar);
+    border: 1px solid var(--categoria-ambar);
+    border-radius: 10px;
+
+    color: #18181b;
+    font-size: 0.86rem;
+    font-weight: 750;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaCategorias #btnGuardarCategoria:hover {
+    background-color: var(--categoria-ambar-hover);
+    border-color: var(--categoria-ambar-hover);
+
+    box-shadow: 0 5px 15px rgba(217, 119, 6, 0.15);
+}
+
+#paginaCategorias #btnGuardarCategoria:active {
+    transform: translateY(1px);
+}
+
+#paginaCategorias #btnGuardarCategoria:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 3px;
+}
+
+#paginaCategorias #btnGuardarCategoria:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#paginaCategorias #btnCancelarEdicion {
+    min-height: 43px;
+    border-radius: 10px;
+
+    color: #d4d4d8;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+#paginaCategorias #btnCancelarEdicion:hover {
+    background-color: #27272a;
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   CABECERA DEL LISTADO
+   ========================================================= */
+
+#paginaCategorias .border-bottom.border-secondary {
+    border-color: #333338 !important;
+}
+
+#paginaCategorias .badge.rounded-pill {
+    padding: 0.5rem 0.75rem;
+
+    background-color: #303036 !important;
+    border: 1px solid #45454d;
+
+    color: #e4e4e7;
+    font-size: 0.74rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   FILTRO POR ESTADO
+   ========================================================= */
+
+#paginaCategorias label[for="filtroEstadoCategorias"] {
+    color: #a1a1aa;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+#paginaCategorias #filtroEstadoCategorias {
+    width: 100%;
+    max-width: 220px;
+
+    min-height: 39px;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+
+    font-size: 0.8rem;
+}
+
+
+/* =========================================================
+   TABLA DE CATEGORÍAS
+   ========================================================= */
+
+#paginaCategorias #contenedorTablaCategorias {
+    scrollbar-width: thin;
+    scrollbar-color: #52525b #18181b;
+}
+
+#paginaCategorias .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-border-color: #303036;
+
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+#paginaCategorias .table thead th {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    background-color: #202023;
+    border-bottom: 1px solid #3f3f46;
+
+    color: #a1a1aa;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+#paginaCategorias .table tbody td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    border-color: #303036;
+    font-size: 0.83rem;
+}
+
+#paginaCategorias .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#paginaCategorias .table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+#paginaCategorias .table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+#paginaCategorias .table tbody td:first-child {
+    color: #f4f4f5;
+    font-weight: 650;
+}
+
+#paginaCategorias .table tbody td:nth-child(2) {
+    min-width: 160px;
+    max-width: 280px;
+
+    color: #a1a1aa;
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+}
+
+#paginaCategorias .table tbody td:last-child {
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   INSIGNIAS DE ESTADO
+   ========================================================= */
+
+#paginaCategorias .table .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    padding: 0.45rem 0.65rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+#paginaCategorias .table .badge.bg-success {
+    background-color: rgba(34, 197, 94, 0.12) !important;
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac !important;
+}
+
+#paginaCategorias .table .badge.bg-secondary {
+    background-color: rgba(161, 161, 170, 0.1) !important;
+    border-color: rgba(161, 161, 170, 0.2);
+    color: #d4d4d8 !important;
+}
+
+
+/* =========================================================
+   BOTONES DE ACCIONES DEL LISTADO
+   Estas clases podrán utilizarse desde categorias.js.
+   ========================================================= */
+
+#paginaCategorias .categoria-btn-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    min-height: 35px;
+    padding: 0.4rem 0.65rem;
+
+    border-radius: 8px;
+
+    font-size: 0.75rem;
+    font-weight: 650;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#paginaCategorias .categoria-btn-editar {
+    background-color: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: #fbbf24;
+}
+
+#paginaCategorias .categoria-btn-editar:hover {
+    background-color: rgba(245, 158, 11, 0.17);
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+}
+
+#paginaCategorias .categoria-btn-desactivar {
+    background-color: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.24);
+    color: #fca5a5;
+}
+
+#paginaCategorias .categoria-btn-desactivar:hover {
+    background-color: rgba(248, 113, 113, 0.16);
+    border-color: rgba(248, 113, 113, 0.42);
+    color: #fecaca;
+}
+
+#paginaCategorias .categoria-btn-activar {
+    background-color: rgba(34, 197, 94, 0.09);
+    border: 1px solid rgba(34, 197, 94, 0.24);
+    color: #86efac;
+}
+
+#paginaCategorias .categoria-btn-activar:hover {
+    background-color: rgba(34, 197, 94, 0.17);
+    border-color: rgba(34, 197, 94, 0.42);
+    color: #bbf7d0;
+}
+
+#paginaCategorias .categoria-btn-accion:focus-visible {
+    outline: 2px solid var(--categoria-ambar);
+    outline-offset: 2px;
+}
+
+#paginaCategorias .categoria-btn-accion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   MENSAJES DE ESTADO
+   ========================================================= */
+
+#paginaCategorias #mensajeCategorias {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+
+    padding: 0.9rem 1rem;
+
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+#paginaCategorias #mensajeCategorias.alert-success {
+    background-color: rgba(34, 197, 94, 0.09);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+#paginaCategorias #mensajeCategorias.alert-danger {
+    background-color: rgba(248, 113, 113, 0.09);
+    border-color: rgba(248, 113, 113, 0.25);
+    color: #fca5a5;
+}
+
+#paginaCategorias #mensajeCategorias.alert-warning {
+    background-color: rgba(245, 158, 11, 0.09);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #fcd34d;
+}
+
+#paginaCategorias #btnCerrarMensajeCategorias {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+
+/* =========================================================
+   CARGA Y ESTADO VACÍO
+   ========================================================= */
+
+#paginaCategorias #cargandoCategorias {
+    color: #a1a1aa;
+    font-size: 0.83rem;
+}
+
+#paginaCategorias #categoriasVacias {
+    padding: 3.5rem 1.5rem !important;
+}
+
+#paginaCategorias #categoriasVacias > i {
+    color: #71717a;
+}
+
+#paginaCategorias #categoriasVacias h3 {
+    color: #f4f4f5;
+    font-weight: 700;
+}
+
+#paginaCategorias #categoriasVacias p {
+    max-width: 360px;
+    margin-right: auto;
+    margin-left: auto;
+
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    #paginaCategorias .row.g-4 > section > .gestion-card {
+        height: auto !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    #paginaCategorias > header {
+        align-items: stretch !important;
+    }
+
+    #btnActualizarCategorias {
+        width: 100%;
+    }
+
+    #paginaCategorias .row.g-4 > section:first-child .card-body {
+        padding: 1.25rem !important;
+    }
+
+    #paginaCategorias .row.g-4 > section:last-child .border-bottom {
+        padding: 1.2rem !important;
+    }
+
+    #paginaCategorias #filtroEstadoCategorias {
+        max-width: none !important;
+    }
+
+    #paginaCategorias .table thead th,
+    #paginaCategorias .table tbody td {
+        padding-right: 0.8rem;
+        padding-left: 0.8rem;
+    }
+
+    #paginaCategorias .table thead th:first-child,
+    #paginaCategorias .table tbody td:first-child {
+        padding-left: 1rem !important;
+    }
+
+    #paginaCategorias .table thead th:last-child,
+    #paginaCategorias .table tbody td:last-child {
+        padding-right: 1rem !important;
+    }
+
+    #paginaCategorias .categoria-btn-accion {
+        padding: 0.4rem 0.55rem;
+    }
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #paginaCategorias *,
+    #paginaCategorias *::before,
+    #paginaCategorias *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body>
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+        <!-- Contenido principal -->
+        <main id="paginaCategorias" class="main-content" th:attr="data-url-categorias=@{/api/categorias}">
+
+            <!-- Encabezado -->
+            <header class="d-flex flex-column flex-sm-row
+                           justify-content-between align-items-sm-center
+                           gap-3 mb-4">
+
+                <div>
+                    <span class="text-warning text-uppercase fw-semibold small">
+                        Administración
+                    </span>
+
+                    <h1 class="mb-1">Categorías</h1>
+
+                    <p class="text-secondary mb-0">
+                        Organiza los platos del restaurante por categorías.
+                    </p>
+                </div>
+
+                <button id="btnActualizarCategorias" type="button" class="btn btn-outline-light flex-shrink-0">
+
+                    <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+
+                    Actualizar
+
+                </button>
+
+            </header>
+
+
+            <!-- Mensaje general -->
+            <div id="mensajeCategorias" class="alert d-none" role="alert" aria-live="polite">
+
+                <i id="iconoMensajeCategorias" class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>
+
+                <span id="textoMensajeCategorias"></span>
+
+                <button type="button" id="btnCerrarMensajeCategorias" class="btn-close btn-close-white"
+                    aria-label="Cerrar mensaje">
+                </button>
+
+            </div>
+
+
+            <!-- Formulario y tabla -->
+            <div class="row g-4">
+
+                <!-- Formulario de categorías -->
+                <section class="col-12 col-xl-4" aria-labelledby="tituloFormularioCategoria">
+
+                    <div class="card gestion-card h-100">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex align-items-center gap-3 mb-4">
+
+                                <div class="gestion-icon">
+                                    <i class="bi bi-tag"></i>
+                                </div>
+
+                                <div>
+                                    <h2 id="tituloFormularioCategoria" class="h5 mb-1">
+                                        Nueva categoría
+                                    </h2>
+
+                                    <p id="textoFormularioCategoria" class="text-secondary small mb-0">
+                                        Registra una categoría para tus platos.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <form id="formCategoria">
+
+                                <!-- Identificador usado al editar -->
+                                <input type="hidden" id="idCategoria">
+
+                                <div class="mb-3">
+
+                                    <label for="nombreCategoria" class="form-label">
+                                        Nombre
+                                    </label>
+
+                                    <input type="text" id="nombreCategoria" name="nombre" class="form-control"
+                                        maxlength="100" placeholder="Ej. Bebidas" autocomplete="off" required>
+
+                                    <div class="form-text text-secondary">
+                                        Utiliza un nombre claro y descriptivo.
+                                    </div>
+
+                                </div>
+
+
+                                <div class="mb-4">
+
+                                    <label for="descripcionCategoria" class="form-label">
+                                        Descripción
+                                        <span class="text-secondary">
+                                            (opcional)
+                                        </span>
+                                    </label>
+
+                                    <textarea id="descripcionCategoria" name="descripcion" class="form-control" rows="4"
+                                        maxlength="150" placeholder="Describe brevemente esta categoría..."></textarea>
+
+                                    <div class="form-text text-secondary">
+                                        Máximo 150 caracteres.
+                                    </div>
+
+                                </div>
+
+
+                                <div class="d-flex flex-column gap-2">
+
+                                    <button id="btnGuardarCategoria" type="submit" class="btn btn-primary w-100">
+
+                                        <i class="bi bi-plus-lg me-2" aria-hidden="true"></i>
+
+                                        Registrar categoría
+
+                                    </button>
+
+                                    <button id="btnCancelarEdicion" type="button"
+                                        class="btn btn-outline-light w-100 d-none">
+
+                                        <i class="bi bi-x-lg me-2" aria-hidden="true"></i>
+
+                                        Cancelar edición
+
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Listado de categorías -->
+                <section class="col-12 col-xl-8" aria-labelledby="tituloListadoCategorias">
+
+                    <div class="card gestion-card h-100 overflow-hidden">
+
+                        <div class="card-body p-0">
+
+                            <!-- Cabecera -->
+                            <div class="d-flex flex-column flex-sm-row
+                                        justify-content-between align-items-sm-center
+                                        gap-3 p-4 border-bottom border-secondary">
+
+                                <div>
+                                    <h2 id="tituloListadoCategorias" class="h5 mb-1">
+                                        Categorías registradas
+                                    </h2>
+
+                                    <p class="text-secondary small mb-0">
+                                        Administra los nombres y estados de las categorías.
+                                    </p>
+                                </div>
+
+                                <span id="contadorCategorias" class="badge rounded-pill bg-secondary"
+                                    aria-live="polite">
+
+                                    0 categorías
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Filtro por estado -->
+                            <div class="d-flex flex-column flex-sm-row
+                                        justify-content-between align-items-sm-center
+                                        gap-3 p-3 border-bottom border-secondary">
+
+                                <label for="filtroEstadoCategorias" class="form-label mb-0">
+                                    Mostrar
+                                </label>
+
+                                <select id="filtroEstadoCategorias" class="form-select" style="max-width: 220px"
+                                    aria-label="Filtrar categorías por estado">
+
+                                    <option value="todas">Todas las categorías</option>
+                                    <option value="activas">Solo activas</option>
+                                    <option value="inactivas">Solo inactivas</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Estado de carga -->
+                            <div id="cargandoCategorias" class="text-center py-5" role="status" aria-live="polite">
+
+                                <div class="spinner-border spinner-border-sm" style="color: #f59e0b" aria-hidden="true">
+
+                                </div>
+
+                                <p class="text-secondary mt-3 mb-0">
+                                    Cargando categorías...
+                                </p>
+
+                            </div>
+
+
+                            <!-- Tabla adaptable -->
+                            <div id="contenedorTablaCategorias" class="table-responsive d-none">
+
+                                <table class="table table-dark table-hover align-middle mb-0">
+
+                                    <caption class="visually-hidden">
+                                        Listado de categorías registradas.
+                                    </caption>
+
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" class="ps-4">
+                                                Categoría
+                                            </th>
+
+                                            <th scope="col">
+                                                Descripción
+                                            </th>
+
+                                            <th scope="col">
+                                                Estado
+                                            </th>
+
+                                            <th scope="col" class="text-end pe-4">
+                                                Acciones
+                                            </th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tablaCategorias"></tbody>
+
+                                </table>
+
+                            </div>
+
+
+                            <!-- Estado vacío -->
+                            <div id="categoriasVacias" class="d-none text-center py-5 px-3">
+
+                                <i class="bi bi-tags text-secondary" style="font-size: 2.5rem" aria-hidden="true"></i>
+
+                                <h3 id="tituloCategoriasVacias" class="h5 mt-3 mb-2">
+                                    No hay categorías registradas
+                                </h3>
+
+                                <p id="textoCategoriasVacias" class="text-secondary mb-0">
+                                    Registra una categoría para comenzar a organizar tus platos.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript de categorías -->
+    <script th:src="@{/js/categorias.js}" defer></script>
+
+</body>
+
+</html>

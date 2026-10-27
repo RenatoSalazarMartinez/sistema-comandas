@@ -30,6 +30,12 @@ public class VistaController {
         return "pagos";
     }
 
+    @GetMapping("/categorias")
+    public String mostrarCategorias(Model model) {
+        model.addAttribute("paginaActiva", "categorias");
+        return "categorias";
+    }
+
     @GetMapping("/mesas/{idMesa}")
     public String gestionarMesa(@PathVariable Long idMesa, Model model) {
 

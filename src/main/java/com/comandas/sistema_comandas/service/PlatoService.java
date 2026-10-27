@@ -15,6 +15,6 @@ public class PlatoService {
     }
 
     public List<Plato> obtenerPlatosDisponibles(){
-        return  platoRepository.findByActivoTrueAndDisponibleTrue();
+        return  platoRepository.findByActivoTrueAndDisponibleTrueAndCategoria_ActivoTrue();
     }
 }
