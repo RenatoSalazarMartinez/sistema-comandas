@@ -256,7 +256,63 @@ function renderizarComandas(comandas) {
     });
 }
 
+
+async function actualizarEstadoMesa() {
+    try {
+        const respuesta = await fetch("/api/mesas");
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudo consultar el estado de las mesas");
+        }
+
+        const mesas = await respuesta.json();
+
+        const mesaActual = mesas.find(
+            mesa => Number(mesa.idMesa) === Number(idMesa)
+        );
+
+        if (!mesaActual) {
+            return;
+        }
+
+        const insigniaEstado = document.getElementById("estadoMesa");
+        const textoEstado = document.getElementById("textoEstadoMesa");
+
+        let claseEstado;
+
+        switch (mesaActual.estado) {
+            case "LIBRE":
+                claseEstado = "bg-success";
+                break;
+
+            case "OCUPADA":
+                claseEstado = "bg-primary";
+                break;
+
+            case "ESPERANDO_COMIDA":
+                claseEstado = "bg-warning text-dark";
+                break;
+
+            case "SERVIDA":
+                claseEstado = "bg-info text-dark";
+                break;
+
+            default:
+                claseEstado = "bg-secondary";
+        }
+
+        insigniaEstado.className = `badge ${claseEstado}`;
+        textoEstado.textContent = mesaActual.estado;
+
+    } catch (error) {
+        console.error("Error al actualizar el estado de la mesa:", error);
+    }
+}
+
+
 async function cargarCuenta() {
+    
+    await actualizarEstadoMesa();
 
     const respuesta = await fetch(
         `/api/cuentas?mesaId=${idMesa}&estado=ABIERTA`
@@ -636,5 +692,75 @@ btnNuevaComanda.addEventListener("click", async() => {
 
     await cargarPlatosDisponibles();
     modalNuevaComanda.show();
+
+});
+
+
+const contenedorComandasAcciones = document.getElementById("contenedorComandas");
+
+contenedorComandasAcciones.addEventListener("click", async (evento) => {
+
+    // Identificamos si se pulsó uno de los botones de acción.
+    const boton = evento.target.closest("button[data-comanda-id][data-accion]");
+
+    if (!boton) {
+        return;
+    }
+
+    const idComanda = boton.dataset.comandaId;
+    const accion = boton.dataset.accion;
+
+    let nuevoEstado;
+
+    // Traducimos la acción del botón al estado del backend.
+    if (accion === "enviar-cocina") {
+        nuevoEstado = "EN_PREPARACION";
+    } else if (accion === "marcar-lista") {
+        nuevoEstado = "LISTA_PARA_SERVIR";
+    } else {
+        return;
+    }
+
+    // Evitamos pulsaciones repetidas mientras se procesa la petición.
+    boton.disabled = true;
+
+    try {
+
+        const respuesta = await fetch(`/api/comandas/${idComanda}/estado`, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                estado: nuevoEstado
+            })
+        });
+
+        if (!respuesta.ok) {
+            const errorApi = await respuesta.json().catch(() => null);
+
+            throw new Error(
+                errorApi?.mensaje ||
+                errorApi?.message ||
+                "No se pudo actualizar el estado de la comanda."
+            );
+        }
+
+        // Recargamos los datos para actualizar la tarjeta y sus acciones.
+        await cargarCuenta();
+
+        console.log(
+            `Comanda ${idComanda} actualizada a ${nuevoEstado}`
+        );
+
+    } catch (error) {
+
+        console.error("Error al actualizar la comanda:", error);
+
+        alert(error.message || "Ocurrió un error al actualizar la comanda.");
+
+    } finally {
+        boton.disabled = false;
+    }
 
 });

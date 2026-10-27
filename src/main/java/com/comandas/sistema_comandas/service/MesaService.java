@@ -50,8 +50,8 @@ public class MesaService {
             throw new ReglaNegocioException("La mesa ESPERANDO_COMIDA solo puede pasar a SERVIDA");
         }
 
-        if (mesa.getEstado() == EstadoMesa.SERVIDA && nuevoEstado != EstadoMesa.LIBRE) {
-            throw new ReglaNegocioException( "La mesa SERVIDA solo puede pasar a LIBRE");
+        if (mesa.getEstado() == EstadoMesa.SERVIDA && nuevoEstado != EstadoMesa.LIBRE && nuevoEstado != EstadoMesa.ESPERANDO_COMIDA) {
+            throw new ReglaNegocioException( "La mesa SERVIDA solo puede pasar a LIBRE o ESPERANDO_COMIDA");
         }
 
         mesa.setEstado(nuevoEstado);

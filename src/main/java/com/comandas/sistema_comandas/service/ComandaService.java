@@ -104,7 +104,7 @@ public class ComandaService {
         Comanda comandaGuardada = comandaRepository.save(comanda);
         Mesa mesa = cuenta.getMesa();
 
-        if (mesa.getEstado() == EstadoMesa.OCUPADA) {
+        if (mesa.getEstado() == EstadoMesa.OCUPADA || mesa.getEstado() == EstadoMesa.SERVIDA) {
             mesaService.cambiarEstadoMesa(mesa.getIdMesa(),EstadoMesa.ESPERANDO_COMIDA);
         }
 
