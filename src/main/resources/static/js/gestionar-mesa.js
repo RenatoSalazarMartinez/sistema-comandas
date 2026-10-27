@@ -310,8 +310,87 @@ async function actualizarEstadoMesa() {
 }
 
 
+async function cargarResumenPagos(idCuenta) {
+    try {
+        const [respuestaTotal, respuestaPagado, respuestaSaldo] =
+            await Promise.all([
+                fetch(`/api/cuentas/${idCuenta}/total-pagar`),
+                fetch(`/api/cuentas/${idCuenta}/total-pagado`),
+                fetch(`/api/cuentas/${idCuenta}/saldo-pendiente`)
+            ]);
+
+        if (!respuestaTotal.ok ||
+            !respuestaPagado.ok ||
+            !respuestaSaldo.ok) {
+            throw new Error("No se pudo cargar el resumen de pagos");
+        }
+
+        const [total, pagado, saldo] = await Promise.all([
+            respuestaTotal.json(),
+            respuestaPagado.json(),
+            respuestaSaldo.json()
+        ]);
+
+        document.getElementById("totalCuentaPagar").textContent =
+            `S/ ${Number(total).toFixed(2)}`;
+
+        document.getElementById("totalCuentaPagado").textContent =
+            `S/ ${Number(pagado).toFixed(2)}`;
+
+        document.getElementById("saldoPendienteCuenta").textContent =
+            `S/ ${Number(saldo).toFixed(2)}`;
+
+    } catch (error) {
+        console.error("Error al cargar el resumen de pagos:", error);
+    }
+}
+
+
+async function cargarMetodosPago() {
+    const selector = document.getElementById("metodoPago");
+
+    try {
+        const respuesta = await fetch("/api/metodos-pago");
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar los métodos de pago");
+        }
+
+        const metodos = await respuesta.json();
+
+        selector.replaceChildren();
+
+        const opcionInicial = document.createElement("option");
+        opcionInicial.value = "";
+        opcionInicial.textContent = "Selecciona un método de pago";
+        selector.appendChild(opcionInicial);
+
+        metodos.forEach(metodo => {
+            const opcion = document.createElement("option");
+
+            opcion.value = metodo.idMetodoPago;
+            opcion.textContent = metodo.nombre;
+
+            selector.appendChild(opcion);
+        });
+
+    } catch (error) {
+        console.error("Error al cargar métodos de pago:", error);
+
+        selector.replaceChildren();
+
+        const opcionError = document.createElement("option");
+        opcionError.value = "";
+        opcionError.textContent = "Error al cargar métodos de pago";
+
+        selector.appendChild(opcionError);
+    }
+}
+
+
+
 async function cargarCuenta() {
-    
+
     await actualizarEstadoMesa();
 
     const respuesta = await fetch(
@@ -320,6 +399,8 @@ async function cargarCuenta() {
 
     cuentaActual = await respuesta.json();
     console.log("Cuenta:", cuentaActual);
+
+    await cargarResumenPagos(cuentaActual.idCuenta);
 
     const numeroCuenta = document.getElementById("numeroCuenta");
     numeroCuenta.textContent = cuentaActual.idCuenta;
@@ -683,6 +764,7 @@ buscarPlato.addEventListener("input", () => {
 });
 
 cargarCuenta();
+cargarMetodosPago();
 
 const btnNuevaComanda = document.getElementById("btnNuevaComanda");
 const modalNuevaComandaElement = document.getElementById("modalNuevaComanda");
@@ -761,6 +843,168 @@ contenedorComandasAcciones.addEventListener("click", async (evento) => {
 
     } finally {
         boton.disabled = false;
+    }
+
+});
+
+
+const btnRegistrarPago = document.getElementById("btnRegistrarPago");
+
+btnRegistrarPago.addEventListener("click", async () => {
+
+    const idCuenta = cuentaActual?.idCuenta;
+    const idMetodoPago = document.getElementById("metodoPago").value;
+    const monto = Number(document.getElementById("montoPago").value);
+    const inputMonto = document.getElementById("montoPago");
+    const mensajePago = document.getElementById("mensajePago");
+
+    // Limpiamos el mensaje anterior.
+    mensajePago.textContent = "";
+    mensajePago.className = "mt-3";
+
+    // Validamos que exista una cuenta.
+    if (!idCuenta) {
+        mensajePago.textContent = "No se encontró una cuenta abierta.";
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    // Validamos el método de pago.
+    if (!idMetodoPago) {
+        mensajePago.textContent = "Selecciona un método de pago.";
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    // Validamos el monto.
+    if (inputMonto.value.trim() === "" ||
+        !Number.isFinite(monto) ||
+        monto <= 0) {
+
+        mensajePago.textContent = "Ingresa un monto mayor que cero.";
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    btnRegistrarPago.disabled = true;
+
+    try {
+
+        const respuesta = await fetch("/api/pagos", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                idCuenta: Number(idCuenta),
+                idMetodoPago: Number(idMetodoPago),
+                monto: monto
+            })
+        });
+
+        const resultado = await respuesta.json().catch(() => null);
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado?.mensaje ||
+                resultado?.message ||
+                "No se pudo registrar el pago."
+            );
+        }
+
+        // Actualizamos los importes de la cuenta.
+        await cargarResumenPagos(idCuenta);
+
+        // Limpiamos el campo del monto.
+        inputMonto.value = "";
+
+        mensajePago.textContent = "Pago registrado correctamente.";
+        mensajePago.classList.add("text-success");
+
+    } catch (error) {
+
+        console.error("Error al registrar el pago:", error);
+
+        mensajePago.textContent =
+            error.message || "Ocurrió un error al registrar el pago.";
+
+        mensajePago.classList.add("text-danger");
+
+    } finally {
+        btnRegistrarPago.disabled = false;
+    }
+
+});
+
+
+const btnCerrarCuenta = document.getElementById("btnCerrarCuenta");
+
+btnCerrarCuenta.addEventListener("click", async () => {
+
+    const idCuenta = cuentaActual?.idCuenta;
+    const mensajePago = document.getElementById("mensajePago");
+
+    mensajePago.textContent = "";
+    mensajePago.className = "mt-3";
+
+    // Verificamos que exista una cuenta seleccionada.
+    if (!idCuenta) {
+        mensajePago.textContent = "No se encontró una cuenta abierta.";
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    // Confirmamos una operación importante.
+    const confirmar = window.confirm(
+        "¿Deseas cerrar esta cuenta? Debe estar completamente pagada y la mesa servida."
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    btnCerrarCuenta.disabled = true;
+
+    try {
+
+        const respuesta = await fetch(
+            `/api/cuentas/${idCuenta}/cerrar`,
+            {
+                method: "PATCH"
+            }
+        );
+
+        const resultado = await respuesta.json().catch(() => null);
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado?.mensaje ||
+                resultado?.message ||
+                "No se pudo cerrar la cuenta."
+            );
+        }
+
+        mensajePago.textContent =
+            "¡Cuenta cerrada correctamente! La mesa quedó libre.";
+
+        mensajePago.classList.add("text-success");
+
+        // Volvemos al listado para ver la mesa disponible.
+        window.setTimeout(() => {
+            window.location.href = "/mesas";
+        }, 1200);
+
+    } catch (error) {
+
+        console.error("Error al cerrar la cuenta:", error);
+
+        mensajePago.textContent =
+            error.message || "Ocurrió un error al cerrar la cuenta.";
+
+        mensajePago.classList.add("text-danger");
+
+    } finally {
+        btnCerrarCuenta.disabled = false;
     }
 
 });

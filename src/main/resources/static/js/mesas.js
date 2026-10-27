@@ -40,17 +40,19 @@ async function cargarMesas(estado = estadoFiltroActual) {
                 class="btn btn-primary w-100 mt-4"
                 data-mesa-id="${mesa.idMesa}"
                 data-accion="abrir-cuenta">
+                
                 <i class="bi bi-plus-circle me-2"></i>
                 Abrir cuenta
             </button>
         `;
-    } else if (mesa.estado === "OCUPADA") {
+    } else if (mesa.estado === "OCUPADA" || mesa.estado === "ESPERANDO_COMIDA" || mesa.estado === "SERVIDA") {
 
         botonAccion = `
             <button
                 class="btn btn-primary w-100 mt-4"
                 data-mesa-id="${mesa.idMesa}"
                 data-accion="gestionar-mesa">
+
                 <i class="bi bi-arrow-right-circle me-2"></i>
                 Gestionar mesa
             </button>

@@ -1,6 +1,5 @@
 package com.comandas.sistema_comandas.controller;
 
-
 import com.comandas.sistema_comandas.dto.AbrirCuentaDTO;
 import com.comandas.sistema_comandas.dto.ComandaResponseDTO;
 import com.comandas.sistema_comandas.entity.*;
@@ -11,11 +10,6 @@ import java.util.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-
-
-
-
 
 @RestController 
 @RequestMapping("/api/cuentas")

@@ -111,10 +111,26 @@ public class CuentaService {
         if (saldoPendiente.compareTo(BigDecimal.ZERO) >0) {
             throw new ReglaNegocioException("La cuenta aún tiene saldo pendiente");
         }
+
+        Mesa mesa = cuenta.getMesa();
+
+        if (mesa.getEstado() != EstadoMesa.SERVIDA) {
+            throw new ReglaNegocioException(
+                "La mesa debe estar SERVIDA antes de cerrar la cuenta"
+            );
+        }
         
         cuenta.setFechaCierre(OffsetDateTime.now());
         cuenta.setEstado(EstadoCuenta.CERRADA);
-        return cuentaRepository.save(cuenta);
+        
+        Cuenta cuentaCerrada = cuentaRepository.save(cuenta);
+
+        mesaService.cambiarEstadoMesa(
+            mesa.getIdMesa(),
+            EstadoMesa.LIBRE
+        );
+
+        return cuentaCerrada;
     }
 
     private BigDecimal calcularTotalPagado(Cuenta cuenta) {
