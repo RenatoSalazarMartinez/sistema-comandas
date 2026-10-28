@@ -5,6 +5,11 @@ const idMesa = datosMesa.dataset.mesaId;
 
 console.log("ID de la mesa:", idMesa);
 
+const categoriaPlatoComanda =
+    document.getElementById("categoriaPlatoComanda");
+
+let categoriasActivas = [];
+
 let cuentaActual = null;
 let comandasActuales = [];
 let platosDisponibles = [];
@@ -454,6 +459,62 @@ async function cargarPlatosDisponibles() {
     console.log("Platos disponibles:", platosDisponibles);
 }
 
+
+async function cargarCategoriasActivas() {
+
+    try {
+
+        const respuesta = await fetch("/api/categorias/activas");
+
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar las categorías.");
+        }
+
+        categoriasActivas = await respuesta.json();
+
+        // Limpiamos las opciones anteriores.
+        categoriaPlatoComanda.replaceChildren();
+
+        // Opción inicial.
+        const opcionInicial = document.createElement("option");
+
+        opcionInicial.value = "";
+        opcionInicial.textContent = "Selecciona una categoría";
+
+        categoriaPlatoComanda.appendChild(opcionInicial);
+
+        // Agregamos únicamente las categorías activas.
+        categoriasActivas
+            .filter(categoria => categoria.activo === true)
+            .sort((a, b) => a.nombre.localeCompare(b.nombre, "es"))
+            .forEach(categoria => {
+
+                const opcion = document.createElement("option");
+
+                opcion.value = categoria.idCategoria;
+                opcion.textContent = categoria.nombre;
+
+                categoriaPlatoComanda.appendChild(opcion);
+            });
+
+        console.log("Categorías activas:", categoriasActivas);
+
+    } catch (error) {
+
+        console.error("Error al cargar las categorías:", error);
+
+        categoriaPlatoComanda.replaceChildren();
+
+        const opcionError = document.createElement("option");
+
+        opcionError.value = "";
+        opcionError.textContent = "Error al cargar las categorías";
+
+        categoriaPlatoComanda.appendChild(opcionError);
+    }
+}
+
+
 const buscarPlato = document.getElementById("buscarPlato");
 const resultadosPlatos = document.getElementById("resultadosPlatos");
 const btnAgregarDetalle = document.getElementById("btnAgregarDetalle");
@@ -678,30 +739,68 @@ function limpiarNuevaComanda() {
     actualizarTotalNuevaComanda();
 }
 
-buscarPlato.addEventListener("input", () => {
 
-    const texto = buscarPlato.value.trim().toLowerCase();
-    resultadosPlatos.innerHTML = "";
+/* =========================================================
+   MOSTRAR PLATOS SEGÚN LA CATEGORÍA SELECCIONADA
+   ========================================================= */
 
-    if (texto === "") {
+function mostrarResultadosPlatos() {
+
+    const idCategoria = categoriaPlatoComanda.value;
+
+    const texto = buscarPlato.value
+        .trim()
+        .toLocaleLowerCase("es-PE");
+
+    resultadosPlatos.replaceChildren();
+
+    // Primero debe seleccionarse una categoría.
+    if (!idCategoria) {
+
+        if (texto !== "") {
+
+            const mensaje = document.createElement("div");
+
+            mensaje.className = "text-secondary small p-2";
+            mensaje.textContent =
+                "Primero selecciona una categoría.";
+
+            resultadosPlatos.appendChild(mensaje);
+        }
+
         return;
     }
 
-    const coincidencias = platosDisponibles.filter(plato =>
-        plato.nombre.toLowerCase().includes(texto)
-    );
+    // Filtramos por categoría y por nombre del plato.
+    const coincidencias = platosDisponibles.filter(plato => {
 
-        if (coincidencias.length === 0) {
+        const perteneceCategoria =
+            String(plato.idCategoria) === String(idCategoria);
 
-        resultadosPlatos.innerHTML = `
-            <div class="text-secondary small p-2">
-                No se encontraron platos.
-            </div>
-        `;
+        const coincideNombre =
+            (plato.nombre || "")
+                .toLocaleLowerCase("es-PE")
+                .includes(texto);
+
+        return perteneceCategoria && coincideNombre;
+    });
+
+    // No hay coincidencias.
+    if (coincidencias.length === 0) {
+
+        const mensaje = document.createElement("div");
+
+        mensaje.className = "text-secondary small p-2";
+        mensaje.textContent = texto
+            ? "No se encontraron platos en esta categoría."
+            : "Esta categoría no tiene platos disponibles.";
+
+        resultadosPlatos.appendChild(mensaje);
 
         return;
     }
 
+    // Creamos las opciones de platos.
     coincidencias.forEach(plato => {
 
         const resultado = document.createElement("button");
@@ -709,26 +808,62 @@ buscarPlato.addEventListener("input", () => {
         resultado.type = "button";
         resultado.className = "comanda-resultado-plato";
 
-        resultado.innerHTML = `
-            <div class="d-flex justify-content-between align-items-center gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="comanda-plato-icono">
-                        <i class="bi bi-egg-fried"></i>
-                    </div>
+        // Información del plato.
+        const fila = document.createElement("div");
 
-                    <span class="fw-semibold">${plato.nombre}</span>
-                </div>
+        fila.className =
+            "d-flex justify-content-between align-items-center gap-3";
 
-                <div class="d-flex align-items-center gap-2">
-                    <span class="precio-plato">
-                        S/ ${plato.precio.toFixed(2)}
-                    </span>
-                    <i class="bi bi-plus-circle text-warning"></i>
-                </div>
-            </div>
-        `;
+        const informacion = document.createElement("div");
+
+        informacion.className = "d-flex align-items-center gap-3";
+
+        const iconoPlato = document.createElement("div");
+
+        iconoPlato.className = "comanda-plato-icono";
+
+        const icono = document.createElement("i");
+
+        icono.className = "bi bi-egg-fried";
+        icono.setAttribute("aria-hidden", "true");
+
+        iconoPlato.appendChild(icono);
+
+        const nombre = document.createElement("span");
+
+        nombre.className = "fw-semibold";
+        nombre.textContent = plato.nombre;
+
+        informacion.append(iconoPlato, nombre);
 
 
+        // Precio y acción.
+        const precioAccion = document.createElement("div");
+
+        precioAccion.className =
+            "d-flex align-items-center gap-2";
+
+        const precio = document.createElement("span");
+
+        precio.className = "precio-plato";
+
+        precio.textContent =
+            `S/ ${Number(plato.precio).toFixed(2)}`;
+
+        const iconoAgregar = document.createElement("i");
+
+        iconoAgregar.className =
+            "bi bi-plus-circle text-warning";
+
+        iconoAgregar.setAttribute("aria-hidden", "true");
+
+        precioAccion.append(precio, iconoAgregar);
+
+        fila.append(informacion, precioAccion);
+        resultado.appendChild(fila);
+
+
+        // Seleccionar el plato.
         resultado.addEventListener("click", () => {
 
             platoSeleccionado = plato;
@@ -737,31 +872,94 @@ buscarPlato.addEventListener("input", () => {
 
             buscarPlato.value = plato.nombre;
 
-            resultadosPlatos.innerHTML = "";
+            resultadosPlatos.replaceChildren();
 
             const contenedorSeleccionado =
                 document.getElementById("platoSeleccionado");
 
-            contenedorSeleccionado.innerHTML = `
-                <div class="comanda-plato-seleccionado">
-                    <div class="d-flex justify-content-between align-items-center gap-2">
-                        <div>
-                            <div class="nombre-plato">${plato.nombre}</div>
-                            <div class="precio-plato mt-1">
-                                S/ ${plato.precio.toFixed(2)} por unidad
-                            </div>
-                        </div>
+            contenedorSeleccionado.replaceChildren();
 
-                        <i class="bi bi-check-circle-fill icono-confirmacion"></i>
-                    </div>
-                </div>
-            `;
+            const tarjeta = document.createElement("div");
+
+            tarjeta.className = "comanda-plato-seleccionado";
+
+            const filaSeleccionado = document.createElement("div");
+
+            filaSeleccionado.className =
+                "d-flex justify-content-between align-items-center gap-2";
+
+            const informacionSeleccionada =
+                document.createElement("div");
+
+            const nombreSeleccionado = document.createElement("div");
+
+            nombreSeleccionado.className = "nombre-plato";
+            nombreSeleccionado.textContent = plato.nombre;
+
+            const precioSeleccionado = document.createElement("div");
+
+            precioSeleccionado.className = "precio-plato mt-1";
+
+            precioSeleccionado.textContent =
+                `S/ ${Number(plato.precio).toFixed(2)} por unidad`;
+
+            informacionSeleccionada.append(
+                nombreSeleccionado,
+                precioSeleccionado
+            );
+
+            const confirmacion = document.createElement("i");
+
+            confirmacion.className =
+                "bi bi-check-circle-fill icono-confirmacion";
+
+            confirmacion.setAttribute("aria-hidden", "true");
+
+            filaSeleccionado.append(
+                informacionSeleccionada,
+                confirmacion
+            );
+
+            tarjeta.appendChild(filaSeleccionado);
+
+            contenedorSeleccionado.appendChild(tarjeta);
         });
-
 
         resultadosPlatos.appendChild(resultado);
     });
+}
+
+
+/* =========================================================
+   EVENTOS DE BÚSQUEDA Y CATEGORÍA
+   ========================================================= */
+
+// Buscar dentro de la categoría seleccionada.
+buscarPlato.addEventListener(
+    "input",
+    mostrarResultadosPlatos
+);
+
+
+// Al cambiar de categoría, limpiamos la selección anterior
+// para evitar agregar accidentalmente un plato de otra categoría.
+categoriaPlatoComanda.addEventListener("change", () => {
+
+    platoSeleccionado = null;
+
+    buscarPlato.value = "";
+
+    resultadosPlatos.replaceChildren();
+
+    document.getElementById("platoSeleccionado").replaceChildren();
+
+    document.getElementById("cantidadPlato").value = "1";
+
+    document.getElementById("observacionPlato").value = "";
+
+    mostrarResultadosPlatos();
 });
+
 
 cargarCuenta();
 cargarMetodosPago();
@@ -772,7 +970,11 @@ const modalNuevaComanda = new bootstrap.Modal(modalNuevaComandaElement);
 
 btnNuevaComanda.addEventListener("click", async() => {
 
-    await cargarPlatosDisponibles();
+    await Promise.all([
+        cargarPlatosDisponibles(),
+        cargarCategoriasActivas()
+    ]);
+
     modalNuevaComanda.show();
 
 });
