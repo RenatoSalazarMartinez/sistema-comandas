@@ -90,7 +90,10 @@
                 Administración
             </div>
 
-            <a href="#" class="sidebar-link">
+            <a th:href="@{/platos}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'platos'} ? ' active' : ''">
+
                 <i class="bi bi-egg-fried"></i>
                 <span>Platos</span>
             </a>

@@ -3035,6 +3035,7 @@ body {
 }
 
 
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -3104,4 +3105,803 @@ body {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+
+
+
+
+/* =========================================================
+   MÓDULO DE PLATOS
+   ========================================================= */
+
+#paginaPlatos {
+    --plato-fondo: #18181b;
+    --plato-panel: #202023;
+    --plato-panel-hover: #27272a;
+    --plato-borde: #3f3f46;
+    --plato-texto: #f4f4f5;
+    --plato-secundario: #a1a1aa;
+    --plato-ambar: #f59e0b;
+    --plato-ambar-hover: #d97706;
+
+    color: var(--plato-texto);
+}
+
+#paginaPlatos .text-secondary {
+    color: var(--plato-secundario) !important;
+}
+
+#paginaPlatos .border-secondary {
+    border-color: #333338 !important;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+#paginaPlatos > header {
+    margin-bottom: 2rem !important;
+}
+
+#paginaPlatos .page-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+
+    color: #fbbf24;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#paginaPlatos .page-title {
+    color: var(--plato-texto);
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+#paginaPlatos .page-header p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#paginaPlatos #btnActualizarPlatos {
+    padding: 0.65rem 1rem;
+
+    background-color: transparent;
+    border: 1px solid var(--plato-borde);
+    border-radius: 10px;
+
+    color: #d4d4d8;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#paginaPlatos #btnActualizarPlatos:hover {
+    background-color: var(--plato-panel-hover);
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+#paginaPlatos #btnActualizarPlatos:focus-visible {
+    outline: 2px solid var(--plato-ambar);
+    outline-offset: 3px;
+}
+
+#paginaPlatos #btnActualizarPlatos:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   TARJETAS PRINCIPALES
+   ========================================================= */
+
+#paginaPlatos .gestion-card {
+    background-color: var(--plato-fondo);
+    border: 1px solid #303036;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+#paginaPlatos .row.g-4 > section > .gestion-card {
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaPlatos .row.g-4 > section > .gestion-card:hover {
+    border-color: #45454d;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+
+/* =========================================================
+   ICONO Y ENCABEZADO DEL FORMULARIO
+   ========================================================= */
+
+#paginaPlatos .gestion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.24);
+    border-radius: 13px;
+
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+#paginaPlatos #tituloFormularioPlato,
+#paginaPlatos #tituloListadoPlatos {
+    color: var(--plato-texto);
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+#paginaPlatos #textoFormularioPlato {
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   CAMPOS DEL FORMULARIO
+   ========================================================= */
+
+#paginaPlatos .form-label {
+    margin-bottom: 0.55rem;
+
+    color: #e4e4e7;
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+#paginaPlatos .form-control,
+#paginaPlatos .form-select {
+    min-height: 44px;
+    padding: 0.7rem 0.85rem;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+
+    color: #f4f4f5;
+    font-size: 0.88rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+#paginaPlatos textarea.form-control {
+    min-height: 105px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+#paginaPlatos .form-control::placeholder {
+    color: #71717a;
+    opacity: 1;
+}
+
+#paginaPlatos .form-control:hover,
+#paginaPlatos .form-select:hover {
+    border-color: #52525b;
+}
+
+#paginaPlatos .form-control:focus,
+#paginaPlatos .form-select:focus {
+    background-color: #1c1c20;
+    border-color: var(--plato-ambar);
+    color: #ffffff;
+
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+    outline: none;
+}
+
+#paginaPlatos .form-select {
+    color-scheme: dark;
+}
+
+#paginaPlatos .form-select option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+#paginaPlatos .form-text {
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+#paginaPlatos .form-control:disabled,
+#paginaPlatos .form-select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   CAMPO DE PRECIO
+   ========================================================= */
+
+#paginaPlatos .input-group > .input-group-text {
+    min-width: 48px;
+    justify-content: center;
+
+    background-color: #27272a;
+    border-color: #3f3f46;
+    border-radius: 10px 0 0 10px;
+
+    color: #fbbf24;
+    font-size: 0.84rem;
+    font-weight: 750;
+}
+
+#paginaPlatos .input-group > .form-control {
+    border-radius: 0 10px 10px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   DISPONIBILIDAD DEL PLATO
+   ========================================================= */
+
+#paginaPlatos .border.rounded.mb-4 {
+    background-color: rgba(255, 255, 255, 0.015);
+    border-color: #3f3f46 !important;
+    border-radius: 11px !important;
+}
+
+#paginaPlatos .form-check-input {
+    background-color: #18181b;
+    border-color: #52525b;
+    cursor: pointer;
+}
+
+#paginaPlatos .form-check-input:checked {
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+#paginaPlatos .form-check-input:focus {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
+}
+
+#paginaPlatos .form-check-label {
+    color: #e4e4e7;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+#paginaPlatos .form-check-input:checked + .form-check-label {
+    color: #fbbf24;
+}
+
+
+/* =========================================================
+   BOTONES DEL FORMULARIO
+   ========================================================= */
+
+#paginaPlatos #btnGuardarPlato {
+    min-height: 45px;
+    padding: 0.7rem 1rem;
+
+    background-color: var(--plato-ambar);
+    border: 1px solid var(--plato-ambar);
+    border-radius: 10px;
+
+    color: #18181b;
+    font-size: 0.86rem;
+    font-weight: 750;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaPlatos #btnGuardarPlato:hover {
+    background-color: var(--plato-ambar-hover);
+    border-color: var(--plato-ambar-hover);
+
+    box-shadow: 0 5px 15px rgba(217, 119, 6, 0.15);
+}
+
+#paginaPlatos #btnGuardarPlato:active {
+    transform: translateY(1px);
+}
+
+#paginaPlatos #btnGuardarPlato:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 3px;
+}
+
+#paginaPlatos #btnGuardarPlato:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#paginaPlatos #btnCancelarEdicionPlato {
+    min-height: 43px;
+    border-radius: 10px;
+
+    color: #d4d4d8;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+#paginaPlatos #btnCancelarEdicionPlato:hover {
+    background-color: #27272a;
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   CABECERA DEL LISTADO
+   ========================================================= */
+
+#paginaPlatos .border-bottom.border-secondary {
+    border-color: #333338 !important;
+}
+
+#paginaPlatos .badge.rounded-pill {
+    padding: 0.5rem 0.75rem;
+
+    background-color: #303036 !important;
+    border: 1px solid #45454d;
+
+    color: #e4e4e7;
+    font-size: 0.74rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BARRA DE BÚSQUEDA Y FILTROS
+   ========================================================= */
+
+#paginaPlatos #busquedaPlatos,
+#paginaPlatos #filtroCategoriaPlatos,
+#paginaPlatos #filtroEstadoPlatos {
+    min-height: 40px;
+    font-size: 0.8rem;
+}
+
+#paginaPlatos .input-group:has(#busquedaPlatos) > .input-group-text {
+    min-width: 42px;
+
+    background-color: #202023;
+    border-color: #3f3f46;
+    border-radius: 10px 0 0 10px;
+
+    color: #a1a1aa;
+}
+
+#paginaPlatos .input-group:has(#busquedaPlatos) > #busquedaPlatos {
+    border-radius: 0 10px 10px 0;
+}
+
+#paginaPlatos .filtro-categoria-platos {
+    min-width: 175px;
+}
+
+#paginaPlatos .filtro-estado-platos {
+    min-width: 145px;
+}
+
+#paginaPlatos #filtroCategoriaPlatos,
+#paginaPlatos #filtroEstadoPlatos {
+    width: 100%;
+}
+
+#paginaPlatos #busquedaPlatos:focus,
+#paginaPlatos #filtroCategoriaPlatos:focus,
+#paginaPlatos #filtroEstadoPlatos:focus {
+    border-color: var(--plato-ambar);
+}
+
+
+/* =========================================================
+   TABLA DE PLATOS
+   ========================================================= */
+
+#paginaPlatos #contenedorTablaPlatos {
+    scrollbar-width: thin;
+    scrollbar-color: #52525b #18181b;
+}
+
+#paginaPlatos .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-border-color: #303036;
+
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+#paginaPlatos .table thead th {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    background-color: #202023;
+    border-bottom: 1px solid #3f3f46;
+
+    color: #a1a1aa;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#paginaPlatos .table tbody td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+
+    border-color: #303036;
+    font-size: 0.82rem;
+}
+
+#paginaPlatos .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#paginaPlatos .table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+#paginaPlatos .table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+#paginaPlatos .table tbody td:first-child {
+    min-width: 175px;
+    color: #f4f4f5;
+    font-weight: 650;
+}
+
+#paginaPlatos .table tbody td:nth-child(2) {
+    min-width: 145px;
+    color: #a1a1aa;
+}
+
+#paginaPlatos .table tbody td:nth-child(3) {
+    min-width: 90px;
+
+    color: #fbbf24;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+#paginaPlatos .table tbody td:last-child {
+    min-width: 145px;
+    white-space: nowrap;
+}
+
+#paginaPlatos #contenedorTablaPlatos::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+#paginaPlatos #contenedorTablaPlatos::-webkit-scrollbar-track {
+    background: #18181b;
+}
+#paginaPlatos #contenedorTablaPlatos::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border-radius: 10px;
+}
+#paginaPlatos #contenedorTablaPlatos::-webkit-scrollbar-thumb:hover {
+    background: #52525b;
+}
+
+
+/* =========================================================
+   INSIGNIAS DE DISPONIBILIDAD Y ESTADO
+   ========================================================= */
+
+#paginaPlatos .plato-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+
+    padding: 0.45rem 0.6rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+#paginaPlatos .plato-badge-activo {
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+#paginaPlatos .plato-badge-inactivo {
+    background-color: rgba(161, 161, 170, 0.1);
+    border-color: rgba(161, 161, 170, 0.2);
+    color: #d4d4d8;
+}
+
+#paginaPlatos .plato-badge-disponible {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+}
+
+#paginaPlatos .plato-badge-no-disponible {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.23);
+    color: #fbbf24;
+}
+
+
+/* =========================================================
+   ACCIONES DE LA TABLA
+   Clases preparadas para platos.js.
+   ========================================================= */
+
+#paginaPlatos .plato-btn-accion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    min-height: 35px;
+    padding: 0.4rem 0.65rem;
+
+    border-radius: 8px;
+
+    font-size: 0.75rem;
+    font-weight: 650;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#paginaPlatos .plato-btn-editar {
+    background-color: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    color: #fbbf24;
+}
+
+#paginaPlatos .plato-btn-editar:hover {
+    background-color: rgba(245, 158, 11, 0.17);
+    border-color: rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+}
+
+#paginaPlatos .plato-btn-accion:focus-visible {
+    outline: 2px solid var(--plato-ambar);
+    outline-offset: 2px;
+}
+
+#paginaPlatos .plato-btn-accion:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   MENSAJES
+   ========================================================= */
+
+#paginaPlatos #mensajePlatos {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+
+    padding: 0.9rem 1rem;
+
+    border-radius: 10px;
+
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+#paginaPlatos #mensajePlatos.alert-success {
+    background-color: rgba(34, 197, 94, 0.09);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+#paginaPlatos #mensajePlatos.alert-danger {
+    background-color: rgba(248, 113, 113, 0.09);
+    border-color: rgba(248, 113, 113, 0.25);
+    color: #fca5a5;
+}
+
+#paginaPlatos #mensajePlatos.alert-warning {
+    background-color: rgba(245, 158, 11, 0.09);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #fcd34d;
+}
+
+#paginaPlatos #btnCerrarMensajePlatos {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+
+/* =========================================================
+   CARGA Y ESTADO VACÍO
+   ========================================================= */
+
+#paginaPlatos #cargandoPlatos {
+    color: #a1a1aa;
+    font-size: 0.83rem;
+}
+
+#paginaPlatos #cargandoPlatos .spinner-border {
+    --bs-spinner-width: 1.25rem;
+    --bs-spinner-height: 1.25rem;
+    --bs-spinner-border-width: 0.15em;
+    color: var(--plato-ambar);
+}
+
+#paginaPlatos #platosVacios {
+    padding: 3.5rem 1.5rem !important;
+}
+
+#paginaPlatos #platosVacios h3 {
+    color: #f4f4f5;
+    font-weight: 700;
+}
+
+#paginaPlatos #platosVacios p {
+    max-width: 360px;
+    margin-right: auto;
+    margin-left: auto;
+
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    #paginaPlatos .row.g-4 > section > .gestion-card {
+        height: auto !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+
+    #paginaPlatos .filtro-categoria-platos,
+    #paginaPlatos .filtro-estado-platos {
+        flex: 1 1 180px;
+        min-width: 0;
+    }
+
+    #paginaPlatos .filtro-categoria-platos .form-select,
+    #paginaPlatos .filtro-estado-platos .form-select {
+        max-width: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    #paginaPlatos > header {
+        align-items: stretch !important;
+    }
+
+    #paginaPlatos #btnActualizarPlatos {
+        width: 100%;
+    }
+
+    #paginaPlatos .row.g-4 > section:first-child .card-body {
+        padding: 1.25rem !important;
+    }
+
+    #paginaPlatos .row.g-4 > section:last-child .border-bottom {
+        padding: 1.2rem !important;
+    }
+
+    #paginaPlatos .filtro-categoria-platos,
+    #paginaPlatos .filtro-estado-platos {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    #paginaPlatos .table thead th,
+    #paginaPlatos .table tbody td {
+        padding-right: 0.8rem;
+        padding-left: 0.8rem;
+    }
+
+    #paginaPlatos .table thead th:first-child,
+    #paginaPlatos .table tbody td:first-child {
+        padding-left: 1rem !important;
+    }
+
+    #paginaPlatos .table thead th:last-child,
+    #paginaPlatos .table tbody td:last-child {
+        padding-right: 1rem !important;
+    }
+
+    #paginaPlatos .plato-btn-accion {
+        padding: 0.4rem 0.55rem;
+    }
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #paginaPlatos *,
+    #paginaPlatos *::before,
+    #paginaPlatos *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   ACCIONES DE ACTIVACIÓN DE PLATOS
+   ========================================================= */
+
+#paginaPlatos .plato-btn-desactivar {
+    background-color: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.24);
+    color: #fca5a5;
+}
+
+#paginaPlatos .plato-btn-desactivar:hover {
+    background-color: rgba(248, 113, 113, 0.16);
+    border-color: rgba(248, 113, 113, 0.42);
+    color: #fecaca;
+}
+
+#paginaPlatos .plato-btn-activar {
+    background-color: rgba(34, 197, 94, 0.09);
+    border: 1px solid rgba(34, 197, 94, 0.24);
+    color: #86efac;
+}
+
+#paginaPlatos .plato-btn-activar:hover {
+    background-color: rgba(34, 197, 94, 0.17);
+    border-color: rgba(34, 197, 94, 0.42);
+    color: #bbf7d0;
 }

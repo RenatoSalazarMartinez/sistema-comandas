@@ -30,6 +30,12 @@ public class VistaController {
         return "pagos";
     }
 
+    @GetMapping("/platos")
+    public String mostrarPlatos(Model model) {
+        model.addAttribute("paginaActiva", "platos");
+        return "platos";
+    }
+
     @GetMapping("/categorias")
     public String mostrarCategorias(Model model) {
         model.addAttribute("paginaActiva", "categorias");
