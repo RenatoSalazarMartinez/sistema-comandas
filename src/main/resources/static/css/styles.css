@@ -3905,3 +3905,1006 @@ body {
     border-color: rgba(34, 197, 94, 0.42);
     color: #bbf7d0;
 }
+
+
+
+
+
+/* =========================================================
+   MÓDULO DE COMANDAS
+   ========================================================= */
+
+#paginaComandas {
+    --comandas-fondo: #18181b;
+    --comandas-panel: #202023;
+    --comandas-panel-hover: #27272a;
+    --comandas-borde: #3f3f46;
+    --comandas-texto: #f4f4f5;
+    --comandas-secundario: #a1a1aa;
+    --comandas-ambar: #f59e0b;
+    --comandas-ambar-hover: #d97706;
+
+    color: var(--comandas-texto);
+}
+
+#paginaComandas .text-secondary {
+    color: var(--comandas-secundario) !important;
+}
+
+#paginaComandas .border-secondary {
+    border-color: #333338 !important;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+#paginaComandas > header {
+    margin-bottom: 2rem !important;
+}
+
+#paginaComandas .page-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+
+    color: #fbbf24;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+#paginaComandas .page-title {
+    color: var(--comandas-texto);
+    font-size: clamp(1.65rem, 3vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+}
+
+#paginaComandas .page-header p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#paginaComandas #btnActualizarComandas {
+    padding: 0.65rem 1rem;
+
+    background-color: transparent;
+    border: 1px solid var(--comandas-borde);
+    border-radius: 10px;
+
+    color: #d4d4d8;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#paginaComandas #btnActualizarComandas:hover {
+    background-color: var(--comandas-panel-hover);
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+#paginaComandas #btnActualizarComandas:focus-visible {
+    outline: 2px solid var(--comandas-ambar);
+    outline-offset: 3px;
+}
+
+#paginaComandas #btnActualizarComandas:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   INDICADORES KPI
+   ========================================================= */
+
+#paginaComandas .comanda-kpi-card {
+    height: 100%;
+
+    background-color: var(--comandas-fondo);
+    border: 1px solid #303036;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaComandas .comanda-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: #45454d;
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.18);
+}
+
+#paginaComandas .comanda-kpi-card .card-body {
+    min-width: 0;
+    padding: 1.25rem;
+}
+
+#paginaComandas .comanda-kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    border: 1px solid transparent;
+    border-radius: 13px;
+
+    font-size: 1.25rem;
+}
+
+#paginaComandas .comanda-kpi-total {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.24);
+    color: #fbbf24;
+}
+
+#paginaComandas .comanda-kpi-registradas {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.24);
+    color: #93c5fd;
+}
+
+#paginaComandas .comanda-kpi-preparacion {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.24);
+    color: #fbbf24;
+}
+
+#paginaComandas .comanda-kpi-listas {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.22);
+    color: #86efac;
+}
+
+#paginaComandas .comanda-kpi-label {
+    color: #a1a1aa;
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+#paginaComandas .comanda-kpi-value {
+    color: #f4f4f5;
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   TARJETA DEL HISTORIAL
+   ========================================================= */
+
+#paginaComandas .comandas-card {
+    background-color: var(--comandas-fondo);
+    border: 1px solid #303036;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+#paginaComandas .comandas-card > .card-body > .border-bottom {
+    border-color: #333338 !important;
+}
+
+#paginaComandas #tituloListadoComandas {
+    color: var(--comandas-texto);
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+#paginaComandas #contadorComandas {
+    padding: 0.5rem 0.75rem;
+
+    background-color: #303036 !important;
+    border: 1px solid #45454d;
+
+    color: #e4e4e7;
+    font-size: 0.74rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   BARRA DE FILTROS
+   ========================================================= */
+
+#paginaComandas .comandas-toolbar {
+    background-color: #1c1c20;
+    border-color: #333338 !important;
+}
+
+#paginaComandas .comandas-buscador {
+    position: relative;
+    min-width: 0;
+}
+
+#paginaComandas .comandas-buscador > i {
+    position: absolute;
+    top: 50%;
+    left: 0.95rem;
+    z-index: 2;
+
+    transform: translateY(-50%);
+
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    pointer-events: none;
+}
+
+#paginaComandas .comandas-buscador .form-control {
+    min-height: 43px;
+    padding: 0.7rem 0.9rem 0.7rem 2.65rem;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+
+    color: #f4f4f5;
+    font-size: 0.85rem;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaComandas .comandas-buscador .form-control::placeholder {
+    color: #71717a;
+    opacity: 1;
+}
+
+#paginaComandas .comandas-filtro {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+#paginaComandas .comandas-filtro .form-label {
+    display: block;
+    margin-bottom: 0.45rem;
+
+    color: #a1a1aa;
+    font-size: 0.76rem;
+    font-weight: 650;
+}
+
+#paginaComandas .comandas-filtro .form-control,
+#paginaComandas .comandas-filtro .form-select {
+    width: 100%;
+    min-height: 41px;
+    padding: 0.6rem 0.75rem;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+
+    color: #f4f4f5;
+    font-size: 0.8rem;
+
+    color-scheme: dark;
+}
+
+#paginaComandas .comandas-filtro .form-select option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+#paginaComandas .comandas-buscador .form-control:focus,
+#paginaComandas .comandas-filtro .form-control:focus,
+#paginaComandas .comandas-filtro .form-select:focus {
+    border-color: var(--comandas-ambar);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+    outline: none;
+}
+
+#paginaComandas #btnLimpiarFiltrosComandas {
+    min-height: 40px;
+    border-radius: 9px;
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+#paginaComandas #btnLimpiarFiltrosComandas:hover {
+    background-color: #27272a;
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   TABLA DE COMANDAS
+   ========================================================= */
+
+#paginaComandas #contenedorTablaComandas {
+    scrollbar-width: thin;
+    scrollbar-color: #52525b #18181b;
+}
+
+#paginaComandas .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-border-color: #303036;
+
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+#paginaComandas .table thead th {
+    padding: 1rem 0.9rem;
+
+    background-color: #202023;
+    border-bottom: 1px solid #3f3f46;
+
+    color: #a1a1aa;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+#paginaComandas .table tbody td {
+    padding: 1rem 0.9rem;
+
+    border-color: #303036;
+    font-size: 0.82rem;
+}
+
+#paginaComandas .table tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+#paginaComandas .table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+#paginaComandas .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#paginaComandas .table thead th:first-child,
+#paginaComandas .table tbody td:first-child {
+    padding-left: 1.5rem !important;
+}
+
+#paginaComandas .table thead th:last-child,
+#paginaComandas .table tbody td:last-child {
+    padding-right: 1.5rem !important;
+    text-align: right;
+}
+
+#paginaComandas .table tbody td:first-child {
+    min-width: 110px;
+    color: #fbbf24;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+#paginaComandas .table tbody td:nth-child(2) {
+    color: #f4f4f5;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+#paginaComandas .table tbody td:nth-child(3) {
+    min-width: 125px;
+    color: #d4d4d8;
+}
+
+#paginaComandas .table tbody td:nth-child(4) {
+    min-width: 155px;
+    color: #a1a1aa;
+    font-size: 0.77rem;
+    white-space: nowrap;
+}
+
+/* La nueva columna Tiempo transcurrido. */
+#paginaComandas .table tbody td:nth-child(5) {
+    min-width: 155px;
+    white-space: nowrap;
+}
+
+/* Columna de cantidad de platos. */
+#paginaComandas .table tbody td:nth-child(6) {
+    min-width: 85px;
+    white-space: nowrap;
+}
+
+/* Estado de la comanda. */
+#paginaComandas .table tbody td:nth-child(7) {
+    min-width: 150px;
+    white-space: nowrap;
+}
+
+/* Acciones. */
+#paginaComandas .table tbody td:nth-child(8) {
+    min-width: 100px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   INSIGNIAS DE ESTADO
+   Clases previstas para comandas.js.
+   ========================================================= */
+
+#paginaComandas .comanda-estado-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    padding: 0.45rem 0.65rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+#paginaComandas .comanda-estado-registrada {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+}
+
+#paginaComandas .comanda-estado-preparacion {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.25);
+    color: #fbbf24;
+}
+
+#paginaComandas .comanda-estado-lista {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.23);
+    color: #86efac;
+}
+
+
+/* =========================================================
+   INDICADOR DE TIEMPO TRANSCURRIDO
+   Clases previstas para comandas.js.
+   ========================================================= */
+
+#paginaComandas .comanda-tiempo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+
+    min-height: 31px;
+    padding: 0.4rem 0.65rem;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-size: 0.75rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Menos de 15 minutos. */
+#paginaComandas .comanda-tiempo-normal {
+    background-color: rgba(161, 161, 170, 0.08);
+    border-color: rgba(161, 161, 170, 0.2);
+    color: #d4d4d8;
+}
+
+/* Desde 15 minutos hasta 20 minutos. */
+#paginaComandas .comanda-tiempo-advertencia {
+    background-color: rgba(245, 158, 11, 0.11);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
+}
+
+/* Más de 20 minutos. */
+#paginaComandas .comanda-tiempo-urgente {
+    background-color: rgba(239, 68, 68, 0.11);
+    border-color: rgba(248, 113, 113, 0.32);
+    color: #fca5a5;
+}
+
+#paginaComandas .comanda-tiempo-urgente i {
+    color: #f87171;
+}
+
+/* Destacar los pedidos que superan el umbral crítico. */
+#paginaComandas .comanda-tiempo-urgente {
+    box-shadow: inset 3px 0 0 rgba(248, 113, 113, 0.7);
+}
+
+@keyframes comandas-alerta-tiempo {
+    0%,
+    100% {
+        border-color: rgba(248, 113, 113, 0.32);
+    }
+
+    50% {
+        border-color: rgba(248, 113, 113, 0.65);
+    }
+}
+
+/* El pulso se activará solo si JS añade esta clase. */
+#paginaComandas .comanda-tiempo-urgente.comanda-tiempo-pulso {
+    animation: comandas-alerta-tiempo 1.8s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   BOTÓN VER DETALLE
+   Clase prevista para comandas.js.
+   ========================================================= */
+
+#paginaComandas .comanda-btn-detalle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+
+    min-height: 35px;
+    padding: 0.4rem 0.7rem;
+
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.27);
+    border-radius: 8px;
+
+    color: #fbbf24;
+    font-size: 0.75rem;
+    font-weight: 650;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#paginaComandas .comanda-btn-detalle:hover {
+    background-color: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.48);
+    color: #fde68a;
+}
+
+#paginaComandas .comanda-btn-detalle:focus-visible {
+    outline: 2px solid var(--comandas-ambar);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   RESUMEN DE RESULTADOS
+   ========================================================= */
+
+#paginaComandas .comandas-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+
+    padding: 1rem 1.5rem;
+
+    background-color: #1c1c20;
+    border-top: 1px solid #303036;
+
+    font-size: 0.78rem;
+}
+
+
+/* =========================================================
+   CARGA Y ESTADO VACÍO
+   ========================================================= */
+
+#paginaComandas .comandas-estado {
+    color: #a1a1aa;
+    font-size: 0.83rem;
+}
+
+#paginaComandas #cargandoComandas .spinner-border {
+    --bs-spinner-width: 1.25rem;
+    --bs-spinner-height: 1.25rem;
+    --bs-spinner-border-width: 0.15em;
+
+    color: var(--comandas-ambar);
+}
+
+#paginaComandas .comandas-vacio-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+
+    background-color: rgba(245, 158, 11, 0.07);
+    border: 1px dashed rgba(245, 158, 11, 0.25);
+    border-radius: 16px;
+
+    color: #fbbf24;
+    font-size: 1.7rem;
+}
+
+#paginaComandas #tituloComandasVacias {
+    color: #f4f4f5;
+    font-weight: 700;
+}
+
+#paginaComandas #textoComandasVacias {
+    max-width: 370px;
+    margin-right: auto;
+    margin-left: auto;
+
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   MENSAJES DE ERROR
+   ========================================================= */
+
+#paginaComandas #mensajeComandas {
+    padding: 0.9rem 1rem;
+
+    background-color: rgba(248, 113, 113, 0.09);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    border-radius: 10px;
+
+    color: #fca5a5;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   MODAL DE DETALLE DE COMANDA
+   El modal está fuera de #paginaComandas en el HTML.
+   ========================================================= */
+
+.modal-detalle-comanda {
+    background-color: #202023;
+    border: 1px solid #3f3f46;
+    border-radius: 16px;
+
+    color: #f4f4f5;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.modal-detalle-comanda .modal-header,
+.modal-detalle-comanda .modal-footer {
+    border-color: #3f3f46 !important;
+}
+
+.modal-detalle-comanda .modal-title {
+    color: #f4f4f5;
+    font-weight: 750;
+}
+
+.modal-detalle-comanda .modal-body {
+    color: #d4d4d8;
+}
+
+.modal-detalle-comanda .detalle-comanda-seccion {
+    padding: 1rem;
+    margin-bottom: 1rem;
+
+    background-color: #18181b;
+    border: 1px solid #303036;
+    border-radius: 12px;
+}
+
+.modal-detalle-comanda .detalle-comanda-titulo {
+    margin-bottom: 0.8rem;
+
+    color: #fbbf24;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.modal-detalle-comanda .detalle-comanda-plato {
+    padding: 0.8rem 0;
+
+    border-bottom: 1px solid #303036;
+}
+
+.modal-detalle-comanda .detalle-comanda-plato:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.modal-detalle-comanda .detalle-comanda-observacion {
+    color: #fbbf24;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    #paginaComandas .comanda-kpi-card .card-body {
+        padding: 1.1rem;
+    }
+
+    #paginaComandas .comandas-filtro {
+        flex-basis: 160px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    #paginaComandas > header {
+        align-items: stretch !important;
+    }
+
+    #paginaComandas #btnActualizarComandas {
+        width: 100%;
+    }
+
+    #paginaComandas .comanda-kpi-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        font-size: 1.1rem;
+    }
+
+    #paginaComandas .comanda-kpi-card .card-body {
+        padding: 1rem;
+    }
+
+    #paginaComandas .comanda-kpi-value {
+        font-size: 1.5rem;
+    }
+
+    #paginaComandas .comandas-toolbar {
+        padding: 1rem !important;
+    }
+
+    #paginaComandas .comandas-filtro {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    #paginaComandas #btnLimpiarFiltrosComandas {
+        width: 100%;
+    }
+
+    #paginaComandas .table thead th,
+    #paginaComandas .table tbody td {
+        padding-right: 0.7rem;
+        padding-left: 0.7rem;
+    }
+
+    #paginaComandas .table thead th:first-child,
+    #paginaComandas .table tbody td:first-child {
+        padding-left: 1rem !important;
+    }
+
+    #paginaComandas .table thead th:last-child,
+    #paginaComandas .table tbody td:last-child {
+        padding-right: 1rem !important;
+    }
+
+    #paginaComandas .comandas-resumen {
+        padding: 1rem;
+    }
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #paginaComandas *,
+    #paginaComandas *::before,
+    #paginaComandas *::after,
+    .modal-detalle-comanda *,
+    .modal-detalle-comanda *::before,
+    .modal-detalle-comanda *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+
+/* =========================================================
+   VISTAS RÁPIDAS DEL HISTORIAL DE COMANDAS
+   ========================================================= */
+
+#paginaComandas .comandas-vistas {
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+
+    padding: 0.35rem;
+
+    background-color: #18181b;
+    border: 1px solid #303036;
+    border-radius: 12px;
+
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+}
+
+/* Botón base */
+#paginaComandas .comandas-vista-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+
+    min-height: 43px;
+    flex: 1 0 auto;
+
+    padding: 0.65rem 1.1rem;
+
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    color: #a1a1aa;
+
+    font-size: 0.84rem;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Hover de las opciones no seleccionadas */
+#paginaComandas .comandas-vista-btn:hover {
+    background-color: #27272a;
+    border-color: #3f3f46;
+    color: #f4f4f5;
+}
+
+/* Vista seleccionada */
+#paginaComandas .comandas-vista-btn.active {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+
+    color: #fbbf24;
+
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.04);
+}
+
+/* Hover de la vista seleccionada */
+#paginaComandas .comandas-vista-btn.active:hover {
+    background-color: rgba(245, 158, 11, 0.17);
+    border-color: rgba(245, 158, 11, 0.48);
+    color: #fde68a;
+}
+
+/* Foco visible para teclado */
+#paginaComandas .comandas-vista-btn:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+/* Contadores */
+#paginaComandas .comandas-vista-contador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 25px;
+    height: 24px;
+
+    padding: 0 0.45rem;
+
+    background-color: #303036;
+    border: 1px solid #45454d;
+    border-radius: 999px;
+
+    color: #d4d4d8;
+
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Contador de la pestaña activa */
+#paginaComandas .comandas-vista-btn.active
+.comandas-vista-contador {
+    background-color: rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
+}
+
+/* Vista Finalizadas: acento verde discreto al seleccionarla */
+#paginaComandas
+.comandas-vista-btn[data-vista-comandas="finalizadas"].active {
+    background-color: rgba(34, 197, 94, 0.08);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
+#paginaComandas
+.comandas-vista-btn[data-vista-comandas="finalizadas"].active
+.comandas-vista-contador {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.25);
+    color: #86efac;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 575.98px) {
+
+    #paginaComandas .comandas-vistas {
+        gap: 0.3rem;
+        padding: 0.3rem;
+    }
+
+    #paginaComandas .comandas-vista-btn {
+        gap: 0.45rem;
+
+        min-height: 41px;
+        padding: 0.6rem 0.75rem;
+
+        font-size: 0.78rem;
+    }
+
+    #paginaComandas .comandas-vista-contador {
+        min-width: 22px;
+        height: 22px;
+        padding: 0 0.35rem;
+
+        font-size: 0.67rem;
+    }
+}
+
+/* Accesibilidad: respetar la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+
+    #paginaComandas .comandas-vista-btn {
+        transition: none;
+    }
+}

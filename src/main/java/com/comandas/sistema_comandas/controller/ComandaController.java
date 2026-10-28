@@ -18,10 +18,18 @@ public class ComandaController {
         this.comandaService = comandaService;
     }
 
+    
     @GetMapping
-    public List<ComandaResponseDTO> obtenerComandasPorEstado(@RequestParam (name = "estado")EstadoComanda estado) {
+    public List<ComandaResponseDTO> obtenerComandas(
+            @RequestParam(name = "estado", required = false) EstadoComanda estado) {
+
+        if (estado == null) {
+            return comandaService.obtenerTodasLasComandas();
+        }
+
         return comandaService.obtenerComandasPorEstado(estado);
     }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<ComandaResponseDTO> obtenerComandaPorId(@PathVariable Long id){

@@ -41,6 +41,20 @@ public class ComandaService {
         return comandas.stream().map(comanda -> comandaMapper.convertirAResponse(comanda)).toList();
     }
 
+    
+    // Consultar todas las comandas, de la más reciente a la más antigua.
+    public List<ComandaResponseDTO> obtenerTodasLasComandas() {
+
+        return comandaRepository.findAll()
+            .stream()
+            .sorted(
+                Comparator.comparing(Comanda::getFechaHora).reversed()
+            )
+            .map(comandaMapper::convertirAResponse)
+            .toList();
+    }
+
+
     public Optional<ComandaResponseDTO> obtenerComandaPorId(Long id){
         return comandaRepository.findById(id).map(comandaMapper::convertirAResponse);
     }

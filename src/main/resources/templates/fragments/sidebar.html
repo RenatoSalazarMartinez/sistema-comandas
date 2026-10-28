@@ -40,8 +40,11 @@
             </a>
 
 
-            <a href="#" class="sidebar-link">
-                <i class="bi bi-receipt"></i>
+            <a th:href="@{/comandas}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'comandas'} ? ' active' : ''">
+
+                <i class="bi bi-receipt-cutoff"></i>
                 <span>Comandas</span>
             </a>
 
