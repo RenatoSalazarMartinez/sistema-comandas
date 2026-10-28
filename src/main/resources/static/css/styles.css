@@ -4908,3 +4908,837 @@ body {
         transition: none;
     }
 }
+
+
+
+
+
+/* =========================================================
+   DASHBOARD PRINCIPAL
+   ========================================================= */
+
+#dashboardPrincipal {
+    --dashboard-fondo: #18181b;
+    --dashboard-panel: #202023;
+    --dashboard-panel-hover: #27272a;
+    --dashboard-borde: #303036;
+    --dashboard-borde-hover: #45454d;
+    --dashboard-texto: #f4f4f5;
+    --dashboard-secundario: #a1a1aa;
+    --dashboard-ambar: #f59e0b;
+    --dashboard-ambar-claro: #fbbf24;
+
+    min-width: 0;
+    color: var(--dashboard-texto);
+}
+
+#dashboardPrincipal .text-secondary {
+    color: var(--dashboard-secundario) !important;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-header {
+    margin-bottom: 2rem !important;
+}
+
+#dashboardPrincipal .dashboard-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+
+    color: var(--dashboard-ambar-claro);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+#dashboardPrincipal .dashboard-title {
+    color: var(--dashboard-texto);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+#dashboardPrincipal .dashboard-header > div > p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+#dashboardPrincipal .dashboard-fecha {
+    color: #71717a;
+    font-size: 0.76rem !important;
+}
+
+#dashboardPrincipal .dashboard-btn-actualizar {
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+
+    background-color: transparent;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+
+    color: #d4d4d8;
+    font-size: 0.82rem;
+    font-weight: 650;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-btn-actualizar:hover {
+    background-color: #27272a;
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+#dashboardPrincipal .dashboard-btn-actualizar:focus-visible {
+    outline: 2px solid var(--dashboard-ambar);
+    outline-offset: 3px;
+}
+
+#dashboardPrincipal .dashboard-btn-actualizar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   ENCABEZADOS DE SECCIÓN
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-seccion {
+    min-width: 0;
+}
+
+#dashboardPrincipal .dashboard-seccion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#dashboardPrincipal .dashboard-seccion-titulo {
+    margin-bottom: 0.35rem;
+
+    color: var(--dashboard-texto);
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+#dashboardPrincipal .dashboard-seccion-descripcion {
+    color: var(--dashboard-secundario);
+    font-size: 0.79rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   TARJETAS DE INDICADORES
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-kpi-card {
+    height: 100%;
+
+    background-color: var(--dashboard-fondo);
+    border: 1px solid var(--dashboard-borde);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-kpi-card:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--dashboard-borde-hover);
+
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.18);
+}
+
+#dashboardPrincipal .dashboard-kpi-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 151px;
+    padding: 1.25rem;
+}
+
+#dashboardPrincipal .dashboard-kpi-superior {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+#dashboardPrincipal .dashboard-kpi-superior > div:first-child {
+    min-width: 0;
+}
+
+#dashboardPrincipal .dashboard-kpi-label {
+    margin-bottom: 0.7rem;
+
+    color: #a1a1aa;
+    font-size: 0.77rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+#dashboardPrincipal .dashboard-kpi-valor {
+    margin-bottom: 0;
+
+    color: #f4f4f5;
+    font-size: clamp(1.65rem, 2.2vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+#dashboardPrincipal .dashboard-kpi-dinero {
+    color: #86efac;
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    letter-spacing: -0.035em;
+}
+
+#dashboardPrincipal .dashboard-kpi-pie {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+
+    border-top: 1px solid #303036;
+
+    color: #71717a;
+    font-size: 0.7rem;
+    line-height: 1.5;
+}
+
+#dashboardPrincipal .dashboard-kpi-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font-size: 1.15rem;
+}
+
+#dashboardPrincipal .dashboard-icon-mesas {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.23);
+    color: #93c5fd;
+}
+
+#dashboardPrincipal .dashboard-icon-comandas {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.23);
+    color: #fbbf24;
+}
+
+#dashboardPrincipal .dashboard-icon-urgentes {
+    background-color: rgba(248, 113, 113, 0.10);
+    border-color: rgba(248, 113, 113, 0.23);
+    color: #fca5a5;
+}
+
+#dashboardPrincipal .dashboard-icon-ingresos {
+    background-color: rgba(34, 197, 94, 0.10);
+    border-color: rgba(34, 197, 94, 0.23);
+    color: #86efac;
+}
+
+
+/* =========================================================
+   TARJETAS DE GRÁFICOS
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-chart-card {
+    height: 100%;
+
+    background-color: var(--dashboard-fondo);
+    border: 1px solid var(--dashboard-borde);
+    border-radius: 15px;
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-chart-card:hover {
+    border-color: var(--dashboard-borde-hover);
+    box-shadow: 0 9px 27px rgba(0, 0, 0, 0.16);
+}
+
+#dashboardPrincipal .dashboard-chart-card > .card-body {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    padding: 1.4rem;
+}
+
+#dashboardPrincipal .dashboard-chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+
+    margin-bottom: 1.25rem;
+}
+
+#dashboardPrincipal .dashboard-chart-titulo {
+    margin-bottom: 0.4rem;
+
+    color: #f4f4f5;
+    font-size: 0.95rem;
+    font-weight: 750;
+    letter-spacing: -0.015em;
+}
+
+#dashboardPrincipal .dashboard-chart-descripcion {
+    margin-bottom: 0;
+
+    color: #8f8f99;
+    font-size: 0.76rem;
+    line-height: 1.55;
+}
+
+#dashboardPrincipal .dashboard-chart-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background-color: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(245, 158, 11, 0.22);
+    border-radius: 11px;
+
+    color: #fbbf24;
+    font-size: 1rem;
+}
+
+/* Área responsiva del gráfico de dona. */
+#dashboardPrincipal .dashboard-chart-contenedor {
+    position: relative;
+
+    width: 100%;
+    height: 285px;
+    min-width: 0;
+}
+
+/* Área del gráfico semanal de barras. */
+#dashboardPrincipal .dashboard-chart-barras {
+    height: 285px;
+}
+
+#dashboardPrincipal .dashboard-chart-contenedor canvas {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100%;
+}
+
+#dashboardPrincipal .dashboard-chart-nota {
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+
+    border-top: 1px solid #303036;
+
+    color: #71717a;
+    font-size: 0.72rem;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   ACTIVIDAD RECIENTE
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-actividad-card {
+    background-color: var(--dashboard-fondo);
+    border: 1px solid var(--dashboard-borde);
+    border-radius: 15px;
+
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+
+    overflow: hidden;
+}
+
+#dashboardPrincipal .dashboard-actividad-header {
+    border-bottom: 1px solid #333338;
+}
+
+#dashboardPrincipal .dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    color: #fbbf24;
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-link:hover {
+    color: #fde68a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#dashboardPrincipal .dashboard-link:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+
+/* =========================================================
+   TABLA DE ACTIVIDAD
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-tabla {
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
+    --bs-table-hover-color: #ffffff;
+    --bs-table-border-color: #303036;
+
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+#dashboardPrincipal .dashboard-tabla thead th {
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+
+    background-color: #202023;
+    border-bottom: 1px solid #3f3f46;
+
+    color: #a1a1aa;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+#dashboardPrincipal .dashboard-tabla tbody td {
+    padding-top: 0.95rem;
+    padding-bottom: 0.95rem;
+
+    border-color: #303036;
+
+    font-size: 0.79rem;
+}
+
+#dashboardPrincipal .dashboard-tabla tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+#dashboardPrincipal .dashboard-tabla tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+#dashboardPrincipal .dashboard-tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#dashboardPrincipal .dashboard-tabla tbody td:first-child {
+    color: #fbbf24;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ESTADOS DE COMANDAS EN EL DASHBOARD
+   Clases previstas para dashboard.js.
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-estado-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+
+    padding: 0.4rem 0.6rem;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+#dashboardPrincipal .dashboard-estado-registrada {
+    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.23);
+    color: #93c5fd;
+}
+
+#dashboardPrincipal .dashboard-estado-preparacion {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.23);
+    color: #fbbf24;
+}
+
+#dashboardPrincipal .dashboard-estado-lista {
+    background-color: rgba(34, 197, 94, 0.10);
+    border-color: rgba(34, 197, 94, 0.23);
+    color: #86efac;
+}
+
+
+/* =========================================================
+   ACCIONES DE LA TABLA
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-btn-ver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+
+    min-height: 33px;
+    padding: 0.4rem 0.65rem;
+
+    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 8px;
+
+    color: #fbbf24;
+    font-size: 0.72rem;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-btn-ver:hover {
+    background-color: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+}
+
+#dashboardPrincipal .dashboard-btn-ver:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   ACCESOS RÁPIDOS
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-acceso {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    min-height: 91px;
+    height: 100%;
+
+    padding: 1rem;
+
+    background-color: var(--dashboard-fondo);
+    border: 1px solid var(--dashboard-borde);
+    border-radius: 13px;
+
+    color: #f4f4f5;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-acceso:hover {
+    transform: translateY(-2px);
+
+    background-color: var(--dashboard-panel-hover);
+    border-color: #52525b;
+
+    box-shadow: 0 7px 19px rgba(0, 0, 0, 0.17);
+}
+
+#dashboardPrincipal .dashboard-acceso:focus-visible {
+    outline: 2px solid var(--dashboard-ambar);
+    outline-offset: 3px;
+}
+
+#dashboardPrincipal .dashboard-acceso-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-size: 1.05rem;
+}
+
+#dashboardPrincipal .dashboard-acceso-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    min-width: 0;
+}
+
+#dashboardPrincipal .dashboard-acceso-texto strong {
+    color: #f4f4f5;
+    font-size: 0.83rem;
+    font-weight: 750;
+}
+
+#dashboardPrincipal .dashboard-acceso-texto small {
+    color: #8f8f99;
+    font-size: 0.69rem;
+    line-height: 1.4;
+}
+
+#dashboardPrincipal .dashboard-acceso-flecha {
+    flex-shrink: 0;
+    margin-left: auto;
+
+    color: #71717a;
+    font-size: 0.85rem;
+
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+#dashboardPrincipal .dashboard-acceso:hover .dashboard-acceso-flecha {
+    transform: translate(2px, -2px);
+    color: #fbbf24;
+}
+
+
+/* =========================================================
+   CARGA Y ESTADOS VACÍOS
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-estado {
+    color: #a1a1aa;
+    font-size: 0.81rem;
+}
+
+#dashboardPrincipal .dashboard-estado .spinner-border {
+    --bs-spinner-width: 1.25rem;
+    --bs-spinner-height: 1.25rem;
+    --bs-spinner-border-width: 0.15em;
+
+    color: var(--dashboard-ambar);
+}
+
+#dashboardPrincipal .dashboard-vacio-icono {
+    color: #71717a;
+    font-size: 1.8rem;
+}
+
+
+/* =========================================================
+   MENSAJES
+   ========================================================= */
+
+#dashboardPrincipal #mensajeDashboard {
+    padding: 0.9rem 1rem;
+
+    background-color: rgba(248, 113, 113, 0.09);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    border-radius: 10px;
+
+    color: #fca5a5;
+    font-size: 0.84rem;
+    line-height: 1.55;
+}
+
+#dashboardPrincipal #btnCerrarMensajeDashboard {
+    margin-left: 0.75rem;
+}
+
+
+/* =========================================================
+   PIE DEL DASHBOARD
+   ========================================================= */
+
+#dashboardPrincipal .dashboard-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 1rem 0 0.5rem;
+
+    border-top: 1px solid #27272a;
+
+    color: #71717a;
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   RESPONSIVE: TABLET
+   ========================================================= */
+
+@media (max-width: 1199.98px) {
+
+    #dashboardPrincipal .dashboard-kpi-card .card-body {
+        padding: 1.1rem;
+    }
+
+    #dashboardPrincipal .dashboard-chart-card > .card-body {
+        padding: 1.2rem;
+    }
+
+    #dashboardPrincipal .dashboard-chart-contenedor {
+        height: 265px;
+    }
+
+    #dashboardPrincipal .dashboard-chart-barras {
+        height: 265px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE: MÓVILES
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+    #dashboardPrincipal .dashboard-header {
+        align-items: stretch !important;
+    }
+
+    #dashboardPrincipal .dashboard-btn-actualizar {
+        width: 100%;
+    }
+
+    #dashboardPrincipal .dashboard-kpi-card .card-body {
+        min-height: 137px;
+        padding: 1rem;
+    }
+
+    #dashboardPrincipal .dashboard-kpi-icon {
+        width: 39px;
+        height: 39px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    #dashboardPrincipal .dashboard-kpi-label {
+        font-size: 0.72rem;
+    }
+
+    #dashboardPrincipal .dashboard-kpi-valor {
+        font-size: 1.65rem;
+    }
+
+    #dashboardPrincipal .dashboard-kpi-dinero {
+        font-size: 1.4rem;
+    }
+
+    #dashboardPrincipal .dashboard-chart-card > .card-body {
+        padding: 1.1rem;
+    }
+
+    #dashboardPrincipal .dashboard-chart-contenedor {
+        height: 245px;
+    }
+
+    #dashboardPrincipal .dashboard-chart-barras {
+        height: 250px;
+    }
+
+    #dashboardPrincipal .dashboard-actividad-header {
+        padding: 1.2rem !important;
+    }
+
+    #dashboardPrincipal .dashboard-acceso {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        min-height: 130px;
+        padding: 0.9rem;
+    }
+
+    #dashboardPrincipal .dashboard-acceso-texto {
+        gap: 0.2rem;
+    }
+
+    #dashboardPrincipal .dashboard-acceso-flecha {
+        position: absolute;
+        top: 0.85rem;
+        right: 0.85rem;
+    }
+
+    #dashboardPrincipal .dashboard-tabla thead th,
+    #dashboardPrincipal .dashboard-tabla tbody td {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    #dashboardPrincipal .dashboard-tabla thead th:first-child,
+    #dashboardPrincipal .dashboard-tabla tbody td:first-child {
+        padding-left: 1rem !important;
+    }
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dashboardPrincipal *,
+    #dashboardPrincipal *::before,
+    #dashboardPrincipal *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

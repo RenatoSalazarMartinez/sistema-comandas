@@ -25,7 +25,10 @@
 
             <div class="sidebar-section-title">SISTEMA</div>
 
-            <a href="#" class="sidebar-link">
+            <a th:href="@{/dashboard}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'dashboard'} ? ' active' : ''">
+
                 <i class="bi bi-grid-1x2-fill"></i>
                 <span>Dashboard</span>
             </a>

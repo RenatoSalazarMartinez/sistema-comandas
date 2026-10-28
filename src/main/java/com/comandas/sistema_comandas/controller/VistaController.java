@@ -18,6 +18,16 @@ public class VistaController {
         this.mesaService = mesaService;
     }
 
+    // Página principal del sistema.
+    @GetMapping({"/", "/dashboard"})
+    public String mostrarDashboard(Model model) {
+
+        model.addAttribute("paginaActiva", "dashboard");
+
+        return "dashboard";
+    }
+
+
     @GetMapping("/mesas")
     public String mostrarMesas(Model model) {
         model.addAttribute("paginaActiva", "mesas");
