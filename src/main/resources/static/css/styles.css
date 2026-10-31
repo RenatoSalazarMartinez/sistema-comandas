@@ -220,29 +220,205 @@ body {
 
 
 /* =========================================
-   TARJETA DE MESA
+   TARJETAS DE MESAS
    ========================================= */
 
-.mesa-card {
-    background-color: #202023;
-    border: 1px solid #2f2f33;
+.pagina-mesas .mesa-card {
+    height: 100%;
+    background: linear-gradient(145deg, #222225, #1c1c1f);
+    border: 1px solid #35353a;
+    color: #f4f4f5;
+    border-radius: 15px;
+    overflow: hidden;
 
-    color: var(--text);
-
-    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.14);
 
     transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.pagina-mesas .mesa-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 158, 11, 0.65);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.pagina-mesas .mesa-card .card-body {
+    padding: 1.35rem;
+}
+
+.pagina-mesas .mesa-card .card-title {
+    color: #f4f4f5;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.pagina-mesas .mesa-card .badge {
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.pagina-mesas .mesa-card .btn {
+    border-radius: 9px;
+    font-weight: 600;
+    transition:
         transform 0.2s ease,
-        border-color 0.2s ease;
+        background-color 0.2s ease;
 }
 
-.mesa-card:hover {
-    transform: translateY(-2px);
-    border-color: #52525b;
+.pagina-mesas .mesa-card .btn:hover {
+    transform: translateY(-1px);
 }
 
-.mesa-card .card-title {
-    color: var(--text);
+
+/* =========================================
+   ENCABEZADO DE MESAS
+   ========================================= */
+
+.pagina-mesas .mesas-encabezado {
+    padding: 1.35rem 1.5rem;
+    background: linear-gradient(145deg, #202023, #18181b);
+    border: 1px solid #35353a;
+    border-radius: 15px;
+}
+
+.pagina-mesas .mesas-encabezado h1 {
+    color: #f4f4f5;
+    font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+.pagina-mesas .mesas-encabezado p {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.pagina-mesas .mesas-encabezado > button {
+    padding: 0.65rem 1rem;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.pagina-mesas .mesas-encabezado > button:hover {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: #f59e0b;
+    color: #fbbf24;
+}
+
+
+/* =========================================
+   FILTROS DE MESAS
+   ========================================= */
+
+.pagina-mesas .mesas-filtros {
+    padding: 1rem 1.2rem;
+    background-color: #202023;
+    border: 1px solid #35353a;
+    border-radius: 13px;
+}
+
+.pagina-mesas #filtrosMesas .btn {
+    padding: 0.6rem 1rem;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Filtro seleccionado */
+.pagina-mesas #filtrosMesas .btn-primary,
+.pagina-mesas #filtrosMesas .btn.active {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.18);
+}
+
+/* Filtros no seleccionados */
+.pagina-mesas #filtrosMesas .btn-outline-light {
+    background-color: #27272a;
+    border-color: #3f3f46;
+    color: #d4d4d8;
+}
+
+/* Efecto hover */
+.pagina-mesas #filtrosMesas .btn-outline-light:hover {
+    background-color: rgba(245, 158, 11, 0.10);
+    border-color: #d97706;
+    color: #fbbf24;
+}
+
+/* Accesibilidad */
+.pagina-mesas #filtrosMesas .btn:focus-visible,
+.pagina-mesas .mesas-encabezado > button:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   CONTENEDOR DE TARJETAS
+   ========================================= */
+
+.pagina-mesas #contenedorMesas {
+    align-items: stretch;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .pagina-mesas .mesas-encabezado {
+        padding: 1.2rem;
+    }
+
+    .pagina-mesas .mesas-encabezado > button {
+        width: 100%;
+    }
+
+    .pagina-mesas .mesas-filtros {
+        padding: 0.85rem;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .pagina-mesas #filtrosMesas .btn {
+        flex: 1 1 auto;
+        padding: 0.65rem 0.75rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-mesas .mesa-card,
+    .pagina-mesas .mesa-card .btn,
+    .pagina-mesas #filtrosMesas .btn {
+        transition: none;
+    }
+
+    .pagina-mesas .mesa-card:hover,
+    .pagina-mesas .mesa-card .btn:hover {
+        transform: none;
+    }
+
 }
 
 /* =========================================
