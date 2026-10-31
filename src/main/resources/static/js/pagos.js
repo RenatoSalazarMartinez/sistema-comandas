@@ -565,8 +565,3 @@ btnLimpiarFiltros.addEventListener("click", () => {
 
 // Carga inicial.
 cargarPagos();
-
-
-
-// Carga inicial.
-cargarPagos();

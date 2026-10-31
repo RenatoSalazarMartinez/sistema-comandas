@@ -11,6 +11,9 @@ const categoriaPlatoComanda =
 let categoriasActivas = [];
 
 let cuentaActual = null;
+let estadoMesaActual = null;
+let saldoPendienteActual = null;
+
 let comandasActuales = [];
 let platosDisponibles = [];
 let platoSeleccionado = null;
@@ -280,6 +283,8 @@ async function actualizarEstadoMesa() {
             return;
         }
 
+        estadoMesaActual = mesaActual.estado;
+
         const insigniaEstado = document.getElementById("estadoMesa");
         const textoEstado = document.getElementById("textoEstadoMesa");
 
@@ -336,6 +341,8 @@ async function cargarResumenPagos(idCuenta) {
             respuestaSaldo.json()
         ]);
 
+        saldoPendienteActual = Number(saldo);
+
         document.getElementById("totalCuentaPagar").textContent =
             `S/ ${Number(total).toFixed(2)}`;
 
@@ -345,8 +352,61 @@ async function cargarResumenPagos(idCuenta) {
         document.getElementById("saldoPendienteCuenta").textContent =
             `S/ ${Number(saldo).toFixed(2)}`;
 
+        actualizarAccionesPago();
+
     } catch (error) {
         console.error("Error al cargar el resumen de pagos:", error);
+    }
+}
+
+
+/* =========================================================
+   CONTROL DE ACCIONES DE PAGO
+   ========================================================= */
+
+function actualizarAccionesPago() {
+
+    const btnRegistrarPago = document.getElementById("btnRegistrarPago");
+    const btnCerrarCuenta = document.getElementById("btnCerrarCuenta");
+    const inputMonto = document.getElementById("montoPago");
+
+    const cuentaAbierta = cuentaActual?.estado === "ABIERTA";
+
+    const saldoValido =
+        saldoPendienteActual !== null &&
+        Number.isFinite(Number(saldoPendienteActual));
+
+    const tieneSaldoPendiente =
+        saldoValido && Number(saldoPendienteActual) > 0;
+
+    const cuentaPagada =
+        saldoValido && Number(saldoPendienteActual) <= 0;
+
+    const mesaServida = estadoMesaActual === "SERVIDA";
+
+
+    // Controlar el registro de pagos.
+    if (btnRegistrarPago) {
+        btnRegistrarPago.disabled =
+            !cuentaAbierta || !tieneSaldoPendiente;
+    }
+
+    // Controlar el campo del importe.
+    if (inputMonto) {
+        inputMonto.disabled =
+            !cuentaAbierta || !tieneSaldoPendiente;
+
+        if (tieneSaldoPendiente) {
+            inputMonto.max = Number(saldoPendienteActual).toFixed(2);
+        } else {
+            inputMonto.removeAttribute("max");
+        }
+    }
+
+    // Controlar el cierre de la cuenta.
+    if (btnCerrarCuenta) {
+        btnCerrarCuenta.disabled =
+            !cuentaAbierta || !cuentaPagada || !mesaServida;
     }
 }
 
@@ -1088,6 +1148,22 @@ btnRegistrarPago.addEventListener("click", async () => {
         return;
     }
 
+    // Verificamos que el saldo pendiente esté disponible.
+    if (saldoPendienteActual === null || !Number.isFinite(saldoPendienteActual)) {
+        mensajePago.textContent = "No se pudo verificar el saldo pendiente.";
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    // Evitamos registrar un importe superior al saldo pendiente.
+    if (Math.round(monto * 100) > Math.round(saldoPendienteActual * 100)) {
+        mensajePago.textContent =
+            `El monto no puede superar el saldo pendiente de S/ ${saldoPendienteActual.toFixed(2)}.`;
+
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
     btnRegistrarPago.disabled = true;
 
     try {
@@ -1133,7 +1209,7 @@ btnRegistrarPago.addEventListener("click", async () => {
         mensajePago.classList.add("text-danger");
 
     } finally {
-        btnRegistrarPago.disabled = false;
+        actualizarAccionesPago();
     }
 
 });
