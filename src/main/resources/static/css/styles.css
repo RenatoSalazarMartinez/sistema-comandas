@@ -6377,3 +6377,460 @@ body {
     }
 
 }
+
+
+
+/* =========================================================
+   MÓDULO DE CUENTAS
+   ========================================================= */
+
+/* =========================================
+   TARJETAS DE INDICADORES
+   ========================================= */
+
+#paginaCuentas [aria-label="Resumen de cuentas"] .card {
+    background: linear-gradient(145deg, #222225, #1c1c1f);
+    border: 1px solid #35353a;
+    border-radius: 13px;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaCuentas [aria-label="Resumen de cuentas"] .card:hover {
+    transform: translateY(-3px);
+    border-color: #52525b;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+#paginaCuentas [aria-label="Resumen de cuentas"] .card-body {
+    padding: 1.25rem !important;
+}
+
+#paginaCuentas [aria-label="Resumen de cuentas"] .card-body > small:first-child {
+    color: #a1a1aa;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+#paginaCuentas #kpiTotalCuentas,
+#paginaCuentas #kpiCuentasAbiertas,
+#paginaCuentas #kpiCuentasCerradas,
+#paginaCuentas #kpiSaldoPendiente {
+    margin-top: 0.65rem !important;
+    font-size: 1.8rem !important;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+
+/* =========================================
+   ENCABEZADO DEL HISTORIAL
+   ========================================= */
+
+#paginaCuentas #tituloCuentas {
+    color: #f4f4f5;
+    font-weight: 700;
+}
+
+#paginaCuentas #cantidadCuentas {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   BUSCADOR Y FILTROS
+   ========================================= */
+
+#paginaCuentas #busquedaCuentas,
+#paginaCuentas #filtroEstadoCuentas {
+    min-height: 44px;
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+    color: #f4f4f5;
+    font-size: 0.88rem;
+}
+
+#paginaCuentas #busquedaCuentas::placeholder {
+    color: #71717a;
+}
+
+#paginaCuentas #busquedaCuentas:focus,
+#paginaCuentas #filtroEstadoCuentas:focus {
+    background-color: #18181b;
+    border-color: #f59e0b;
+    color: #f4f4f5;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+#paginaCuentas #filtroEstadoCuentas option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   TABLA DE CUENTAS
+   ========================================= */
+
+#paginaCuentas .tabla-cuentas {
+    min-width: 1050px;
+
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-border-color: #35353a;
+    --bs-table-hover-bg: rgba(245, 158, 11, 0.055);
+    --bs-table-hover-color: #f4f4f5;
+}
+
+#paginaCuentas .tabla-cuentas thead th {
+    padding: 1rem 0.85rem;
+
+    background-color: #27272a;
+    color: #a1a1aa;
+
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+
+    white-space: nowrap;
+    border-bottom: 1px solid #3f3f46;
+}
+
+#paginaCuentas .tabla-cuentas tbody td {
+    padding: 1rem 0.85rem;
+
+    color: #d4d4d8;
+    font-size: 0.84rem;
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+#paginaCuentas .tabla-cuentas tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+#paginaCuentas .tabla-cuentas tbody tr:hover {
+    background-color: rgba(245, 158, 11, 0.045);
+}
+
+#paginaCuentas .tabla-cuentas tbody td.fw-semibold {
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   INSIGNIAS DE ESTADO
+   ========================================= */
+
+#paginaCuentas .tabla-cuentas .badge {
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   RESUMEN DE RESULTADOS
+   ========================================= */
+
+#paginaCuentas #resumenCuentas {
+    background-color: #202023;
+}
+
+#paginaCuentas #textoResumenCuentas {
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   ESTADOS DE CARGA Y VACÍO
+   ========================================= */
+
+#paginaCuentas #cargandoCuentas {
+    color: #f59e0b;
+}
+
+#paginaCuentas #cuentasVacias {
+    background-color: transparent;
+}
+
+#paginaCuentas #cuentasVacias > i {
+    color: #f59e0b;
+}
+
+#paginaCuentas #tituloCuentasVacias {
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    #paginaCuentas [aria-label="Resumen de cuentas"] .card-body {
+        padding: 1rem !important;
+    }
+
+    #paginaCuentas #kpiTotalCuentas,
+    #paginaCuentas #kpiCuentasAbiertas,
+    #paginaCuentas #kpiCuentasCerradas,
+    #paginaCuentas #kpiSaldoPendiente {
+        font-size: 1.55rem !important;
+    }
+
+    #paginaCuentas .tabla-cuentas {
+        min-width: 1050px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #paginaCuentas [aria-label="Resumen de cuentas"] .card,
+    #paginaCuentas .tabla-cuentas tbody tr {
+        transition: none;
+    }
+
+    #paginaCuentas [aria-label="Resumen de cuentas"] .card:hover {
+        transform: none;
+    }
+
+}
+
+/* =========================================================
+   MODAL DE DETALLE DE CUENTA
+   ========================================================= */
+
+.modal-detalle-cuenta {
+    background-color: #202023;
+    color: #f4f4f5;
+    border: 1px solid #3f3f46;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.modal-detalle-cuenta .modal-header,
+.modal-detalle-cuenta .modal-footer {
+    background-color: #222225;
+    padding: 20px 24px;
+}
+
+.modal-detalle-cuenta .modal-title {
+    color: #f4f4f5;
+}
+
+.modal-detalle-cuenta .modal-body {
+    background-color: #202023;
+}
+
+
+/* =========================================
+   INFORMACIÓN GENERAL
+   ========================================= */
+
+.detalle-cuenta-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    height: 100%;
+    padding: 13px;
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+}
+
+.detalle-cuenta-dato small {
+    color: #a1a1aa;
+    font-size: 0.75rem;
+}
+
+.detalle-cuenta-dato strong {
+    color: #f4f4f5;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   MÉTRICAS FINANCIERAS
+   ========================================= */
+
+.detalle-cuenta-metrica {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    min-height: 88px;
+    padding: 13px;
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+}
+
+.detalle-cuenta-metrica small {
+    color: #a1a1aa;
+    font-size: 0.74rem;
+}
+
+.detalle-cuenta-metrica strong {
+    color: #f4f4f5;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.detalle-metrica-pendiente {
+    background-color: rgba(217, 119, 6, 0.09);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.detalle-metrica-pendiente strong {
+    color: #fbbf24;
+}
+
+
+/* =========================================
+   COMANDAS DEL DETALLE
+   ========================================= */
+
+.detalle-comandas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detalle-comanda-card {
+    padding: 16px;
+    background-color: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 11px;
+}
+
+.detalle-comanda-card .detalle-comanda-titulo {
+    color: #f4f4f5;
+    font-weight: 650;
+}
+
+.detalle-comanda-card .detalle-comanda-meta {
+    color: #a1a1aa;
+    font-size: 0.78rem;
+}
+
+.detalle-comanda-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #3f3f46;
+}
+
+.detalle-comanda-item:last-child {
+    border-bottom: none;
+}
+
+.detalle-comanda-item strong {
+    color: #f4f4f5;
+    font-size: 0.85rem;
+}
+
+.detalle-comanda-item small {
+    display: block;
+    margin-top: 4px;
+    color: #a1a1aa;
+    font-size: 0.76rem;
+}
+
+.detalle-comanda-subtotal {
+    color: #fbbf24;
+    font-size: 0.85rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   TABLA DE PAGOS DEL DETALLE
+   ========================================= */
+
+.modal-detalle-cuenta .tabla-detalle-cuenta {
+    min-width: 450px;
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-border-color: #3f3f46;
+    --bs-table-hover-bg: rgba(245, 158, 11, 0.05);
+    --bs-table-hover-color: #f4f4f5;
+}
+
+.modal-detalle-cuenta .tabla-detalle-cuenta thead th {
+    padding: 12px;
+    background-color: #27272a;
+    color: #a1a1aa;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.modal-detalle-cuenta .tabla-detalle-cuenta tbody td {
+    padding: 13px 12px;
+    font-size: 0.83rem;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.modal-detalle-cuenta .tabla-detalle-cuenta tbody td:last-child {
+    color: #fbbf24;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   TÍTULOS DE LAS SECCIONES
+   ========================================= */
+
+.modal-detalle-cuenta .modal-body section > h6,
+.modal-detalle-cuenta .modal-body section > div > h6 {
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 575.98px) {
+
+    .modal-detalle-cuenta .modal-header,
+    .modal-detalle-cuenta .modal-footer {
+        padding: 16px;
+    }
+
+    .modal-detalle-cuenta .modal-body {
+        padding: 18px !important;
+    }
+
+    .detalle-cuenta-metrica {
+        min-height: 78px;
+    }
+
+    .detalle-cuenta-metrica strong {
+        font-size: 0.95rem;
+    }
+
+    .detalle-comanda-card {
+        padding: 13px;
+    }
+
+}

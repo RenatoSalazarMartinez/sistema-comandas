@@ -25,6 +25,14 @@ public class PagoController {
         return pagoService.obtenerTodosLosPagos();
     }
 
+    
+    @GetMapping("/cuenta/{idCuenta}")
+    public List<PagoResponseDTO> obtenerPagosPorCuenta(
+            @PathVariable Long idCuenta) {
+
+        return pagoService.obtenerPagosPorCuenta(idCuenta);
+    }
+
     @PostMapping
     public Pago registrarPago(@RequestBody RegistrarPagoDTO pagoDTO){
         return pagoService.registrarPago(pagoDTO);
