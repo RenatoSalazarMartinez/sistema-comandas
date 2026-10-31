@@ -6015,3 +6015,365 @@ body {
     }
 
 }
+
+
+/* =========================================================
+   PANEL DE CUENTA Y PAGOS
+   ========================================================= */
+
+.pagos-cuenta-card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* =========================================
+   ENCABEZADO
+   ========================================= */
+
+.pagos-cuenta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.pagos-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #f59e0b;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.pagos-cuenta-header h3 {
+    color: #f4f4f5;
+    letter-spacing: -0.02em;
+}
+
+.pagos-header-icono {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 12px;
+
+    color: #fbbf24;
+    font-size: 1.3rem;
+}
+
+
+/* =========================================
+   MÉTRICAS FINANCIERAS
+   ========================================= */
+
+.pago-metrica {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 105px;
+    padding: 18px;
+
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.pago-metrica:hover {
+    transform: translateY(-2px);
+    border-color: #52525b;
+}
+
+.pago-metrica-icono {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(245, 158, 11, 0.12);
+    border-radius: 11px;
+
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+.pago-metrica small {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #a1a1aa;
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.pago-metrica-valor {
+    color: #f4f4f5;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+}
+
+/* Total pagado */
+.pago-metrica-pagado .pago-metrica-icono {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+}
+
+/* Saldo pendiente */
+.pago-metrica-pendiente {
+    background: linear-gradient(
+        135deg,
+        rgba(217, 119, 6, 0.13),
+        #27272a 75%
+    );
+
+    border-color: rgba(245, 158, 11, 0.32);
+}
+
+.pago-metrica-pendiente .pago-metrica-icono {
+    background: rgba(245, 158, 11, 0.17);
+    color: #fbbf24;
+}
+
+.pago-metrica-pendiente .pago-metrica-valor {
+    color: #fbbf24;
+}
+
+
+/* =========================================
+   PANELES DE ACCIONES
+   ========================================= */
+
+.pago-panel {
+    padding: 22px;
+
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    border-radius: 13px;
+}
+
+.pago-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.pago-panel-header h4 {
+    color: #f4f4f5;
+}
+
+.pago-panel-icono {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(245, 158, 11, 0.13);
+    border-radius: 11px;
+
+    color: #fbbf24;
+    font-size: 1.2rem;
+}
+
+.pago-panel-icono-cierre {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+}
+
+
+/* =========================================
+   CAMPOS DEL FORMULARIO
+   ========================================= */
+
+.pago-panel .form-label {
+    margin-bottom: 8px;
+    color: #e4e4e7;
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.pago-panel .form-control,
+.pago-panel .form-select {
+    min-height: 45px;
+
+    background-color: #18181b;
+    border: 1px solid #52525b;
+    border-radius: 9px;
+
+    color: #f4f4f5;
+    font-size: 0.88rem;
+}
+
+.pago-panel .form-control::placeholder {
+    color: #71717a;
+}
+
+.pago-panel .form-control:focus,
+.pago-panel .form-select:focus {
+    background-color: #18181b;
+    border-color: #f59e0b;
+
+    color: #f4f4f5;
+
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.13);
+}
+
+.pago-panel .form-control:disabled,
+.pago-panel .form-select:disabled {
+    background-color: #202023;
+    color: #71717a;
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   BOTÓN REGISTRAR PAGO
+   ========================================= */
+
+.pago-btn-registrar {
+    min-height: 45px;
+    border-radius: 9px;
+
+    font-weight: 650;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.pago-btn-registrar:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background-color: #d97706;
+    border-color: #d97706;
+}
+
+.pago-btn-registrar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   PANEL FINALIZAR ATENCIÓN
+   ========================================= */
+
+.pago-panel-cierre {
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        145deg,
+        rgba(34, 197, 94, 0.055),
+        #27272a 75%
+    );
+}
+
+.pago-cierre-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px;
+
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.18);
+    border-radius: 9px;
+}
+
+.pago-cierre-info > i {
+    margin-top: 2px;
+    color: #fbbf24;
+}
+
+.pago-cierre-info p {
+    color: #d4d4d8;
+    line-height: 1.55;
+}
+
+.pago-btn-cerrar {
+    min-height: 45px;
+    border-radius: 9px;
+    font-weight: 650;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.pago-btn-cerrar:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.pago-btn-cerrar:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .pagos-cuenta-header {
+        align-items: flex-start;
+    }
+
+    .pago-metrica {
+        min-height: 90px;
+        padding: 15px;
+    }
+
+    .pago-panel {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .pagos-header-icono {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+
+    .pago-metrica-valor {
+        font-size: 1.25rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pago-metrica,
+    .pago-btn-registrar,
+    .pago-btn-cerrar {
+        transition: none;
+    }
+
+    .pago-metrica:hover,
+    .pago-btn-registrar:hover,
+    .pago-btn-cerrar:hover {
+        transform: none;
+    }
+
+}
