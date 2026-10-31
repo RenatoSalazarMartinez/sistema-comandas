@@ -1215,9 +1215,35 @@ btnRegistrarPago.addEventListener("click", async () => {
 });
 
 
-const btnCerrarCuenta = document.getElementById("btnCerrarCuenta");
+/* =========================================================
+   CONFIRMACIÓN Y CIERRE DE CUENTA
+   ========================================================= */
 
-btnCerrarCuenta.addEventListener("click", async () => {
+// Elementos del modal.
+const btnCerrarCuenta = document.getElementById("btnCerrarCuenta");
+const modalConfirmarCierreElement =
+    document.getElementById("modalConfirmarCierre");
+
+const modalConfirmarCierre =
+    new bootstrap.Modal(modalConfirmarCierreElement);
+
+const btnConfirmarCierre =
+    document.getElementById("btnConfirmarCierre");
+
+
+// Elementos del resumen del modal.
+const cuentaCierreModal =
+    document.getElementById("cuentaCierreModal");
+
+const saldoCierreModal =
+    document.getElementById("saldoCierreModal");
+
+const estadoCierreModal =
+    document.getElementById("estadoCierreModal");
+
+
+// Abrir el modal de confirmación.
+btnCerrarCuenta.addEventListener("click", () => {
 
     const idCuenta = cuentaActual?.idCuenta;
     const mensajePago = document.getElementById("mensajePago");
@@ -1225,23 +1251,85 @@ btnCerrarCuenta.addEventListener("click", async () => {
     mensajePago.textContent = "";
     mensajePago.className = "mt-3";
 
-    // Verificamos que exista una cuenta seleccionada.
+    // Comprobar que exista una cuenta.
     if (!idCuenta) {
-        mensajePago.textContent = "No se encontró una cuenta abierta.";
+        mensajePago.textContent =
+            "No se encontró una cuenta abierta.";
+
         mensajePago.classList.add("text-danger");
         return;
     }
 
-    // Confirmamos una operación importante.
-    const confirmar = window.confirm(
-        "¿Deseas cerrar esta cuenta? Debe estar completamente pagada y la mesa servida."
-    );
+    // Comprobar que el saldo esté disponible.
+    if (
+        saldoPendienteActual === null ||
+        !Number.isFinite(saldoPendienteActual)
+    ) {
+        mensajePago.textContent =
+            "No se pudo verificar el saldo pendiente.";
 
-    if (!confirmar) {
+        mensajePago.classList.add("text-danger");
         return;
     }
 
-    btnCerrarCuenta.disabled = true;
+    // Comprobar que la cuenta esté completamente pagada.
+    if (Math.round(saldoPendienteActual * 100) > 0) {
+        mensajePago.textContent =
+            "La cuenta todavía tiene saldo pendiente.";
+
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    // Comprobar que la mesa esté servida.
+    if (estadoMesaActual !== "SERVIDA") {
+        mensajePago.textContent =
+            "La mesa debe estar servida antes de cerrar la cuenta.";
+
+        mensajePago.classList.add("text-danger");
+        return;
+    }
+
+    // Actualizar la información del modal.
+    cuentaCierreModal.textContent = `#${idCuenta}`;
+
+    saldoCierreModal.textContent =
+        `S/ ${saldoPendienteActual.toFixed(2)}`;
+
+    estadoCierreModal.textContent = estadoMesaActual;
+
+    // Mostrar el modal personalizado.
+    modalConfirmarCierre.show();
+
+});
+
+
+// Confirmar el cierre de la cuenta.
+btnConfirmarCierre.addEventListener("click", async () => {
+
+    const idCuenta = cuentaActual?.idCuenta;
+    const mensajePago = document.getElementById("mensajePago");
+
+    if (!idCuenta) {
+        modalConfirmarCierre.hide();
+
+        mensajePago.textContent =
+            "No se encontró una cuenta abierta.";
+
+        mensajePago.className = "mt-3 text-danger";
+        return;
+    }
+
+    // Evitar múltiples solicitudes.
+    btnConfirmarCierre.disabled = true;
+
+    const contenidoOriginal = btnConfirmarCierre.innerHTML;
+
+    btnConfirmarCierre.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2"
+              aria-hidden="true"></span>
+        Cerrando...
+    `;
 
     try {
 
@@ -1262,12 +1350,16 @@ btnCerrarCuenta.addEventListener("click", async () => {
             );
         }
 
+        // Cerrar el modal.
+        modalConfirmarCierre.hide();
+
+        // Mostrar confirmación.
         mensajePago.textContent =
             "¡Cuenta cerrada correctamente! La mesa quedó libre.";
 
-        mensajePago.classList.add("text-success");
+        mensajePago.className = "mt-3 text-success";
 
-        // Volvemos al listado para ver la mesa disponible.
+        // Volver al listado de mesas.
         window.setTimeout(() => {
             window.location.href = "/mesas";
         }, 1200);
@@ -1276,13 +1368,19 @@ btnCerrarCuenta.addEventListener("click", async () => {
 
         console.error("Error al cerrar la cuenta:", error);
 
+        modalConfirmarCierre.hide();
+
         mensajePago.textContent =
             error.message || "Ocurrió un error al cerrar la cuenta.";
 
-        mensajePago.classList.add("text-danger");
+        mensajePago.className = "mt-3 text-danger";
 
     } finally {
-        btnCerrarCuenta.disabled = false;
+
+        btnConfirmarCierre.disabled = false;
+        btnConfirmarCierre.innerHTML = contenidoOriginal;
+
+        actualizarAccionesPago();
     }
 
 });

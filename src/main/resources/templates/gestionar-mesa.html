@@ -240,6 +240,126 @@
     </div>
 
 
+    <!-- =========================================
+     MODAL DE CONFIRMACIÓN DE CIERRE DE CUENTA
+     ========================================= -->
+    <div class="modal fade" id="modalConfirmarCierre" tabindex="-1" aria-labelledby="tituloModalCierre"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+
+            <div class="modal-content gestion-card modal-cierre-cuenta">
+
+                <!-- Encabezado -->
+                <div class="modal-header border-bottom border-secondary">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="modal-cierre-icono">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="modal-title fw-bold" id="tituloModalCierre">
+                                Confirmar cierre
+                            </h5>
+
+                            <small class="text-secondary">
+                                Finalización de atención
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar">
+                    </button>
+
+                </div>
+
+                <!-- Contenido -->
+                <div class="modal-body p-4">
+
+                    <p class="text-secondary mb-4">
+                        ¿Estás seguro de que deseas cerrar esta cuenta?
+                        Revisa el resumen antes de continuar.
+                    </p>
+
+                    <!-- Resumen -->
+                    <div class="modal-cierre-resumen">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <span class="text-secondary">
+                                Cuenta
+                            </span>
+
+                            <strong id="cuentaCierreModal">
+                                #—
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <span class="text-secondary">
+                                Saldo pendiente
+                            </span>
+
+                            <strong id="saldoCierreModal" class="text-success">
+                                S/ 0.00
+                            </strong>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <span class="text-secondary">
+                                Estado de mesa
+                            </span>
+
+                            <span id="estadoCierreModal" class="badge bg-info text-dark">
+                                SERVIDA
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex align-items-start gap-2 mt-4">
+
+                        <i class="bi bi-info-circle text-warning mt-1"></i>
+
+                        <small class="text-secondary">
+                            Al confirmar, la cuenta quedará cerrada y la mesa
+                            volverá a estar disponible.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- Acciones -->
+                <div class="modal-footer border-top border-secondary p-3">
+
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="button" id="btnConfirmarCierre" class="btn btn-success">
+
+                        <i class="bi bi-check-circle me-2"></i>
+                        Sí, cerrar cuenta
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <div class="modal fade" id="modalNuevaComanda" tabindex="-1" aria-labelledby="tituloModalComanda"
         aria-hidden="true">

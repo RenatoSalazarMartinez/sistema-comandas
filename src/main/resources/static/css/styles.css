@@ -5742,3 +5742,100 @@ body {
         transition-duration: 0.01ms !important;
     }
 }
+
+
+
+/* =========================================================
+   MODAL DE CONFIRMACIÓN DE CIERRE DE CUENTA
+   ========================================================= */
+
+.modal-cierre-cuenta {
+    background-color: #202023;
+    color: #f4f4f5;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Encabezado y pie */
+.modal-cierre-cuenta .modal-header,
+.modal-cierre-cuenta .modal-footer {
+    background-color: #202023;
+}
+
+/* Icono principal */
+.modal-cierre-icono {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 13px;
+
+    font-size: 1.35rem;
+}
+
+/* Resumen de la cuenta */
+.modal-cierre-resumen {
+    padding: 1rem;
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+}
+
+.modal-cierre-resumen strong {
+    color: #f4f4f5;
+}
+
+/* Botón de confirmación */
+.modal-cierre-cuenta #btnConfirmarCierre {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.modal-cierre-cuenta #btnConfirmarCierre:hover:not(:disabled) {
+    background-color: #f59e0b;
+    border-color: #f59e0b;
+    transform: translateY(-1px);
+}
+
+.modal-cierre-cuenta #btnConfirmarCierre:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Botón cancelar */
+.modal-cierre-cuenta .btn-outline-light {
+    font-weight: 500;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 575.98px) {
+
+    .modal-cierre-cuenta .modal-body {
+        padding: 1.25rem !important;
+    }
+
+    .modal-cierre-cuenta .modal-footer {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .modal-cierre-cuenta .modal-footer button {
+        width: 100%;
+    }
+
+}
