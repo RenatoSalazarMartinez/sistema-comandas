@@ -115,9 +115,13 @@
                 <span>Categorías</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a th:href="@{/usuarios}"
+            class="sidebar-link"
+            th:classappend="${paginaActiva == 'usuarios'} ? ' active' : ''">
+
                 <i class="bi bi-people-fill"></i>
                 <span>Usuarios</span>
+
             </a>
 
         </div>

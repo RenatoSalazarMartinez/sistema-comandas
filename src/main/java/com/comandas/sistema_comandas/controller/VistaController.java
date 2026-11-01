@@ -46,6 +46,12 @@ public class VistaController {
         return "cuentas";
     }
 
+    @GetMapping("/usuarios")
+    public String mostrarUsuarios(Model model) {
+        model.addAttribute("paginaActiva", "usuarios");
+        return "usuarios";
+    }
+
     @GetMapping("/platos")
     public String mostrarPlatos(Model model) {
         model.addAttribute("paginaActiva", "platos");

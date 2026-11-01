@@ -6834,3 +6834,487 @@ body {
     }
 
 }
+
+
+
+
+
+/* =========================================================
+   MÓDULO DE USUARIOS
+   ========================================================= */
+
+
+/* =========================================
+   ENCABEZADO
+   ========================================= */
+
+#paginaUsuarios > header h1 {
+    color: #f4f4f5;
+    font-size: clamp(1.7rem, 2.5vw, 2.1rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+#paginaUsuarios > header p {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+#paginaUsuarios > header .text-warning {
+    color: #f59e0b !important;
+    letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   BOTÓN NUEVO USUARIO
+   ========================================= */
+
+#paginaUsuarios #btnNuevoUsuario {
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+    border-radius: 9px;
+    font-weight: 600;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+#paginaUsuarios #btnNuevoUsuario:hover {
+    transform: translateY(-2px);
+    background-color: #d97706;
+    border-color: #d97706;
+}
+
+
+/* =========================================
+   TARJETAS DE INDICADORES
+   ========================================= */
+
+#paginaUsuarios [aria-label="Resumen de usuarios"] .card {
+    height: 100%;
+
+    background: linear-gradient(
+        145deg,
+        #222225,
+        #1c1c1f
+    );
+
+    border: 1px solid #35353a;
+    border-radius: 13px;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#paginaUsuarios [aria-label="Resumen de usuarios"] .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(245, 158, 11, 0.4);
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+#paginaUsuarios [aria-label="Resumen de usuarios"] .card-body {
+    padding: 1.25rem !important;
+}
+
+#paginaUsuarios [aria-label="Resumen de usuarios"] .card-body > small:first-child {
+    color: #a1a1aa;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+#paginaUsuarios #kpiTotalUsuarios,
+#paginaUsuarios #kpiUsuariosActivos,
+#paginaUsuarios #kpiUsuariosInactivos {
+    margin-top: 0.65rem !important;
+    font-size: 1.8rem !important;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+}
+
+
+/* =========================================
+   TARJETA DEL LISTADO
+   ========================================= */
+
+#paginaUsuarios > section.card {
+    background-color: #202023;
+    border: 1px solid #35353a;
+    border-radius: 14px;
+}
+
+#paginaUsuarios #tituloListadoUsuarios {
+    color: #f4f4f5;
+    font-weight: 700;
+}
+
+#paginaUsuarios #cantidadUsuarios {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   BUSCADOR Y FILTROS
+   ========================================= */
+
+#paginaUsuarios #busquedaUsuarios,
+#paginaUsuarios #filtroEstadoUsuarios {
+    min-height: 44px;
+
+    background-color: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 9px;
+
+    color: #f4f4f5;
+    font-size: 0.88rem;
+}
+
+#paginaUsuarios #busquedaUsuarios::placeholder {
+    color: #71717a;
+}
+
+#paginaUsuarios #busquedaUsuarios:focus,
+#paginaUsuarios #filtroEstadoUsuarios:focus {
+    background-color: #18181b;
+    border-color: #f59e0b;
+    color: #f4f4f5;
+
+    box-shadow:
+        0 0 0 3px rgba(245, 158, 11, 0.12);
+}
+
+#paginaUsuarios #filtroEstadoUsuarios option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   TABLA DE USUARIOS
+   ========================================= */
+
+#paginaUsuarios .tabla-usuarios {
+    min-width: 800px;
+
+    --bs-table-bg: transparent;
+    --bs-table-color: #d4d4d8;
+    --bs-table-border-color: #35353a;
+    --bs-table-hover-bg: rgba(245, 158, 11, 0.055);
+    --bs-table-hover-color: #f4f4f5;
+}
+
+#paginaUsuarios .tabla-usuarios thead th {
+    padding: 1rem 0.85rem;
+
+    background-color: #27272a;
+    color: #a1a1aa;
+
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.045em;
+
+    white-space: nowrap;
+    border-bottom: 1px solid #3f3f46;
+}
+
+#paginaUsuarios .tabla-usuarios tbody td {
+    padding: 1rem 0.85rem;
+
+    color: #d4d4d8;
+    font-size: 0.84rem;
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+#paginaUsuarios .tabla-usuarios tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+#paginaUsuarios .tabla-usuarios tbody tr:hover {
+    background-color: rgba(245, 158, 11, 0.045);
+}
+
+#paginaUsuarios .tabla-usuarios tbody td.fw-semibold {
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   INSIGNIAS DE ESTADO
+   ========================================= */
+
+#paginaUsuarios .tabla-usuarios .badge {
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   RESUMEN DE RESULTADOS
+   ========================================= */
+
+#paginaUsuarios #resumenUsuarios {
+    background-color: #202023;
+}
+
+#paginaUsuarios #textoResumenUsuarios {
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   ESTADOS VACÍOS Y CARGA
+   ========================================= */
+
+#paginaUsuarios #cargandoUsuarios {
+    color: #f59e0b;
+}
+
+#paginaUsuarios #usuariosVacios {
+    background-color: transparent;
+}
+
+#paginaUsuarios #usuariosVacios > i {
+    color: #f59e0b;
+}
+
+#paginaUsuarios #tituloUsuariosVacios {
+    color: #f4f4f5;
+}
+
+
+/* =========================================================
+   MODAL DE REGISTRO DE USUARIOS
+   ========================================================= */
+
+.modal-usuario {
+    background-color: #202023;
+    color: #f4f4f5;
+
+    border: 1px solid #3f3f46;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================
+   ENCABEZADO Y PIE DEL MODAL
+   ========================================= */
+
+.modal-usuario .modal-header,
+.modal-usuario .modal-footer {
+    padding: 20px 24px;
+    background-color: #222225;
+}
+
+.modal-usuario .modal-title {
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   CUERPO DEL MODAL
+   ========================================= */
+
+.modal-usuario .modal-body {
+    background-color: #202023;
+}
+
+.modal-usuario .form-label {
+    margin-bottom: 8px;
+
+    color: #e4e4e7;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   CAMPOS DEL FORMULARIO
+   ========================================= */
+
+.modal-usuario .form-control,
+.modal-usuario .form-select {
+    min-height: 44px;
+
+    background-color: #18181b;
+    border: 1px solid #52525b;
+    border-radius: 9px;
+
+    color: #f4f4f5;
+    font-size: 0.87rem;
+}
+
+.modal-usuario .form-control::placeholder {
+    color: #71717a;
+}
+
+.modal-usuario .form-control:focus,
+.modal-usuario .form-select:focus {
+    background-color: #18181b;
+    border-color: #f59e0b;
+    color: #f4f4f5;
+
+    box-shadow:
+        0 0 0 3px rgba(245, 158, 11, 0.13);
+}
+
+.modal-usuario .form-select option {
+    background-color: #202023;
+    color: #f4f4f5;
+}
+
+
+/* =========================================
+   INPUT GROUP
+   ========================================= */
+
+.modal-usuario .input-group-text {
+    min-width: 43px;
+
+    justify-content: center;
+
+    background-color: #27272a;
+    border: 1px solid #52525b;
+
+    color: #a1a1aa;
+}
+
+.modal-usuario .input-group:focus-within .input-group-text {
+    border-color: #f59e0b;
+    color: #fbbf24;
+}
+
+
+/* =========================================
+   TEXTOS DE AYUDA
+   ========================================= */
+
+.modal-usuario .text-secondary {
+    color: #a1a1aa !important;
+}
+
+.modal-usuario .form-label + .input-group + small,
+.modal-usuario .form-label + small {
+    display: block;
+    margin-top: 7px;
+
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   MENSAJES DEL FORMULARIO
+   ========================================= */
+
+.modal-usuario #mensajeFormularioUsuario {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   BOTONES DEL MODAL
+   ========================================= */
+
+.modal-usuario .modal-footer .btn {
+    min-height: 40px;
+    padding: 0.55rem 1rem;
+
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+
+    #paginaUsuarios [aria-label="Resumen de usuarios"] .card-body {
+        padding: 1rem !important;
+    }
+
+    #paginaUsuarios #kpiTotalUsuarios,
+    #paginaUsuarios #kpiUsuariosActivos,
+    #paginaUsuarios #kpiUsuariosInactivos {
+        font-size: 1.55rem !important;
+    }
+
+    #paginaUsuarios .tabla-usuarios {
+        min-width: 800px;
+    }
+
+    .modal-usuario .modal-header,
+    .modal-usuario .modal-footer {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    #paginaUsuarios > header #btnNuevoUsuario {
+        width: 100%;
+    }
+
+    .modal-usuario .modal-dialog {
+        margin: 0.65rem;
+    }
+
+    .modal-usuario .modal-body {
+        padding: 1.2rem !important;
+    }
+
+}
+
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+#paginaUsuarios button:focus-visible,
+.modal-usuario button:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #paginaUsuarios [aria-label="Resumen de usuarios"] .card,
+    #paginaUsuarios .tabla-usuarios tbody tr,
+    #paginaUsuarios #btnNuevoUsuario {
+        transition: none;
+    }
+
+    #paginaUsuarios [aria-label="Resumen de usuarios"] .card:hover,
+    #paginaUsuarios #btnNuevoUsuario:hover {
+        transform: none;
+    }
+
+}
