@@ -1,6 +1,5 @@
--- =========================================
+
 -- ROLES INICIALES DEL SISTEMA
--- =========================================
 
 INSERT INTO rol (nombre, descripcion)
 VALUES
