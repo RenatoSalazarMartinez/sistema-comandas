@@ -34,6 +34,7 @@ public class SecurityConfig {
         return authenticationProvider;
     }
 
+    
     // CONFIGURAR EL GESTOR DE AUTENTICACIÓN
     @Bean
     public AuthenticationManager authenticationManager(
