@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.comandas.sistema_comandas.dto.ActualizarEstadoUsuarioDTO;
@@ -14,6 +15,7 @@ import com.comandas.sistema_comandas.service.UsuarioService;
 
 import jakarta.validation.Valid;
 
+@PreAuthorize("hasRole('ADMIN')")
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
