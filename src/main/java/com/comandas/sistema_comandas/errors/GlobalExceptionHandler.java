@@ -2,7 +2,11 @@ package com.comandas.sistema_comandas.errors;
 
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice 
@@ -29,5 +33,19 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity.status(404).body(respuesta);
+    }
+
+    // MANEJAR ERRORES DE AUTENTICACIÓN
+    @ExceptionHandler({BadCredentialsException.class, DisabledException.class})
+    public ResponseEntity<Map<String, Object>> manejarErrorAutenticacion(AuthenticationException exception) {
+
+        Map<String, Object> respuesta = Map.of(
+            "status", HttpStatus.UNAUTHORIZED.value(),
+            "message", "Usuario o contraseña incorrectos"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(respuesta);
     }
 }
