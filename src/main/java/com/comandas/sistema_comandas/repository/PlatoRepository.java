@@ -11,4 +11,7 @@ public interface PlatoRepository extends JpaRepository<Plato, Long> {
 
     // Platos activos, disponibles y pertenecientes a categorías activas.
     List<Plato> findByActivoTrueAndDisponibleTrueAndCategoria_ActivoTrue();
+
+    // Platos activos, independientemente de su disponibilidad, y pertenecientes a categorias activas.
+    List<Plato> findByActivoTrueAndCategoria_ActivoTrue();
 }

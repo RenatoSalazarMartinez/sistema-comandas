@@ -5,12 +5,17 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import com.comandas.sistema_comandas.dto.ActualizarDisponibilidadPlatoDTO;
 import com.comandas.sistema_comandas.dto.PlatoRequestDTO;
 import com.comandas.sistema_comandas.dto.PlatoResponseDTO;
 import com.comandas.sistema_comandas.service.PlatoService;
 
+import jakarta.validation.Valid;
+
+@PreAuthorize("hasRole('ADMIN')")
 @RestController
 @RequestMapping("/api/platos")
 public class PlatoController {
@@ -22,9 +27,17 @@ public class PlatoController {
     }
 
     // Consultar los platos disponibles para nuevas comandas.
+    @PreAuthorize("hasAnyRole('ADMIN', 'MESERO', 'COCINERO')")
     @GetMapping("/disponibles")
     public List<PlatoResponseDTO> obtenerPlatosDisponibles() {
         return platoService.obtenerPlatosDisponibles();
+    }
+
+    // Consultar platos activos, incluyendo los que están agotados.
+    @PreAuthorize("hasAnyRole('ADMIN', 'COCINERO')")
+    @GetMapping("/activos")
+    public List<PlatoResponseDTO> obtenerPlatosActivos() {
+        return platoService.obtenerPlatosActivos();
     }
 
     // Consultar todos los platos para su administración.
@@ -77,6 +90,21 @@ public class PlatoController {
             platoService.activarPlato(idPlato);
 
         return ResponseEntity.ok(plato);
+    }
+
+    // ACTUALIZAR DISPONIBILIDAD DE UN PLATO
+    @PreAuthorize("hasAnyRole('ADMIN', 'COCINERO')")
+    @PatchMapping("/{idPlato}/disponibilidad")
+    public ResponseEntity<PlatoResponseDTO> actualizarDisponibilidad(
+            @PathVariable Long idPlato,
+            @Valid @RequestBody ActualizarDisponibilidadPlatoDTO disponibilidadDTO) {
+
+        PlatoResponseDTO platoActualizado = platoService.actualizarDisponibilidad(
+                idPlato,
+                disponibilidadDTO.getDisponible()
+        );
+
+        return ResponseEntity.ok(platoActualizado);
     }
 
 }

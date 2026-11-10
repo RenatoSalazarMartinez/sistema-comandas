@@ -19,234 +19,275 @@ import com.comandas.sistema_comandas.repository.PlatoRepository;
 @Service
 public class PlatoService {
 
-    private final PlatoRepository platoRepository;
-    private final CategoriaRepository categoriaRepository;
+	private final PlatoRepository platoRepository;
+	private final CategoriaRepository categoriaRepository;
 
-    public PlatoService(PlatoRepository platoRepository, CategoriaRepository categoriaRepository) {
-        this.platoRepository = platoRepository;
-        this.categoriaRepository = categoriaRepository;
-    }
+	public PlatoService(PlatoRepository platoRepository, CategoriaRepository categoriaRepository) {
+		this.platoRepository = platoRepository;
+		this.categoriaRepository = categoriaRepository;
+	}
 
-    // Consultar platos disponibles para nuevas comandas.
-    @Transactional(readOnly = true)
-    public List<PlatoResponseDTO> obtenerPlatosDisponibles() {
+	// Consultar platos disponibles para nuevas comandas.
+	@Transactional(readOnly = true)
+	public List<PlatoResponseDTO> obtenerPlatosDisponibles() {
 
-        return platoRepository
-                .findByActivoTrueAndDisponibleTrueAndCategoria_ActivoTrue()
-                .stream()
-                .map(this::convertirAResponse)
-                .toList();
-    }
+		return platoRepository
+				.findByActivoTrueAndDisponibleTrueAndCategoria_ActivoTrue()
+				.stream()
+				.map(this::convertirAResponse)
+				.toList();
+	}
 
-    // Consultar todos los platos para su administración.
-    @Transactional(readOnly = true)
-    public List<PlatoResponseDTO> obtenerTodosLosPlatos() {
+	// Consultar platos activos, incluyendo los que están agotados.
+	@Transactional(readOnly = true)
+	public List<PlatoResponseDTO> obtenerPlatosActivos() {
 
-        return platoRepository.findAll()
-                .stream()
-                .map(this::convertirAResponse)
-                .toList();
-    }
+		return platoRepository
+				.findByActivoTrueAndCategoria_ActivoTrue()
+				.stream()
+				.map(this::convertirAResponse)
+				.toList();
+	}
 
-    // Registrar un nuevo plato.
-    @Transactional
-    public PlatoResponseDTO registrarPlato(PlatoRequestDTO platoDTO) {
+	// Consultar todos los platos para su administración.
+	@Transactional(readOnly = true)
+	public List<PlatoResponseDTO> obtenerTodosLosPlatos() {
 
-        validarDatosPlato(platoDTO);
+		return platoRepository.findAll()
+				.stream()
+				.map(this::convertirAResponse)
+				.toList();
+	}
 
-        Categoria categoria = obtenerCategoriaActiva(
-                platoDTO.getIdCategoria());
+	// Registrar un nuevo plato.
+	@Transactional
+	public PlatoResponseDTO registrarPlato(PlatoRequestDTO platoDTO) {
 
-        Plato plato = new Plato();
+		validarDatosPlato(platoDTO);
 
-        plato.setNombre(platoDTO.getNombre().trim());
-        plato.setDescripcion(
-                limpiarTextoOpcional(platoDTO.getDescripcion()));
-        plato.setPrecio(platoDTO.getPrecio());
-        plato.setImagen(
-                limpiarTextoOpcional(platoDTO.getImagen()));
-        plato.setDisponible(platoDTO.getDisponible());
-        plato.setActivo(true);
-        plato.setCategoria(categoria);
+		Categoria categoria = obtenerCategoriaActiva(
+				platoDTO.getIdCategoria());
 
-        Plato platoGuardado = platoRepository.save(plato);
+		Plato plato = new Plato();
 
-        return convertirAResponse(platoGuardado);
-    }
+		plato.setNombre(platoDTO.getNombre().trim());
+		plato.setDescripcion(
+				limpiarTextoOpcional(platoDTO.getDescripcion()));
+		plato.setPrecio(platoDTO.getPrecio());
+		plato.setImagen(
+				limpiarTextoOpcional(platoDTO.getImagen()));
+		plato.setDisponible(platoDTO.getDisponible());
+		plato.setActivo(true);
+		plato.setCategoria(categoria);
 
-    // Editar un plato existente.
-    @Transactional
-    public PlatoResponseDTO actualizarPlato(
-            Long idPlato,
-            PlatoRequestDTO platoDTO) {
+		Plato platoGuardado = platoRepository.save(plato);
 
-        Plato plato = platoRepository.findById(idPlato)
-                .orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
+		return convertirAResponse(platoGuardado);
+	}
 
-        validarDatosPlato(platoDTO);
+	// Editar un plato existente.
+	@Transactional
+	public PlatoResponseDTO actualizarPlato(
+			Long idPlato,
+			PlatoRequestDTO platoDTO) {
 
-        Categoria categoria = obtenerCategoriaActiva(
-                platoDTO.getIdCategoria());
+		Plato plato = platoRepository.findById(idPlato)
+				.orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
 
-        plato.setNombre(platoDTO.getNombre().trim());
-        plato.setDescripcion(
-                limpiarTextoOpcional(platoDTO.getDescripcion()));
-        plato.setPrecio(platoDTO.getPrecio());
-        plato.setImagen(
-                limpiarTextoOpcional(platoDTO.getImagen()));
-        plato.setDisponible(platoDTO.getDisponible());
-        plato.setCategoria(categoria);
+		validarDatosPlato(platoDTO);
 
-        // Conservamos el valor actual de plato.activo.
-        Plato platoActualizado = platoRepository.save(plato);
+		Categoria categoria = obtenerCategoriaActiva(
+				platoDTO.getIdCategoria());
 
-        return convertirAResponse(platoActualizado);
-    }
+		plato.setNombre(platoDTO.getNombre().trim());
+		plato.setDescripcion(
+				limpiarTextoOpcional(platoDTO.getDescripcion()));
+		plato.setPrecio(platoDTO.getPrecio());
+		plato.setImagen(
+				limpiarTextoOpcional(platoDTO.getImagen()));
+		plato.setDisponible(platoDTO.getDisponible());
+		plato.setCategoria(categoria);
 
-    // Desactivar un plato sin eliminarlo de la base de datos.
-    @Transactional
-    public PlatoResponseDTO desactivarPlato(Long idPlato) {
+		// Conservamos el valor actual de plato.activo.
+		Plato platoActualizado = platoRepository.save(plato);
 
-        Plato plato = platoRepository.findById(idPlato)
-                .orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
+		return convertirAResponse(platoActualizado);
+	}
 
-        if (Boolean.FALSE.equals(plato.getActivo())) {
-            throw new ReglaNegocioException(
-                    "El plato ya está inactivo");
-        }
+	// Desactivar un plato sin eliminarlo de la base de datos.
+	@Transactional
+	public PlatoResponseDTO desactivarPlato(Long idPlato) {
 
-        plato.setActivo(false);
+		Plato plato = platoRepository.findById(idPlato)
+				.orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
 
-        Plato platoActualizado = platoRepository.save(plato);
+		if (Boolean.FALSE.equals(plato.getActivo())) {
+			throw new ReglaNegocioException(
+					"El plato ya está inactivo");
+		}
 
-        return convertirAResponse(platoActualizado);
-    }
+		plato.setActivo(false);
 
-    // Reactivar un plato existente.
-    @Transactional
-    public PlatoResponseDTO activarPlato(Long idPlato) {
+		Plato platoActualizado = platoRepository.save(plato);
 
-        Plato plato = platoRepository.findById(idPlato)
-                .orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
+		return convertirAResponse(platoActualizado);
+	}
 
-        if (Boolean.TRUE.equals(plato.getActivo())) {
-            throw new ReglaNegocioException(
-                    "El plato ya está activo");
-        }
+	// Reactivar un plato existente.
+	@Transactional
+	public PlatoResponseDTO activarPlato(Long idPlato) {
 
-        // No permitimos activar un plato cuya categoría esté inactiva.
-        if (!Boolean.TRUE.equals(plato.getCategoria().getActivo())) {
-            throw new ReglaNegocioException(
-                    "No puedes activar el plato porque su categoría está inactiva");
-        }
+		Plato plato = platoRepository.findById(idPlato)
+				.orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
 
-        plato.setActivo(true);
+		if (Boolean.TRUE.equals(plato.getActivo())) {
+			throw new ReglaNegocioException(
+					"El plato ya está activo");
+		}
 
-        Plato platoActualizado = platoRepository.save(plato);
+		// No permitimos activar un plato cuya categoría esté inactiva.
+		if (!Boolean.TRUE.equals(plato.getCategoria().getActivo())) {
+			throw new ReglaNegocioException(
+					"No puedes activar el plato porque su categoría está inactiva");
+		}
 
-        return convertirAResponse(platoActualizado);
-    }
+		plato.setActivo(true);
 
-    // Convertir la entidad en un DTO de respuesta.
-    private PlatoResponseDTO convertirAResponse(Plato plato) {
+		Plato platoActualizado = platoRepository.save(plato);
 
-        PlatoResponseDTO respuesta = new PlatoResponseDTO();
+		return convertirAResponse(platoActualizado);
+	}
 
-        respuesta.setIdPlato(plato.getIdPlato());
-        respuesta.setNombre(plato.getNombre());
-        respuesta.setDescripcion(plato.getDescripcion());
-        respuesta.setPrecio(plato.getPrecio());
-        respuesta.setImagen(plato.getImagen());
-        respuesta.setDisponible(plato.getDisponible());
-        respuesta.setActivo(plato.getActivo());
+	// Actualizar disponibilidad de un plato
+	@Transactional
+	public PlatoResponseDTO actualizarDisponibilidad(Long idPlato,Boolean disponible) {
 
-        respuesta.setIdCategoria(
-                plato.getCategoria().getIdCategoria());
+		if (disponible == null) {
+			throw new ReglaNegocioException("Debes indicar la disponibilidad del plato");
+		}
 
-        respuesta.setNombreCategoria(
-                plato.getCategoria().getNombre());
+		Plato plato = platoRepository.findById(idPlato)
+				.orElseThrow(() -> new RecursoNoEncontradoException("El plato no existe"));
 
-        return respuesta;
-    }
+		if (!Boolean.TRUE.equals(plato.getActivo())) {
+			throw new ReglaNegocioException("No puedes modificar la disponibilidad de un plato inactivo");
+		}
 
-    // Validar los datos del plato.
-    private void validarDatosPlato(PlatoRequestDTO platoDTO) {
+		if (!Boolean.TRUE.equals(plato.getCategoria().getActivo())) {
+			throw new ReglaNegocioException("No puedes modificar la disponibilidad porque su categoría está inactiva");
+		}
 
-        if (platoDTO == null) {
-            throw new ReglaNegocioException(
-                    "Los datos del plato son obligatorios");
-        }
+		if (disponible.equals(plato.getDisponible())) {
+			return convertirAResponse(plato);
+		}
 
-        String nombre = platoDTO.getNombre();
+		plato.setDisponible(disponible);
 
-        if (nombre == null || nombre.trim().isEmpty()) {
-            throw new ReglaNegocioException(
-                    "El nombre del plato es obligatorio");
-        }
+		Plato platoActualizado = platoRepository.save(plato);
 
-        if (nombre.trim().length() > 120) {
-            throw new ReglaNegocioException(
-                    "El nombre no puede superar los 120 caracteres");
-        }
+		return convertirAResponse(platoActualizado);
+	}
 
-        String descripcion = platoDTO.getDescripcion();
+	// Convertir la entidad en un DTO de respuesta.
+	private PlatoResponseDTO convertirAResponse(Plato plato) {
 
-        if (descripcion != null
-                && descripcion.trim().length() > 255) {
+		PlatoResponseDTO respuesta = new PlatoResponseDTO();
 
-            throw new ReglaNegocioException(
-                    "La descripción no puede superar los 255 caracteres");
-        }
+		respuesta.setIdPlato(plato.getIdPlato());
+		respuesta.setNombre(plato.getNombre());
+		respuesta.setDescripcion(plato.getDescripcion());
+		respuesta.setPrecio(plato.getPrecio());
+		respuesta.setImagen(plato.getImagen());
+		respuesta.setDisponible(plato.getDisponible());
+		respuesta.setActivo(plato.getActivo());
 
-        BigDecimal precio = platoDTO.getPrecio();
+		respuesta.setIdCategoria(
+				plato.getCategoria().getIdCategoria());
 
-        if (precio == null
-                || precio.compareTo(BigDecimal.ZERO) <= 0) {
+		respuesta.setNombreCategoria(
+				plato.getCategoria().getNombre());
 
-            throw new ReglaNegocioException(
-                    "El precio debe ser mayor que cero");
-        }
+		return respuesta;
+	}
 
-        String imagen = platoDTO.getImagen();
+	// Validar los datos del plato.
+	private void validarDatosPlato(PlatoRequestDTO platoDTO) {
 
-        if (imagen != null && imagen.trim().length() > 500) {
-            throw new ReglaNegocioException(
-                    "La dirección de la imagen no puede superar los 500 caracteres");
-        }
+		if (platoDTO == null) {
+			throw new ReglaNegocioException(
+					"Los datos del plato son obligatorios");
+		}
 
-        if (platoDTO.getDisponible() == null) {
-            throw new ReglaNegocioException(
-                    "Debes indicar si el plato está disponible");
-        }
+		String nombre = platoDTO.getNombre();
 
-        if (platoDTO.getIdCategoria() == null) {
-            throw new ReglaNegocioException(
-                    "Debes seleccionar una categoría");
-        }
-    }
+		if (nombre == null || nombre.trim().isEmpty()) {
+			throw new ReglaNegocioException(
+					"El nombre del plato es obligatorio");
+		}
 
-    // Obtener la categoría seleccionada y validar que esté activa.
-    private Categoria obtenerCategoriaActiva(Long idCategoria) {
+		if (nombre.trim().length() > 120) {
+			throw new ReglaNegocioException(
+					"El nombre no puede superar los 120 caracteres");
+		}
 
-        Categoria categoria = categoriaRepository.findById(idCategoria)
-                .orElseThrow(() -> new RecursoNoEncontradoException(
-                        "La categoría seleccionada no existe"));
+		String descripcion = platoDTO.getDescripcion();
 
-        if (!Boolean.TRUE.equals(categoria.getActivo())) {
-            throw new ReglaNegocioException(
-                    "No puedes asignar un plato a una categoría inactiva");
-        }
+		if (descripcion != null
+				&& descripcion.trim().length() > 255) {
 
-        return categoria;
-    }
+			throw new ReglaNegocioException(
+					"La descripción no puede superar los 255 caracteres");
+		}
 
-    // Normalizar textos opcionales.
-    private String limpiarTextoOpcional(String texto) {
+		BigDecimal precio = platoDTO.getPrecio();
 
-        if (texto == null || texto.trim().isEmpty()) {
-            return null;
-        }
+		if (precio == null
+				|| precio.compareTo(BigDecimal.ZERO) <= 0) {
 
-        return texto.trim();
-    }
+			throw new ReglaNegocioException(
+					"El precio debe ser mayor que cero");
+		}
+
+		String imagen = platoDTO.getImagen();
+
+		if (imagen != null && imagen.trim().length() > 500) {
+			throw new ReglaNegocioException(
+					"La dirección de la imagen no puede superar los 500 caracteres");
+		}
+
+		if (platoDTO.getDisponible() == null) {
+			throw new ReglaNegocioException(
+					"Debes indicar si el plato está disponible");
+		}
+
+		if (platoDTO.getIdCategoria() == null) {
+			throw new ReglaNegocioException(
+					"Debes seleccionar una categoría");
+		}
+	}
+
+	// Obtener la categoría seleccionada y validar que esté activa.
+	private Categoria obtenerCategoriaActiva(Long idCategoria) {
+
+		Categoria categoria = categoriaRepository.findById(idCategoria)
+				.orElseThrow(() -> new RecursoNoEncontradoException(
+						"La categoría seleccionada no existe"));
+
+		if (!Boolean.TRUE.equals(categoria.getActivo())) {
+			throw new ReglaNegocioException(
+					"No puedes asignar un plato a una categoría inactiva");
+		}
+
+		return categoria;
+	}
+
+	// Normalizar textos opcionales.
+	private String limpiarTextoOpcional(String texto) {
+
+		if (texto == null || texto.trim().isEmpty()) {
+			return null;
+		}
+
+		return texto.trim();
+	}
 }
