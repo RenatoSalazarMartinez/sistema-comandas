@@ -4,17 +4,22 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.comandas.sistema_comandas.entity.*;
 import com.comandas.sistema_comandas.errors.*;
+import com.comandas.sistema_comandas.repository.CuentaRepository;
 import com.comandas.sistema_comandas.repository.MesaRepository;
 
 @Service 
 public class MesaService {
     
     private final MesaRepository mesaRepository;
+    private final CuentaRepository cuentaRepository;
 
-    public MesaService(MesaRepository mesaRepository) {
+    public MesaService(MesaRepository mesaRepository, CuentaRepository cuentaRepository) {
         this.mesaRepository = mesaRepository;
+        this.cuentaRepository = cuentaRepository;
     }
 
     public List<Mesa> obtenerTodasLasMesas() {
@@ -59,12 +64,27 @@ public class MesaService {
     }
 
 
+    @Transactional 
     public Mesa liberarMesa(Long idMesa) {
     
         Mesa mesa = mesaRepository.findById(idMesa)
             .orElseThrow(() -> new RecursoNoEncontradoException("La mesa no existe"));
 
-        if (mesa.getEstado() != EstadoMesa.OCUPADA && mesa.getEstado() != EstadoMesa.SERVIDA) {
+        // Verificar que no tenga una cuenta abierta.
+        Optional<Cuenta> cuentaAbierta =
+                cuentaRepository.findByMesa_IdMesaAndEstado(
+                        idMesa,
+                        EstadoCuenta.ABIERTA);
+
+        if (cuentaAbierta.isPresent()) {
+            throw new ReglaNegocioException(
+                    "No puedes liberar la mesa porque todavía tiene una cuenta abierta");
+        }
+
+        // Comprobar que la mesa pueda liberarse.
+        if (mesa.getEstado() != EstadoMesa.OCUPADA
+                && mesa.getEstado() != EstadoMesa.SERVIDA) {
+
             throw new ReglaNegocioException("La mesa solo puede liberarse si está OCUPADA o SERVIDA");
         }
 

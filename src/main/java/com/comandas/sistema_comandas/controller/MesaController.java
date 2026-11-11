@@ -7,12 +7,14 @@ import com.comandas.sistema_comandas.entity.Mesa;
 import com.comandas.sistema_comandas.service.MesaService;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-
+@PreAuthorize("hasAnyRole('ADMIN', 'MESERO')")
 @RestController 
 @RequestMapping("/api/mesas")
 public class MesaController {
